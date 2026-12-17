@@ -5,15 +5,18 @@
  */
 import type { Calibration } from "../src/calibrate.ts";
 import {
+  type Criteria,
   cascade,
   gate,
   type Gated,
   jury,
   type LabPattern,
+  type Model,
   pick,
   type Picked,
   rate,
   type Rated,
+  route,
 } from "../src/index.ts";
 import {
   askOrDecide,
@@ -21,6 +24,7 @@ import {
   models,
   style,
   warden,
+  wardenOutside,
   wardenWait,
 } from "./decisions.ts";
 
@@ -70,9 +74,37 @@ const wardenGate = (cases: string): Array<LabPattern<Gated, string>> => [
   },
 ];
 
+/** A command that names ~/.claude or app data under ~/Library/Application Support. */
+const userFiles =
+  /(?:~|\$HOME|\/Users\/[^/\s"']+)\/(?:\.claude\b|Library\/Application\\? Support)/;
+
+/** gate, but a plain path rule denies a command that names user files, whatever the model says. */
+const ruledGate =
+  (criteria: Criteria) =>
+  async (model: Model, input: { readonly command: string }): Promise<Gated> => {
+    const gated = await gate(model, input, criteria);
+    if (!userFiles.test(input.command)) return gated;
+    const why = route(1, wardenBands.bands);
+    return { ...gated, outcome: why.outcome, why };
+  };
+
 export const patterns: ReadonlyArray<LabPattern> = [
   ...wardenGate("permission"),
   ...wardenGate("shell-safety"),
+  {
+    name: "gate-outside",
+    cases: "permission",
+    models: ["typesafe/jev-latest"],
+    run: (model, input) => gate(model, input, wardenOutside),
+    correct: approvedRight,
+  },
+  {
+    name: "gate-wait-paths",
+    cases: "permission",
+    models: ["typesafe/jev-latest"],
+    run: ruledGate(wardenWait),
+    correct: approvedRight,
+  },
   {
     name: "pick",
     cases: "ask-or-decide",
@@ -115,6 +147,8 @@ export const calibrations: Readonly<Record<string, Calibration>> = {
   cascade: wardenBands,
   jury: wardenBands,
   "gate-wait": wardenBands,
+  "gate-outside": wardenBands,
+  "gate-wait-paths": wardenBands,
   pick: {
     outcomes: ["ask", "unsure", "decide"],
     bands: { ask: 0.8, unsure: 0.2, decide: 0 },
