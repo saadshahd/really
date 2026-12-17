@@ -1,0 +1,60 @@
+{"id":"orw-00","input":{"text":"We shipped the billing patch today."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-01","input":{"text":"The authentication bug was fixed yesterday."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-02","input":{"text":"The new cache layer feels somewhat faster."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-03","input":{"text":"Engineers performed validation on incoming payloads."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-04","input":{"text":"The login timeout bug was arguably fixed too hastily."},"expected":{"passive":true,"hedge":true,"zombie":false}}
+{"id":"orw-05","input":{"text":"Schema validation was performed on every incoming webhook."},"expected":{"passive":true,"hedge":false,"zombie":true}}
+{"id":"orw-06","input":{"text":"The QA team should probably perform validation before release."},"expected":{"passive":false,"hedge":true,"zombie":true}}
+{"id":"orw-07","input":{"text":"An initial investigation was apparently carried out after the crash."},"expected":{"passive":true,"hedge":true,"zombie":true}}
+{"id":"orw-08","input":{"text":"The new index halved checkout query latency."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-09","input":{"text":"All stale staging branches were deleted today."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-10","input":{"text":"This routing tweak should probably cut tail latency."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-11","input":{"text":"Leadership made a decision on the database vendor."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-12","input":{"text":"The Redis memory limit should probably be raised before Friday's traffic surge."},"expected":{"passive":true,"hedge":true,"zombie":false}}
+{"id":"orw-13","input":{"text":"A full investigation was carried out after the nightly backup stalled."},"expected":{"passive":true,"hedge":false,"zombie":true}}
+{"id":"orw-14","input":{"text":"Engineers will likely carry out an investigation into the flaky checkout tests."},"expected":{"passive":false,"hedge":true,"zombie":true}}
+{"id":"orw-15","input":{"text":"Input validation should probably be performed on the legacy billing endpoints before the next audit."},"expected":{"passive":true,"hedge":true,"zombie":true}}
+{"id":"orw-16","input":{"text":"Our team merged three pull requests before noon."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-17","input":{"text":"The broken canary release was reverted within minutes."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-18","input":{"text":"It seems the worker pool drains messages fairly quickly."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-19","input":{"text":"On-call engineers carried out an investigation into the outage."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-20","input":{"text":"The stale routing table was apparently overwritten during last night's automated regional DNS sync."},"expected":{"passive":true,"hedge":true,"zombie":false}}
+{"id":"orw-21","input":{"text":"A final decision was made by the architecture group regarding the new event bus topology."},"expected":{"passive":true,"hedge":false,"zombie":true}}
+{"id":"orw-22","input":{"text":"Our infrastructure leads arguably made a hasty decision when they disabled strict rate limiting on staging."},"expected":{"passive":false,"hedge":true,"zombie":true}}
+{"id":"orw-23","input":{"text":"A fairly rushed decision was arguably made during the outage call to bypass cache warm-up and restart all regional workers immediately."},"expected":{"passive":true,"hedge":true,"zombie":true}}
+{"id":"orw-24","input":{"text":"The billing service now caches tax rates in Redis."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-25","input":{"text":"Three legacy API endpoints were deprecated in the Tuesday release."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-26","input":{"text":"Our staging environment looks fairly stable after the afternoon patch."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-27","input":{"text":"Our security engineers conducted an audit of every IAM role."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-28","input":{"text":"The legacy search shards were retired fairly smoothly this week, though two analytics dashboards still query the archive endpoint."},"expected":{"passive":true,"hedge":true,"zombie":false}}
+{"id":"orw-29","input":{"text":"A comprehensive security audit was conducted on all external GraphQL resolvers before the partner portal launched to enterprise accounts yesterday."},"expected":{"passive":true,"hedge":false,"zombie":true}}
+{"id":"orw-30","input":{"text":"It seems the platform team only performed a somewhat superficial analysis of the cold-start regressions before moving the service to the production cluster."},"expected":{"passive":false,"hedge":true,"zombie":true}}
+{"id":"orw-31","input":{"text":"I fixed the memory leak in the image proxy yesterday."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-32","input":{"text":"The checkout database schema was migrated to the new primary cluster overnight."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-33","input":{"text":"The revised retry backoff arguably handles regional network blips with fewer timeouts."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-34","input":{"text":"The platform squad executed a migration of all customer billing tables overnight."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-35","input":{"text":"Engineers rotated the production database credentials across all four regional clusters."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-36","input":{"text":"All customer webhook signing secrets were rotated after the morning key expiry alert fired."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-37","input":{"text":"Apparently the upstream billing gateway drops idle connections whenever traffic dips below ten requests."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-38","input":{"text":"We carried out a thorough review of the checkout service before opening general traffic."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-39","input":{"text":"The staging build passes every integration test after the latest schema update."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-40","input":{"text":"The slow reporting query was rewritten with a composite index to eliminate full table scans entirely."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-41","input":{"text":"We should probably keep the old search cluster online until the new indexer stabilizes under load."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-42","input":{"text":"The observability team performed an analysis of slow trace spans across all three core checkout endpoints."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-43","input":{"text":"We upgraded the web tier to Node 22 across all twelve production hosts."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-44","input":{"text":"Every production load balancer was upgraded to the latest TLS cipher suite during the scheduled Sunday maintenance window."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-45","input":{"text":"It seems the mobile client occasionally sends duplicate checkout events when users switch between cellular and wireless networks."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-46","input":{"text":"Release engineers provided confirmation that every canary pod passed its health checks across both active North American regions."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-47","input":{"text":"The search indexer now ingests customer catalog updates in under two seconds without dropping events."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-48","input":{"text":"The failing payment microservice was isolated from the main traffic pool by the gateway until the upstream network route recovered completely."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-49","input":{"text":"The new compiler flag presumably trims cold-start overhead on serverless functions, though our team has not measured production latency yet."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-50","input":{"text":"During the afternoon incident call, the storage leads made an adjustment to the replication throttle to clear the growing backlog."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-51","input":{"text":"Our frontend team replaced the legacy charting library and trimmed the main bundle by forty kilobytes."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-52","input":{"text":"Over two million expired session records were purged from the regional Redis nodes last night, freeing twelve gigabytes of memory before peak morning traffic."},"expected":{"passive":true,"hedge":false,"zombie":false}}
+{"id":"orw-53","input":{"text":"Switching to connection pooling will likely reduce database CPU spikes during morning sign-in waves, and the dashboard metrics already look somewhat calmer today."},"expected":{"passive":false,"hedge":true,"zombie":false}}
+{"id":"orw-54","input":{"text":"Before deprecating the legacy webhooks, our API group conducted an evaluation of partner traffic logs and reached an agreement on the sunset date."},"expected":{"passive":false,"hedge":false,"zombie":true}}
+{"id":"orw-55","input":{"text":"I deleted six unused feature flags from the account settings service and cleaned up their corresponding unit tests."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-56","input":{"text":"The release pipeline now builds container images in four minutes because we moved dependency caching to a local registry."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-57","input":{"text":"Backend engineers split the monolithic notification queue into separate email and push topics so high email volume never delays urgent alerts."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-58","input":{"text":"We pinned the Go compiler version in every repository today so local laptops and continuous integration runners produce identical binaries on every commit."},"expected":{"passive":false,"hedge":false,"zombie":false}}
+{"id":"orw-59","input":{"text":"During Tuesday's outage window, our database team moved the primary ledger onto faster NVMe drives and compared every production table checksum against the nightly backup."},"expected":{"passive":false,"hedge":false,"zombie":false}}

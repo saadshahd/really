@@ -1,0 +1,56 @@
+{
+  "name": "really",
+  "version": "0.0.0",
+  "description": "Declare agent decisions in code and run them as patterns on decision models",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "really": "./dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "!skills/_artifacts"
+  ],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "really": "node src/cli.ts",
+    "lab": "node src/cli.ts lab run"
+  },
+  "dependencies": {
+    "@effect/ai-cloudflare": "4.2.1",
+    "@effect/ai-openai": "4.2.1",
+    "@effect/ai-openrouter": "4.2.1",
+    "@effect/ai-typesafe": "4.2.1",
+    "@effect/platform-node": "4.2.1",
+    "@standard-schema/spec": "1.1.0",
+    "effect": "4.2.1"
+  },
+  "devDependencies": {
+    "@effect/vitest": "4.2.1",
+    "@tanstack/intent": "0.5.7",
+    "@types/node": "22.20.8",
+    "oxlint": "1.98.0",
+    "tsdown": "0.23.10",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "keywords": [
+    "decision-model",
+    "agents",
+    "effect",
+    "tanstack-intent"
+  ]
+}

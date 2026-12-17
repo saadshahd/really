@@ -1,0 +1,16 @@
+{
+  "_note": "Shaped from the @effect/ai-openai 4.2.1 decoder, not recorded from OpenAI. Tests the wiring only; never use it for lab numbers.",
+  "body": {
+    "answers": [
+      {
+        "name": "hedge",
+        "type": "predicate",
+        "probability": 0.7
+      }
+    ],
+    "usage": {
+      "input_tokens": 100,
+      "output_tokens": 4
+    }
+  }
+}

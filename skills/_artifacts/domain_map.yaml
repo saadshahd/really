@@ -1,0 +1,31 @@
+library:
+  name: really
+  version: 0.0.0
+domains:
+  - slug: decisions
+    name: Decisions
+    description: Declare decisions, combine answers into patterns, run and measure them.
+skills:
+  - name: core
+    slug: core
+    domain: decisions
+    description: >
+      Teach an agent the really SDK and CLI: decisions, the five moves (ask,
+      map, pool, select, fit), providers, fixtures and the spend cap.
+    tasks:
+      - Declare a decision with probability, classify, scale or locate questions
+      - Gate, pick, rank, rate, check, find or watch with a helper
+      - Compose the core (decide, score, route, cascade, jury, budget, replay) when a helper does not fit
+      - Run a decision live or from recordings, from code or the CLI
+      - Add a lab pattern and read its accuracy, latency and cost
+    covers:
+      - src/decide.ts
+      - src/model.ts
+      - src/combine.ts
+      - src/route.ts
+      - src/moves.ts
+      - src/open.ts
+      - src/cli.ts
+      - lab/decisions.ts
+      - lab/index.ts
+gaps: []
