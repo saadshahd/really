@@ -15,14 +15,8 @@ import {
   rate,
   type Rated,
 } from "../src/index.ts";
-import {
-  askOrDecide,
-  formality,
-  models,
-  style,
-  warden,
-  wardenWait,
-} from "./decisions.ts";
+import { askOrDecide, formality, models, style, warden } from "./decisions.ts";
+import { advise } from "./advise.ts";
 
 /** Auto-approval is what matters live: right when the gate acts exactly on the commands the user allowed. */
 const approvedRight = (result: Gated, expected: string) =>
@@ -42,7 +36,7 @@ const gateWait = (cases: string): LabPattern<Gated, string> => ({
   name: "gate-wait",
   cases,
   models: ["typesafe/jev-latest"],
-  run: (model, input) => gate(model, input, wardenWait),
+  run: advise,
   correct: approvedRight,
 });
 
