@@ -30,7 +30,9 @@ src/
 lab/
   decisions.ts  decisions with recordings
   index.ts      lab patterns
+  render-design.py  renders cases/design-check/ PNGs and labels (Pillow)
   cases/        case sets, JSONL; SOURCES.md names each source and license
+    design-check/   52 rendered UI PNGs; rerun render-design.py to rebuild
   fixtures/     recordings, one JSONL file per model
 examples/       permission-hook.ts: a live auto-approve hook, not installed
 skills/         agent skills, authored with TanStack Intent, printed by the CLI
