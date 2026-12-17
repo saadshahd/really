@@ -7,6 +7,17 @@ description: >
   Cloudflare Clef, TypeSafe Jev, OpenRouter or OpenAI decision models, live or
   from recordings. Use when an agent step turns state into one of a known set
   of outcomes, a point on a scale, or a box on an image.
+sources:
+  - src/decide.ts
+  - src/model.ts
+  - src/combine.ts
+  - src/route.ts
+  - src/moves.ts
+  - src/open.ts
+  - src/cli.ts
+  - lab/decisions.ts
+  - lab/index.ts
+  - lab/backfill.ts
 metadata:
   purpose: >
     Teach an agent the really SDK and CLI: decisions, models and wrappers,
@@ -137,5 +148,9 @@ really lab fit <pattern> --cases <set>   # bands fitted on half, scored on the h
 ```
 
 It prints accuracy, median latency and cost per pattern, case set and model.
-Case sets: `permission` and `ask-or-decide` (the user's own sessions), `shell-safety`,
-`orwell`, `formality`. Live calls need approval; recording uses `--record`.
+Case sets: `permission`, `permission-recent` and `ask-or-decide` (the user's own sessions),
+`shell-safety`, `orwell`, `formality`. Live calls need approval; recording uses `--record`.
+
+`node lab/backfill.ts` reads the user's Claude Code transcripts, adds each new prompt
+decision to `permission-recent`, and logs the advisor's verdict beside it in
+`.really/advice.jsonl`. It acts on nothing; a replay miss logs no verdict.

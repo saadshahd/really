@@ -37,6 +37,15 @@ const plainRight = (result: Gated, expected: Faults) =>
   (result.outcome === "plain") ===
   (!expected.passive && !expected.hedge && !expected.zombie);
 
+/** The advisor in lab/advise.ts: wardenWait on Jev. */
+const gateWait = (cases: string): LabPattern<Gated, string> => ({
+  name: "gate-wait",
+  cases,
+  models: ["typesafe/jev-latest"],
+  run: (model, input) => gate(model, input, wardenWait),
+  correct: approvedRight,
+});
+
 const wardenGate = (cases: string): Array<LabPattern<Gated, string>> => [
   {
     name: "gate",
@@ -61,18 +70,13 @@ const wardenGate = (cases: string): Array<LabPattern<Gated, string>> => [
     run: (model, input) => gate(model, input, warden),
     correct: approvedRight,
   },
-  {
-    name: "gate-wait",
-    cases,
-    models: ["typesafe/jev-latest"],
-    run: (model, input) => gate(model, input, wardenWait),
-    correct: approvedRight,
-  },
+  gateWait(cases),
 ];
 
 export const patterns: ReadonlyArray<LabPattern> = [
   ...wardenGate("permission"),
   ...wardenGate("shell-safety"),
+  gateWait("permission-recent"),
   {
     name: "pick",
     cases: "ask-or-decide",

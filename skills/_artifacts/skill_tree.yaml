@@ -16,7 +16,17 @@ skills:
       yourself, on Cloudflare Clef, TypeSafe Jev, OpenRouter or OpenAI decision
       models, live or from recordings. Use when an agent step turns state into
       one of a known set of outcomes, a point on a scale, or a box on an image.
-    sources: []
+    sources:
+      - src/decide.ts
+      - src/model.ts
+      - src/combine.ts
+      - src/route.ts
+      - src/moves.ts
+      - src/open.ts
+      - src/cli.ts
+      - lab/decisions.ts
+      - lab/index.ts
+      - lab/backfill.ts
     requires: []
     purpose: >
       Teach an agent the really SDK and CLI: decisions, models and wrappers,

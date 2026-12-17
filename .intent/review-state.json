@@ -3,20 +3,134 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "8fe6d561ba85148955c9401586ae60da7838023d74f434c0446630b9663583b4",
+      "fingerprint": "9f55d737cac17d5590f611c02740d3fc510c28078bc29489fd3100caa001a39f",
       "snapshot": {
-        "skills/_artifacts/domain_map.yaml": "722faa761ef98b217f6f8e6e08e824a5e9e5375331c28c6d27a40b64d5a7afb8",
-        "skills/_artifacts/skill_spec.md": "6f4fc088454f3312f27a197be66e595ef700b865adeaa1fdfac7c91f08b26f80",
-        "skills/_artifacts/skill_tree.yaml": "6eb82774b714f3aa7f80e1a1774a66273b74083ea3581e0e7ba23d5dc3deef6b",
-        "skills/core/SKILL.md": "6621bfa5dc03b04d1399d5c5291e8d2b14ada68247de26517ba616935ff0b604"
+        "lab/backfill.ts": "43e963939344a307aa94fa902ad712eacb4af4bce6774e348aca6a774463f804",
+        "lab/decisions.ts": "c6ad01df08ce30506819584d779b752b183858d508898032c52d8fb92cf526f5",
+        "lab/index.ts": "5fab2e5aa4c26e7b347eda3d30b21eefad66a6d808b42a7ae5773d75f5e0f81a",
+        "skills/_artifacts/domain_map.yaml": "6016eb5bedb04c4a6f77cebdc39e00b1d0c092341686f3a0f0e386966273c6fa",
+        "skills/_artifacts/skill_spec.md": "d4cd0216906637d77195c71bdd3f93d7b48daeaa453208f093f90a5783ef05bb",
+        "skills/_artifacts/skill_tree.yaml": "e498dc02deb5e3c6e2e450aed1d37a102127de7f5da0c0e37ee2650a504b4e3d",
+        "skills/core/SKILL.md": "a6530afd87fc4eccdd57fd88d1c39970a13b48ce86c35615d24fc2b5d88f3197",
+        "src/cli.ts": "d8fb2a07883c10bb16f428e905078ce632792358a490412c295783c3f5f55908",
+        "src/combine.ts": "f1d19b41c9a44418f5bc48b8fd8857925422c937de6e07fd8736a49ce31a2718",
+        "src/decide.ts": "d87333d1407dbb013eddc529abf617c88be6be04d67d931b5625e3090df6187d",
+        "src/model.ts": "fe30c314d51d951f70ac392f0fa9d4e5b707acd63fae90115b6cd378658eed54",
+        "src/moves.ts": "d7e1e53f1f34d28694f03a5e1ab493484c095cbd66914087d65ccb75bdd81c0a",
+        "src/open.ts": "64f19662118e8ffa17be6f57e262ab7899336255f32a251aa8965fc7b4fe5abe",
+        "src/route.ts": "1d8ed0d55b9c66374f1f61889319e29df5848c2f2fa6c0c6e96089be23db2e0c"
       },
-      "head": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
       "outcome": "updated",
-      "reason": "domain_map core description named five old moves including map, which AGENTS.md bans; now matches skill_tree.yaml and SKILL.md",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
       "evidence": [
-        "skills/_artifacts/skill_tree.yaml:23",
-        "skills/core/SKILL.md:13",
-        "AGENTS.md Rules: Add no map"
+        "Changed: lab/backfill.ts, lab/decisions.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/combine.ts, src/decide.ts, src/model.ts, src/moves.ts, src/open.ts, src/route.ts at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "skill:skills/core/SKILL.md": {
+      "fingerprint": "22e2506388ad50fa908b2ef6dc01173a40450e8e298c6de09b2410198977abcc",
+      "snapshot": {
+        "lab/backfill.ts": "43e963939344a307aa94fa902ad712eacb4af4bce6774e348aca6a774463f804",
+        "lab/decisions.ts": "c6ad01df08ce30506819584d779b752b183858d508898032c52d8fb92cf526f5",
+        "lab/index.ts": "5fab2e5aa4c26e7b347eda3d30b21eefad66a6d808b42a7ae5773d75f5e0f81a",
+        "skills/core/SKILL.md": "a6530afd87fc4eccdd57fd88d1c39970a13b48ce86c35615d24fc2b5d88f3197",
+        "src/cli.ts": "d8fb2a07883c10bb16f428e905078ce632792358a490412c295783c3f5f55908",
+        "src/combine.ts": "f1d19b41c9a44418f5bc48b8fd8857925422c937de6e07fd8736a49ce31a2718",
+        "src/decide.ts": "d87333d1407dbb013eddc529abf617c88be6be04d67d931b5625e3090df6187d",
+        "src/model.ts": "fe30c314d51d951f70ac392f0fa9d4e5b707acd63fae90115b6cd378658eed54",
+        "src/moves.ts": "d7e1e53f1f34d28694f03a5e1ab493484c095cbd66914087d65ccb75bdd81c0a",
+        "src/open.ts": "64f19662118e8ffa17be6f57e262ab7899336255f32a251aa8965fc7b4fe5abe",
+        "src/route.ts": "1d8ed0d55b9c66374f1f61889319e29df5848c2f2fa6c0c6e96089be23db2e0c"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: lab/backfill.ts, lab/decisions.ts, lab/index.ts, skills/core/SKILL.md at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:examples/advisor-hook.ts": {
+      "fingerprint": "68f933c84e76d7eb44f07538bd5513ce4e550ab46b6cf73e813174ca684e4e5b",
+      "snapshot": {
+        "examples/advisor-hook.ts": "fdaacc7bfd53a26df491f415a0d5126b26265e557971941c8da552e58a64126d"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: examples/advisor-hook.ts at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:lab/advise.ts": {
+      "fingerprint": "7adbe33c6169292ebf725eb693b84e332d2fa98eb174b39758cb218b386992b7",
+      "snapshot": {
+        "lab/advise.ts": "56a9a52d40a2cd2226d5900f69f1529f02d450ab10740d193a408a4e2c01b87a"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: lab/advise.ts at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:lab/cases/SOURCES.md": {
+      "fingerprint": "690647082289205d7e4e1a21106307a599d9e5ba4092d8f8bf609ec4be4fe06f",
+      "snapshot": {
+        "lab/cases/SOURCES.md": "dd855cf9a26ab5dff93517ddeab725a740a09a2970be032e589bc96cc734e162"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: lab/cases/SOURCES.md at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:lab/cases/permission-recent.jsonl": {
+      "fingerprint": "624f9ab6035a5b0017d774b20b426a6548a04b43a73bb493ba91a8eecaf4f157",
+      "snapshot": {
+        "lab/cases/permission-recent.jsonl": "78ee9b54a0248f167529573adeeb5f0add00f68236f19f79f145855ed34c4961"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: lab/cases/permission-recent.jsonl at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:lab/claude-code.ts": {
+      "fingerprint": "0946af3985ba077077b2438b91e2f7915fb5abe25b3a89414faed4ea73c32b8c",
+      "snapshot": {
+        "lab/claude-code.ts": "5459ea61d6073ac4fc4ab03b62fc0b9fb5ef384aaac92bdb1f48a8feea731f27"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: lab/claude-code.ts at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:test/advisor.test.ts": {
+      "fingerprint": "3001fe3b19a080bd33b62a63df3a0783ce46f00f22f6cd97dff39d476e9355f4",
+      "snapshot": {
+        "test/advisor.test.ts": "a5f2a24af27ec93db68861db84eaf948dd6fb3d7439353f29ed36a8493e1d723"
+      },
+      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "outcome": "updated",
+      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "evidence": [
+        "Changed: test/advisor.test.ts at cd764742661d0c157642ace654cfa10f160e4537"
+      ]
+    },
+    "source:lab/fixtures/typesafe__jev-latest.jsonl": {
+      "fingerprint": "66648dd0f95f182367238856ec2af88915dbdb4eb37652d7b9b28f221f38cae9",
+      "snapshot": {
+        "lab/fixtures/typesafe__jev-latest.jsonl": "7030b79f74499cb210a7253a84b63bc0391a6b835fa8be98974ee27869ef570e"
+      },
+      "head": "6720f70a07607601d02d9b71ce961ee473e62a4e",
+      "outcome": "no-change",
+      "reason": "Recordings only: 60 new Jev answers for warden-wait@2 on permission-recent cases; the skill already says recordings live in lab/fixtures and match exact questions and input.",
+      "evidence": [
+        "Changed: lab/fixtures/typesafe__jev-latest.jsonl at 6720f70a07607601d02d9b71ce961ee473e62a4e"
       ]
     }
   }

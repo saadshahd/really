@@ -18,6 +18,7 @@ skills:
       - Compose the core (decide, score, route, cascade, jury, budget, replay) when a helper does not fit
       - Run a decision live or from recordings, from code or the CLI
       - Add a lab pattern and read its accuracy, latency and cost
+      - Collect labelled cases from the user's Claude Code prompt decisions, with the advisor's verdict beside each
     covers:
       - src/decide.ts
       - src/model.ts
@@ -28,4 +29,5 @@ skills:
       - src/cli.ts
       - lab/decisions.ts
       - lab/index.ts
+      - lab/backfill.ts
 gaps: []

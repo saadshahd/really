@@ -29,10 +29,14 @@ src/
   cli.ts        really decide | lab run | skills
 lab/
   decisions.ts  decisions with recordings
+  claude-code.ts  prompt decisions read from Claude Code transcripts
+  advise.ts     the read-only advisor: its verdict beside the user's decision
+  backfill.ts   recent prompt decisions -> cases/permission-recent.jsonl
   index.ts      lab patterns
   cases/        case sets, JSONL; SOURCES.md names each source and license
   fixtures/     recordings, one JSONL file per model
 examples/       permission-hook.ts: a live auto-approve hook, not installed
+                advisor-hook.ts: a read-only hook that records verdicts, not installed
 skills/         agent skills, authored with TanStack Intent, printed by the CLI
 test/           vitest, offline
 ```
