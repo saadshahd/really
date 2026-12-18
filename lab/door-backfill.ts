@@ -2,7 +2,7 @@
 /**
  * Backfill: read every Door turn that roundup's notes started out of the
  * user's Claude Code transcripts into .really/door-turns.jsonl, then draw the
- * door-notes case set from them into lab/cases/door-notes.jsonl. Both are
+ * door-notes case set from them into lab/local/cases/door-notes.jsonl. Both are
  * rewritten each run. It reads transcripts only.
  *
  * A case is the notes of one turn about children that the quiet rule does not
@@ -18,6 +18,7 @@ import { basename, join } from "node:path";
 import { parseArgs } from "node:util";
 import { doorTurns } from "./door-turns.ts";
 import type { DoorTurn } from "./door-turns.ts";
+import { local } from "./local.ts";
 import { quietNote, sample } from "./roundup.ts";
 
 const { values } = parseArgs({
@@ -66,8 +67,9 @@ const cases = [
   ...draw("wake", (turn) => turn.actedOnNote),
   ...draw("hold", (turn) => !turn.acted),
 ];
+mkdirSync(join(local, "cases"), { recursive: true });
 writeFileSync(
-  join(import.meta.dirname, "cases", "door-notes.jsonl"),
+  join(local, "cases", "door-notes.jsonl"),
   cases.map((row) => JSON.stringify(row) + "\n").join(""),
 );
 

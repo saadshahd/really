@@ -2,11 +2,11 @@
 /**
  * Backfill: replay the user's recent Claude Code prompt decisions through the
  * advisor. Each fresh decision becomes a labelled case in
- * lab/cases/permission-recent.jsonl; then every case there gets the advisor's
+ * lab/local/cases/permission-recent.jsonl; then every case there gets the advisor's
  * verdict beside the user's decision in .really/advice.jsonl, rewritten each
  * run. It reads transcripts only and changes no setting.
  *
- *   node lab/backfill.ts                 # replay lab/fixtures; a miss logs "unrecorded"
+ *   node lab/backfill.ts                 # replay lab/local/fixtures; a miss logs "unrecorded"
  *   node lab/backfill.ts --record --ledger <spend.jsonl> [--cap 0.5]
  *
  * --record asks typesafe/jev-latest live for misses and records the answers.
@@ -28,6 +28,7 @@ import { budget, model, replay, spentUsd } from "../src/index.ts";
 import { parseLines } from "../src/jsonl.ts";
 import { PermissionCase, Prompted, prompted } from "./claude-code.ts";
 import { freshCalls, verdictBeside } from "./advise.ts";
+import { local } from "./local.ts";
 
 const { values } = parseArgs({
   options: {
@@ -41,15 +42,15 @@ const { values } = parseArgs({
   },
 });
 
-const lab = import.meta.dirname;
-const casesPath = join(lab, "cases", "permission-recent.jsonl");
+const casesPath = join(local, "cases", "permission-recent.jsonl");
+mkdirSync(join(local, "cases"), { recursive: true });
 /** The rows in `path`, none when it is missing; a line that does not fit throws InvalidRecord. */
 const rows = <S extends Schema.ConstraintDecoder<unknown>>(
   path: string,
   schema: S,
 ) =>
   existsSync(path) ? parseLines(readFileSync(path, "utf8"), schema, path) : [];
-const known = [join(lab, "cases", "permission.jsonl"), casesPath]
+const known = [join(local, "cases", "permission.jsonl"), casesPath]
   .flatMap((path) => rows(path, PermissionCase))
   .map((row) => row.input);
 
@@ -66,7 +67,7 @@ const calls = transcripts
 const fresh = freshCalls(calls, known);
 
 const id = "typesafe/jev-latest";
-const fixtures = join(lab, "fixtures");
+const fixtures = join(local, "fixtures");
 if (values.record) {
   const keys = join(homedir(), ".config", "really", "keys.env");
   if (existsSync(keys)) {

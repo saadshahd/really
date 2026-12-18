@@ -3,7 +3,7 @@
  * A read-only Claude Code PermissionRequest hook. Claude Code runs it only when
  * it is about to show the user a permission dialog, so calls that auto mode,
  * allow and deny rules or the classifier settle never reach it. It asks the
- * advisor about the call and records the answer to lab/fixtures. It prints
+ * advisor about the call and records the answer to lab/local/fixtures. It prints
  * nothing, so the dialog shows unchanged and the user decides.
  * `node lab/backfill.ts` later replays those answers free and logs each
  * verdict beside what the user did.
@@ -23,6 +23,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { advise } from "../lab/advise.ts";
 import { callInput, hookEvent } from "../lab/claude-code.ts";
+import { local } from "../lab/local.ts";
 import { budget, model, replay } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
@@ -39,7 +40,7 @@ try {
   const ledger = join(root, ".really", "spend.jsonl");
   const advisor = replay(
     budget(model("typesafe/jev-latest"), 5, ledger),
-    join(root, "lab", "fixtures"),
+    join(local, "fixtures"),
     "record",
   );
   await advise(advisor, callInput(event.tool_name, event.tool_input));

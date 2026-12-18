@@ -30,7 +30,9 @@ const usage = `really: declare decisions in code, run them on decision models
 Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/<model>, openai/<model>, clm/<model>.
 --fixtures replays recorded answers and spends nothing. Without it the call is live.
 --record calls live and records. Live calls stop at $5 total, kept in .really/spend.jsonl.
-Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.`;
+Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.
+lab reads each case set and its recordings from <lab>/cases and <lab>/fixtures,
+else <lab>/local/cases and <lab>/local/fixtures; it skips a set in neither.`;
 
 const skillsDir = join(import.meta.dirname, "..", "skills");
 
@@ -175,22 +177,44 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
         loadKeys(values.keys);
       }
       const root = dirname(labPath);
-      const options = {
-        patterns,
-        casesDir: join(root, "cases"),
-        fixturesDir: values.fixtures ?? join(root, "fixtures"),
-        mode: values.record ? ("record" as const) : ("replay" as const),
-        only: values.model?.split(","),
-      };
+      /* Case sets drawn from the user's transcripts sit in <lab>/local, which git ignores. */
+      const homes = [root, join(root, "local")];
+      const homeOf = (pattern: LabPattern) =>
+        homes.find((home) =>
+          existsSync(join(home, "cases", pattern.cases + ".jsonl")),
+        );
+      const absent = patterns.filter((p) => homeOf(p) === undefined);
+      if (absent.length === patterns.length) {
+        fail(`no case set for: ${absent.map((p) => p.cases).join(", ")}`);
+      }
+      if (absent.length > 0) {
+        console.error(
+          `skipped, no case set: ${absent.map((p) => `${p.name} (${p.cases})`).join(", ")}`,
+        );
+      }
+      const optionsIn = homes.flatMap((home) => {
+        const here = patterns.filter((p) => homeOf(p) === home);
+        return here.length === 0
+          ? []
+          : [
+              {
+                patterns: here,
+                casesDir: join(home, "cases"),
+                fixturesDir: values.fixtures ?? join(home, "fixtures"),
+                mode: values.record ? ("record" as const) : ("replay" as const),
+                only: values.model?.split(","),
+              },
+            ];
+      });
       if (sub === "run") {
-        const rows = await labRun(options);
+        const rows = (await Promise.all(optionsIn.map(labRun))).flat();
         return values.json ? JSON.stringify(rows) : formatRows(rows);
       }
       const calibrations = await load<Readonly<Record<string, Calibration>>>(
         labPath,
         "calibrations",
       );
-      const runs = await labResults(options);
+      const runs = (await Promise.all(optionsIn.map(labResults))).flat();
       const rows = calibrate(
         runs,
         calibrations,

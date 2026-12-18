@@ -9,13 +9,14 @@
  *
  *   printf 'Tests pass. Should I open the PR?' | node examples/roundup/stop-judge.ts
  *
- * It replays lab/fixtures and spends nothing. --record asks typesafe/jev-latest
+ * It replays lab/local/fixtures and spends nothing. --record asks typesafe/jev-latest
  * live and records the answer, within the $5 total of --ledger.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { local } from "../../lab/local.ts";
 import { budget, gate, model, replay } from "../../src/index.ts";
 import { stopAsks, stopBands, stopText } from "../../lab/roundup.ts";
 
@@ -25,7 +26,7 @@ const { values } = parseArgs({
     ledger: { type: "string", default: ".really/spend.jsonl" },
   },
 });
-const fixtures = join(import.meta.dirname, "..", "..", "lab", "fixtures");
+const fixtures = join(local, "fixtures");
 if (values.record) {
   const keys = join(homedir(), ".config", "really", "keys.env");
   if (existsSync(keys)) {

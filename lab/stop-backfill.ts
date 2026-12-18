@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Backfill: draw stop-texts cases from the last messages of roundup child
- * Agents in the user's Claude Code transcripts into lab/cases/stop-texts.jsonl,
+ * Agents in the user's Claude Code transcripts into lab/local/cases/stop-texts.jsonl,
  * rewritten each run. It reads transcripts only.
  *
  * Labels follow the two plainest rules of roundup's stop judge
@@ -13,11 +13,12 @@
  *
  *   node lab/stop-backfill.ts [--projects ~/.claude/projects]
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { Option, Schema } from "effect";
+import { local } from "./local.ts";
 import { sample, stopText } from "./roundup.ts";
 
 const { values } = parseArgs({
@@ -127,8 +128,9 @@ const cases = (["asks", "reports"] as const).flatMap((expected) =>
     perLabel,
   ).map((row) => ({ id: row.id, input: stopText(row.text), expected })),
 );
+mkdirSync(join(local, "cases"), { recursive: true });
 writeFileSync(
-  join(import.meta.dirname, "cases", "stop-texts.jsonl"),
+  join(local, "cases", "stop-texts.jsonl"),
   cases.map((row) => JSON.stringify(row) + "\n").join(""),
 );
 const count = (expected?: string) =>

@@ -2,3 +2,4 @@ node_modules
 dist
 .really
 .scratch
+lab/local

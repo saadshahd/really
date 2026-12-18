@@ -7,7 +7,7 @@
  *
  *   echo '["[digest] X is working (roundup://agent/9)\n  last: working"]' | node examples/roundup/door-triage.ts
  *
- * It replays lab/fixtures and spends nothing; a note with no recording
+ * It replays lab/local/fixtures and spends nothing; a note with no recording
  * prints the MissingFixture error and `"outcome":"wake"`, so a doubt never
  * hides a note. --record asks typesafe/jev-latest live and records the
  * answer, within the $5 total of --ledger.
@@ -16,6 +16,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { local } from "../../lab/local.ts";
 import { budget, model, replay } from "../../src/index.ts";
 import { triage } from "../../lab/roundup.ts";
 
@@ -25,7 +26,7 @@ const { values } = parseArgs({
     ledger: { type: "string", default: ".really/spend.jsonl" },
   },
 });
-const fixtures = join(import.meta.dirname, "..", "..", "lab", "fixtures");
+const fixtures = join(local, "fixtures");
 if (values.record) {
   const keys = join(homedir(), ".config", "really", "keys.env");
   if (existsSync(keys)) {
