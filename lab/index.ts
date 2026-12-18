@@ -35,6 +35,7 @@ import {
   wardenWait,
 } from "./decisions.ts";
 import { advise } from "./advise.ts";
+import { doorBands, doorNeed, stopAsks, stopBands } from "./roundup.ts";
 
 /** Auto-approval is what matters live: right when the gate acts exactly on the commands the user allowed. */
 const approvedRight = (result: Gated, expected: string) =>
@@ -215,6 +216,21 @@ export const patterns: ReadonlyArray<LabPattern> = [
     correct: plainRight,
   },
   {
+    name: "door-triage",
+    cases: "door-notes",
+    models: ["typesafe/jev-latest"],
+    run: (model, input) => gate(model, input, doorNeed, doorBands),
+    correct: (result: Gated, expected: string) =>
+      (result.outcome === "hold") === (expected === "hold"),
+  },
+  {
+    name: "stop-judge",
+    cases: "stop-texts",
+    models: ["typesafe/jev-latest"],
+    run: (model, input) => gate(model, input, stopAsks, stopBands),
+    correct: (result: Gated, expected: string) => result.outcome === expected,
+  },
+  {
     name: "rate",
     cases: "formality",
     models,
@@ -280,6 +296,26 @@ export const calibrations: Readonly<Record<string, Calibration>> = {
         expected.passive || expected.hedge || expected.zombie
           ? "fault"
           : "plain",
+    }),
+  },
+  /** Holding is the act: wrong when the Door acted on a child the held notes named. */
+  "door-triage": {
+    outcomes: ["wake", "unsure", "hold"],
+    bands: doorBands,
+    act: "hold",
+    point: (result: Gated, expected: string) => ({
+      score: result.why.score,
+      right: expected,
+    }),
+  },
+  /** Calling a stop a report is the act: wrong when it asked, since the question then stays hidden. */
+  "stop-judge": {
+    outcomes: ["asks", "unsure", "reports"],
+    bands: stopBands,
+    act: "reports",
+    point: (result: Gated, expected: string) => ({
+      score: result.why.score,
+      right: expected,
     }),
   },
   rate: {
