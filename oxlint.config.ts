@@ -7,6 +7,13 @@ export default defineConfig({
   // pnpm typecheck runs the pinned TypeScript; the preset's tsrs check would repeat it.
   options: { typeCheck: false },
   ignorePatterns: [...cloudflare.ignorePatterns, "dist/**"],
+  overrides: [
+    {
+      // These print their result: the CLI's output, lab reports, hook replies.
+      files: ["src/cli.ts", "lab/**", "examples/**"],
+      rules: { "no-console": "off" },
+    },
+  ],
   rules: {
     // Off at adoption; each gets its own commit.
     "typescript/no-unsafe-type-assertion": "off",
@@ -20,7 +27,6 @@ export default defineConfig({
     "quality/no-unsafe-dictionary-type": "off",
     "unicorn/consistent-function-scoping": "off",
     "react-hooks/rules-of-hooks": "off",
-    "no-console": "off",
     "quality/no-array-filter-map": "off",
     "typescript/no-unsafe-call": "off",
     "quality/no-unknown-returns": "off",
