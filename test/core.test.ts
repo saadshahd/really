@@ -17,6 +17,7 @@ import {
   makeModel,
   permute,
   probability,
+  labRun,
   replay,
   route,
   scale,
@@ -286,6 +287,27 @@ describe("wrappers", () => {
       decide(budget(unpriced, 1, otherLedger), risks, {}),
     ).rejects.toMatchObject({ code: "SpendCap" });
     expect(spentUsd(otherLedger)).toBe(1);
+  });
+
+  it("lab rejects a case line with no id", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "really-"));
+    writeFileSync(join(dir, "c.jsonl"), '{"input":{},"expected":1}\n');
+    await expect(
+      labRun({
+        patterns: [
+          {
+            name: "p",
+            cases: "c",
+            models: ["cloudflare/clef-flash"],
+            run: async () => ({ costUsd: 0, latencyMs: 0 }),
+            correct: () => true,
+          },
+        ],
+        casesDir: dir,
+        fixturesDir: dir,
+        mode: "replay",
+      }),
+    ).rejects.toMatchObject({ code: "InvalidRecord" });
   });
 
   it("budget calls nothing when a ledger line is unreadable", async () => {

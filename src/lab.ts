@@ -1,8 +1,10 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { Schema } from "effect";
 import { addCosts } from "./answer.ts";
 import type { Spent } from "./answer.ts";
 import { ReallyError } from "./errors.ts";
+import { parseLines } from "./jsonl.ts";
 import type { Model } from "./model.ts";
 import { open } from "./open.ts";
 import type { Source } from "./open.ts";
@@ -42,14 +44,16 @@ export interface LabRow {
   readonly firstError?: string | undefined;
 }
 
+/** One case line; the pattern's run and correct read input and expected. */
+const Case = Schema.Struct({
+  id: Schema.String,
+  input: Schema.Unknown,
+  expected: Schema.Unknown,
+});
+
+/** The cases in `path`; a line it cannot read throws InvalidRecord. */
 const readCases = (path: string) =>
-  readFileSync(path, "utf8")
-    .split("\n")
-    .filter((line) => line.trim() !== "")
-    .map(
-      (line) =>
-        JSON.parse(line) as { id: string; input: unknown; expected: unknown },
-    );
+  parseLines(readFileSync(path, "utf8"), Case, path);
 
 const median = (values: ReadonlyArray<number>) => {
   if (values.length === 0) {
