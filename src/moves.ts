@@ -19,10 +19,12 @@ import type { Bands, Trace } from "./route.ts";
 /** Plain-sentence criteria, one probability each; or a Decision you declared. */
 export type Criteria = Decision | Readonly<Record<string, string>>;
 
+/** A Decision carries the tag "Decision"; plain criteria map names to sentences. */
+const isDecision = (criteria: Criteria): criteria is Decision =>
+  criteria._tag === "Decision";
+
 const asDecision = (name: string, criteria: Criteria): Decision =>
-  "_tag" in criteria && criteria._tag === "Decision"
-    ? (criteria as Decision)
-    : atomic(name, criteria as Readonly<Record<string, string>>);
+  isDecision(criteria) ? criteria : atomic(name, criteria);
 
 const spent = (answer: Answer): Spent => ({
   costUsd: answer.costUsd,

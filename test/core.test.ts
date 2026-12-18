@@ -1,7 +1,7 @@
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import type { StandardSchemaV1 } from "@standard-schema/spec";
+import { Schema } from "effect";
 import { describe, expect, it } from "vitest";
 import {
   atomic,
@@ -44,16 +44,9 @@ const counting = (inner: Model) => {
 
 describe("decide", () => {
   it("checks the input against the decision's Standard Schema", async () => {
-    const text: StandardSchemaV1<unknown, { text: string }> = {
-      "~standard": {
-        version: 1,
-        vendor: "test",
-        validate: (value) =>
-          typeof (value as any)?.text === "string"
-            ? { value: value as { text: string } }
-            : { issues: [{ message: "text must be a string" }] },
-      },
-    };
+    const text = Schema.toStandardSchemaV1(
+      Schema.Struct({ text: Schema.String }),
+    );
     const typed = decision({
       name: "typed@1",
       input: text,
@@ -64,7 +57,8 @@ describe("decide", () => {
       probability: 0.5,
     });
     await expect(
-      decide(model, typed, { text: 1 } as any),
+      // @ts-expect-error -- a number for text is the wrong input under test
+      decide(model, typed, { text: 1 }),
     ).rejects.toMatchObject({ code: "InvalidInput" });
   });
 });
@@ -182,7 +176,10 @@ describe("wrappers", () => {
       latencyMs: 30,
     });
     const answer = await decide(jury([a, b]), risks, {});
-    expect((answer.odds.destructive as any).probability).toBeCloseTo(0.4);
+    expect(answer.odds.destructive).toHaveProperty(
+      "probability",
+      expect.closeTo(0.4),
+    );
     expect(answer.odds.impact).toMatchObject({ rating: 1.5 });
     expect([answer.costUsd, answer.latencyMs, answer.model]).toEqual([
       3,
@@ -229,7 +226,7 @@ describe("wrappers", () => {
     });
     const answer = await decide(permute(leaning, 2), picked, {});
     expect(seen.sort()).toEqual(["a", "b"]);
-    expect((answer.odds.c as any).probabilities).toEqual({ a: 0.5, b: 0.5 });
+    expect(answer.odds.c).toHaveProperty("probabilities", { a: 0.5, b: 0.5 });
   });
 
   it("replay records once and answers again without the model", async () => {

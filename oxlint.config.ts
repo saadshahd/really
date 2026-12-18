@@ -18,11 +18,6 @@ export default defineConfig({
       files: ["src/model.ts"],
       rules: { "import/no-namespace": "off" },
     },
-    {
-      // load imports the module a user names; only its caller knows the export's type.
-      files: ["src/cli.ts"],
-      rules: { "quality/no-unknown-returns": "off" },
-    },
   ],
   rules: {
     // No React here; the rule reads any function named use as a hook.

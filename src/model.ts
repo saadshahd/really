@@ -22,7 +22,13 @@ import type { Answer } from "./answer.ts";
 import type { Decision } from "./decision.ts";
 import { ReallyError } from "./errors.ts";
 import { costOf } from "./prices.ts";
-import type { Json, LocateOdds, Odds, Question } from "./question.ts";
+import type {
+  Json,
+  LocateOdds,
+  Odds,
+  Question,
+  Unanswered,
+} from "./question.ts";
 
 /**
  * A model answers a decision about one input. Each provider is one;
@@ -106,8 +112,6 @@ const definitionOf = (decision: Decision) => {
   if (definition === undefined) {
     definition = EffectDecision.make({
       input: Schema.Json,
-      // Effect types Locate's image as a key of the input schema; Schema.Json
-      // has no fixed keys, so a really Locate names its image field by string.
       decisions: decision.questions as Record<
         string,
         | EffectDecision.Classify<string>
@@ -201,7 +205,10 @@ const fakeOdds = (question: Question, value: FakeAnswer): Odds => {
       return { rating, label: String(value), probabilities };
     }
     case "Locate":
-      return value as LocateOdds;
+      if (typeof value !== "object") {
+        throw new Error(`fake: a Locate question needs a box, not ${value}`);
+      }
+      return value;
   }
 };
 
@@ -217,18 +224,20 @@ export const fake = (
   makeModel(`fake/${name}`, async (decision, input) => {
     const given = answer(input, decision.questions);
     const odds = Object.fromEntries(
-      Object.entries(decision.questions).map(([key, question]) => {
-        const value = given[key];
-        return [
-          key,
-          value === undefined
-            ? {
-                unanswered: "Missing",
-                description: `fake/${name} gave no answer`,
-              }
-            : fakeOdds(question, value),
-        ];
-      }),
+      Object.entries(decision.questions).map(
+        ([key, question]): [string, Odds | Unanswered] => {
+          const value = given[key];
+          return [
+            key,
+            value === undefined
+              ? {
+                  unanswered: "Missing",
+                  description: `fake/${name} gave no answer`,
+                }
+              : fakeOdds(question, value),
+          ];
+        },
+      ),
     );
     return {
       decision: decision.name,
@@ -238,5 +247,5 @@ export const fake = (
       usage: {},
       costUsd: spent.costUsd ?? 0,
       latencyMs: spent.latencyMs ?? 0,
-    } as Answer;
+    };
   });

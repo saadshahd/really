@@ -14,8 +14,17 @@ export const decide = async <I, Qs extends Record<string, Question>>(
   decision: Decision<I, Qs>,
   input: I,
 ): Promise<Answer<Qs>> => {
+  const checked = await checkedInput(decision, input);
+  return (await model(decision, checked as Json)) as Answer<Qs>;
+};
+
+/** The input after the decision's Standard Schema; throws InvalidInput on its issues. */
+const checkedInput = async <I>(
+  decision: Decision<I, Record<string, Question>>,
+  input: I,
+): Promise<I> => {
   if (decision.input === undefined) {
-    return (await model(decision, input as Json)) as Answer<Qs>;
+    return input;
   }
   const result = await decision.input["~standard"].validate(input);
   if (result.issues !== undefined) {
@@ -24,5 +33,5 @@ export const decide = async <I, Qs extends Record<string, Question>>(
       `${decision.name}: ${result.issues.map((issue) => issue.message).join("; ")}`,
     );
   }
-  return (await model(decision, result.value as Json)) as Answer<Qs>;
+  return result.value;
 };

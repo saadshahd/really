@@ -22,7 +22,9 @@ const meanOdds = (
   if ("probability" in first) {
     return {
       probability: mean(
-        answered.map((odds) => (odds as typeof first).probability),
+        answered.flatMap((odds) =>
+          "probability" in odds ? [odds.probability] : [],
+        ),
       ),
     };
   }
@@ -34,8 +36,8 @@ const meanOdds = (
     labels.map((label) => [
       label,
       mean(
-        answered.map(
-          (odds) => (odds as typeof first).probabilities[label] ?? 0,
+        answered.map((odds) =>
+          "probabilities" in odds ? (odds.probabilities[label] ?? 0) : 0,
         ),
       ),
     ]),

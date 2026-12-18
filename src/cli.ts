@@ -89,13 +89,14 @@ const line = (result: Shown): string => {
 };
 
 /** The export `name` of the module at `path`; fails when it has none. */
-const load = async (path: string, name: string): Promise<unknown> => {
+/** The export `name` of the module at `path`, as the type the caller names. */
+const load = async <T>(path: string, name: string): Promise<T> => {
   const module: unknown = await import(pathToFileURL(resolve(path)).href);
   const value: unknown =
     typeof module === "object" && module !== null
       ? new Map(Object.entries(module)).get(name)
       : undefined;
-  return value ?? fail(`${path} has no export "${name}"`);
+  return (value ?? fail(`${path} has no export "${name}"`)) as T;
 };
 
 const sourceOf = (fixtures: string | undefined, record: boolean): Source =>
@@ -144,8 +145,9 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
       if (source.from !== "replay") {
         loadKeys(values.keys);
       }
-      const target = (await load(filePath, values.export)) as
-        Decision | ((model: Model, input: Json) => Promise<Shown>);
+      const target = await load<
+        Decision | ((model: Model, input: Json) => Promise<Shown>)
+      >(filePath, values.export);
       const input = Option.getOrElse(
         jsonOf(readFileSync(inputPath === "-" ? 0 : inputPath, "utf8")),
         () => fail(`${inputPath} holds no JSON`),
@@ -163,10 +165,7 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
         fail("lab has two commands: run, fit");
       }
       const labPath = resolve(values.lab);
-      const all = (await load(
-        labPath,
-        "patterns",
-      )) as ReadonlyArray<LabPattern>;
+      const all = await load<ReadonlyArray<LabPattern>>(labPath, "patterns");
       const patterns = all.filter(
         (p) =>
           (names.length === 0 || names.includes(p.name)) &&
@@ -190,9 +189,10 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
         const rows = await labRun(options);
         return values.json ? JSON.stringify(rows) : formatRows(rows);
       }
-      const calibrations = (await load(labPath, "calibrations")) as Readonly<
-        Record<string, Calibration>
-      >;
+      const calibrations = await load<Readonly<Record<string, Calibration>>>(
+        labPath,
+        "calibrations",
+      );
       const runs = await labResults(options);
       const rows = calibrate(
         runs,

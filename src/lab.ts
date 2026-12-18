@@ -189,7 +189,9 @@ export const labRun = async (
       firstError:
         failures.length === 0
           ? undefined
-          : String((failures[0] as Error)?.message ?? failures[0]),
+          : failures[0] instanceof Error
+            ? failures[0].message
+            : String(failures[0]),
     }),
   );
 
