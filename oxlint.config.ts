@@ -22,7 +22,6 @@ export default defineConfig({
   rules: {
     // Off at adoption; each gets its own commit.
     "typescript/no-unsafe-type-assertion": "off",
-    "quality/no-unsafe-dictionary-type": "off",
     "quality/no-unknown-returns": "off",
     // No React here; the rule reads any function named use as a hook.
     "react-hooks/rules-of-hooks": "off",

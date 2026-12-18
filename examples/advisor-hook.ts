@@ -24,6 +24,7 @@ import { join } from "node:path";
 import { advise } from "../lab/advise.ts";
 import { callInput } from "../lab/claude-code.ts";
 import { budget, model, replay } from "../src/index.ts";
+import type { Json } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
 if (existsSync(keys)) {
@@ -34,7 +35,7 @@ const root = join(import.meta.dirname, "..");
 const event = JSON.parse(readFileSync(0, "utf8")) as {
   readonly hook_event_name: string;
   readonly tool_name: string;
-  readonly tool_input: Readonly<Record<string, unknown>>;
+  readonly tool_input: Readonly<Record<string, Json>>;
 };
 
 if (event.hook_event_name !== "PermissionRequest") {

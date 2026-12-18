@@ -5,15 +5,17 @@
  * those are not the user's decisions, so they are left out.
  */
 
+import type { Json } from "../src/index.ts";
+
 /** A Claude Code tool call as the lab reads it: `{ tool, ...tool_input }`, the shape of lab/cases/permission.jsonl. */
 export type CallInput = { readonly tool: string } & Readonly<
-  Record<string, unknown>
+  Record<string, Json>
 >;
 
 /** The lab input for a tool call; a PreToolUse hook and a transcript give the same name and tool input. */
 export const callInput = (
   tool: string,
-  toolInput: Readonly<Record<string, unknown>> = {},
+  toolInput: Readonly<Record<string, Json>> = {},
 ): CallInput => ({ tool, ...toolInput });
 
 /** One tool call the user allowed or denied at a prompt. */
@@ -37,7 +39,7 @@ interface Block {
   readonly type: string;
   readonly id?: string;
   readonly name?: string;
-  readonly input?: Readonly<Record<string, unknown>>;
+  readonly input?: Readonly<Record<string, Json>>;
   readonly tool_use_id?: string;
 }
 

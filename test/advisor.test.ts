@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { freshCalls, verdictBeside } from "../lab/advise.ts";
 import { prompted } from "../lab/claude-code.ts";
 import { fake } from "../src/index.ts";
+import type { Json } from "../src/index.ts";
 
 const use = (id: string, command: string) =>
   JSON.stringify({
@@ -10,7 +11,7 @@ const use = (id: string, command: string) =>
       content: [{ type: "tool_use", id, name: "Bash", input: { command } }],
     },
   });
-const result = (id: string, extra: Record<string, unknown>) =>
+const result = (id: string, extra: Record<string, Json>) =>
   JSON.stringify({
     type: "user",
     timestamp: `2026-12-17T10:00:0${id.slice(-1)}Z`,
