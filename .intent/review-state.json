@@ -3,62 +3,64 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "bcee6f89355bc8b97c01c815281091bc287f10490f6b29f99ce599a6b056c479",
+      "fingerprint": "a9e5ce4a29cbbbdc7cadd2b2d5f1a0259160196f45e398a05c9675890fe1e17f",
       "snapshot": {
-        "lab/backfill.ts": "96a0237bf691598cf0fec74e9b37a6170c60518879dbe7e6eeef68169e973c68",
+        "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
         "skills/_artifacts/domain_map.yaml": "6016eb5bedb04c4a6f77cebdc39e00b1d0c092341686f3a0f0e386966273c6fa",
         "skills/_artifacts/skill_spec.md": "d4cd0216906637d77195c71bdd3f93d7b48daeaa453208f093f90a5783ef05bb",
         "skills/_artifacts/skill_tree.yaml": "e498dc02deb5e3c6e2e450aed1d37a102127de7f5da0c0e37ee2650a504b4e3d",
-        "skills/core/SKILL.md": "79ab9635ae52ab4955030af644976904ce03c050b9fa6b515b502a392cdd840c",
-        "src/cli.ts": "2033cce31939c1f148b3af29019bb594e5491b56a4a7eff3707199e9bde60d40",
-        "src/combine.ts": "976bb249b3c7d1fe1de02d0e15c36e6d7d9388a8b84b04baedafdb271b7514b7",
-        "src/decide.ts": "86e48cde44749345d563fc708583344ff0e42f5c0a371fbc805f5ea7e1865481",
-        "src/model.ts": "6f8d7b7de9c19e86ad8e665cb4eac6ae4b75f0fce83517bf7c50651b41fe17a3",
-        "src/moves.ts": "0ce3036e068e5e4d5233fa99cd0b10ef984579927ea25c121ba8a039bb715fbd",
+        "skills/core/SKILL.md": "9d408d165cca8146663890ba43e5759390340782b58f520248cd2a219f005a5f",
+        "src/cli.ts": "a4895a864066a0c8e5da3067c0a2e6854b31b9613864fde1aa68505c114951d7",
+        "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
+        "src/decide.ts": "b108ca0afdd15a9e24d5a889da613ca54154ed75cbcf846accf3c2cf6f795067",
+        "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
+        "src/moves.ts": "5933e5a4e495ab9b8600eab4938110571f8cd0f590a288d2310cd70307cf868a",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "The oxlint adoption adds no skill and moves no skill scope.",
+      "reason": "Parsing JSON records adds no skill and moves no skill scope.",
       "evidence": [
-        "git log bc0231a..HEAD touches no file under skills/_artifacts"
+        "git log 776089a..HEAD touches no file under skills/_artifacts"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "67a9677c6743f0c2fa1ff228c7a8fd515fce6846e1ecd1be650d0e16a6179e0a",
+      "fingerprint": "026ff21658066d48504649f72bbc9ad0693bdc66b2a043743cb49d781f80c119",
       "snapshot": {
-        "lab/backfill.ts": "96a0237bf691598cf0fec74e9b37a6170c60518879dbe7e6eeef68169e973c68",
+        "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/core/SKILL.md": "79ab9635ae52ab4955030af644976904ce03c050b9fa6b515b502a392cdd840c",
-        "src/cli.ts": "2033cce31939c1f148b3af29019bb594e5491b56a4a7eff3707199e9bde60d40",
-        "src/combine.ts": "976bb249b3c7d1fe1de02d0e15c36e6d7d9388a8b84b04baedafdb271b7514b7",
-        "src/decide.ts": "86e48cde44749345d563fc708583344ff0e42f5c0a371fbc805f5ea7e1865481",
-        "src/model.ts": "6f8d7b7de9c19e86ad8e665cb4eac6ae4b75f0fce83517bf7c50651b41fe17a3",
-        "src/moves.ts": "0ce3036e068e5e4d5233fa99cd0b10ef984579927ea25c121ba8a039bb715fbd",
+        "skills/core/SKILL.md": "9d408d165cca8146663890ba43e5759390340782b58f520248cd2a219f005a5f",
+        "src/cli.ts": "a4895a864066a0c8e5da3067c0a2e6854b31b9613864fde1aa68505c114951d7",
+        "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
+        "src/decide.ts": "b108ca0afdd15a9e24d5a889da613ca54154ed75cbcf846accf3c2cf6f795067",
+        "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
+        "src/moves.ts": "5933e5a4e495ab9b8600eab4938110571f8cd0f590a288d2310cd70307cf868a",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "updated",
-      "reason": "LabPattern.run now takes its case input as unknown; the lab section tells authors to name the input type.",
+      "reason": "Section 4 lists the new InvalidRecord error code; JSON records now parse through effect/Schema and the rest of the skill holds.",
       "evidence": [
-        "src/lab.ts LabPattern.run(model, input: unknown); skills/core/SKILL.md section 5"
+        "skills/core/SKILL.md names InvalidRecord",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:examples/advisor-hook.ts": {
-      "fingerprint": "3c19d5f9de103d17b66886cec8d44e5456d6ccd65f41885049783383a0bd5ffc",
+      "fingerprint": "40114af58eddffb4ae130b5ab613999238ae3b105a5727edbed9ac1dad639c9b",
       "snapshot": {
-        "examples/advisor-hook.ts": "7ebfc665f50d8562f25d29b8d60ff6ae454337cc5f9801e34e1429e67c980b1a"
+        "examples/advisor-hook.ts": "06716d2b9db3745c2921ee0763b419918a03a2a7f7ed84a619d30e12f399a477"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- examples/advisor-hook.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:lab/advise.ts": {
@@ -98,27 +100,29 @@
       ]
     },
     "source:lab/claude-code.ts": {
-      "fingerprint": "f372fe875168c141f448fe8283070e910f4849b8be9c431d0da49a1713cf1362",
+      "fingerprint": "70e6e774f1d61c0d69aa833c4fd0c5ecbe47afc1a32b65211a5a017a7661608d",
       "snapshot": {
-        "lab/claude-code.ts": "78f89a609f8138fdb843fcd3143a0cd5d4cd58bf84922b63dceeeb86e7c2e551"
+        "lab/claude-code.ts": "6f7225b714f81fd4f0fa56366b3b2f40c22c37451db3d5db11809181ef56c5a7"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- lab/claude-code.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:test/advisor.test.ts": {
-      "fingerprint": "32f3e40269da12325b17884790cf969f169795a55754cefb77acce461e23fbf0",
+      "fingerprint": "be65fb88a1667132f75d8b06dded3ec62bc05a01af0db680ac0e1e455e24d7e1",
       "snapshot": {
-        "test/advisor.test.ts": "65e370f44085a680cb412fc49eb5ebd3bc4866bb27819f10238f72ddd42ff617"
+        "test/advisor.test.ts": "c59ad4047d77c33558c817f6dee24db7763c0e56355743b196ff178c838d5c08"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- test/advisor.test.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:lab/fixtures/typesafe__jev-latest.jsonl": {
@@ -134,15 +138,16 @@
       ]
     },
     "source:examples/permission-hook.ts": {
-      "fingerprint": "5f90d4cfeab6e63fbe0280b0ad7b3eaaea553dcd4e62b87f2bcd69380805dafb",
+      "fingerprint": "855feaab56971d7b5c34c08d75e7cf3f10e4ec436e8c0264c374c29abf88cd95",
       "snapshot": {
-        "examples/permission-hook.ts": "11b3707a63dc8d239897aa699348748729ce352717de7ded6879190cf80503cf"
+        "examples/permission-hook.ts": "1370036db190c16bf0387fbfd72cbf34b2ec0993e486424d2e4c0c1a2e2f7668"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- examples/permission-hook.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:lefthook.yml": {
@@ -158,15 +163,16 @@
       ]
     },
     "source:oxlint.config.ts": {
-      "fingerprint": "7612ad0874d948148a81a3ca40a72a0fa83f62132037a2434af6b3583578b8b4",
+      "fingerprint": "074ee7621ce46db053cd5ac9c765654a9fbb4e2f18acb328404ef8d790ec71a2",
       "snapshot": {
-        "oxlint.config.ts": "c2fd9be4e0299780aeb817c86e97706ab68552de0c945dfb1cae07e70b6ad9ac"
+        "oxlint.config.ts": "cce9dab6ad5e1b0be78634cbd37bcc8dd787d6008c09c1105ae6fe41d44554ff"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- oxlint.config.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:src/answer.ts": {
@@ -182,15 +188,16 @@
       ]
     },
     "source:src/budget.ts": {
-      "fingerprint": "f194c51b37c217e4a0a463fb94fdd01755080d9a3973ececb54fc7060b6cc4e5",
+      "fingerprint": "8f969a20e4a09d9f67a233d539457488f95b733fe3de6a726fd515f4c4abc397",
       "snapshot": {
-        "src/budget.ts": "80e9c00080046b227b8b3aba9fc30de6525f6b1b9a44a19dcc5be34e2b610661"
+        "src/budget.ts": "da39b50843a7c74c72723be91fc28813fc90548cf70615d917028b6ec0c3b6a2"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- src/budget.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:src/calibrate.ts": {
@@ -206,39 +213,42 @@
       ]
     },
     "source:src/decision.ts": {
-      "fingerprint": "c78471db3f63a4ce23babd18dcf66b76d3e8867671e0ba034738a7a11677cfa6",
+      "fingerprint": "11ddcdd7d21e2b6b6c7ed9fd2edeacfb999cab2735f6d543a39f7aa7165072fe",
       "snapshot": {
-        "src/decision.ts": "d4f9e339e4bdfa78846d20bd81ddddca738fe477920b0d542f66083a03a088cd"
+        "src/decision.ts": "64b711f0382ab0588d585504086fbd9e615647094e47f95d939fc6ccedf9a67c"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- src/decision.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:src/lab.ts": {
-      "fingerprint": "343f14e0eaacf71684bd427c8cbdb2f04b7cd6aea166417ac1b333e2329f598c",
+      "fingerprint": "1da51a1d66b07e7a7573a9e0bf5e10bba91743aca15d5c2990dcc51a9a6d70b3",
       "snapshot": {
-        "src/lab.ts": "c8a6d2503dad6e3e2c261bac15404976d03a9515ee115550d7a326ba97ebcdd0"
+        "src/lab.ts": "374b352a29216cd05504c0d7df71c511d2e4ee04b61feb19ea5e204fdec742a8"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- src/lab.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:src/patterns.ts": {
-      "fingerprint": "45d58e32a3df44191b849e1bd7609a139cae9e066b8a8fcb35cabd7603ae47f8",
+      "fingerprint": "5954a852ab1dd1e0f8d32fb46f22134b3f5e35f1d534ea0ec5df5ce33969902f",
       "snapshot": {
-        "src/patterns.ts": "b1e4b183f4d2f8f2c79d71b2b8bb260d60f1dd0cfc809e82a529fd57823fe0b2"
+        "src/patterns.ts": "743ed7f7d6095c34b1309ff6ec42701fde203631f329e6072cb6e28fe875bfeb"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- src/patterns.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:src/prices.ts": {
@@ -266,15 +276,16 @@
       ]
     },
     "source:src/replay.ts": {
-      "fingerprint": "9c254b418d9bcb3791ca02f6726071f763b30ced062b51c0d8a1fbb1ef0e1eb2",
+      "fingerprint": "1f4ef32dc8c246c71ad7f9d52c1a8eedd7788e81707038531d4b4c87334e61f0",
       "snapshot": {
-        "src/replay.ts": "ddb2afbb883986c59ddfe281f4077f6cd6b89c3f801d6e01a4a4ebda22a6a874"
+        "src/replay.ts": "df3b5352ea4475c5f51c7528d243275af1bf4d99157e2f166e47cc25629acd20"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- src/replay.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     },
     "source:test/calibrate.test.ts": {
@@ -290,15 +301,42 @@
       ]
     },
     "source:test/core.test.ts": {
-      "fingerprint": "aa0c2126652da7bd6cb6f292c6df55f941a09b7531f74133462956e6356f8c9a",
+      "fingerprint": "e21eeda311b8a2e54a841ee0f758c294ea535d5d34a67c27dba4aaa790b54eba",
       "snapshot": {
-        "test/core.test.ts": "6e6bd011034b8f7c22443a5d9dc356cc90b1428c98e1a65cfa1b9d207a2d4038"
+        "test/core.test.ts": "e95f6acd357f2ebd21ea9b2c84d78787a4015e886e1bf0fedf9b16ec6c2eca08"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "git diff 776089a..HEAD -- test/core.test.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+      ]
+    },
+    "source:src/errors.ts": {
+      "fingerprint": "2bffafc38887c87bdeeefd5bce81ec2f764f4982294f31a9e0e003d5a2d263a1",
+      "snapshot": {
+        "src/errors.ts": "d22603ff5cdb8946b5217d5596ca3d232e78b17b421eeefa2b0a4255956b0bd1"
+      },
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
+      "outcome": "no-change",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "evidence": [
+        "git diff 776089a..HEAD -- src/errors.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+      ]
+    },
+    "source:src/jsonl.ts": {
+      "fingerprint": "bcaf0b50899bcdfb540e42ba943696a4f42e5f8175a79332ae98c894fa0165d7",
+      "snapshot": {
+        "src/jsonl.ts": "a5e3cd35a19f12cf62f01d456bbafc2b25df3c1e83f6bc903ce08bffb490f51e"
+      },
+      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
+      "outcome": "no-change",
+      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "evidence": [
+        "git diff 776089a..HEAD -- src/jsonl.ts",
+        "pnpm test 42 passed; lab run and lab fit output match 776089a"
       ]
     }
   }
