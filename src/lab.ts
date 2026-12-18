@@ -155,7 +155,7 @@ export const labResults = async (
               ]
             : [],
         ),
-        failures: settled.flatMap((result) =>
+        failures: settled.flatMap((result): ReadonlyArray<unknown> =>
           result.status === "rejected" ? [result.reason] : [],
         ),
       });

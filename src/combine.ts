@@ -5,7 +5,7 @@ import type { Decision } from "./decision.ts";
 import { makeModel } from "./model.ts";
 import type { Model } from "./model.ts";
 import { isUnanswered } from "./question.ts";
-import type { Classify, Odds, Unanswered } from "./question.ts";
+import type { Classify, Odds, Question, Unanswered } from "./question.ts";
 
 const mean = (values: ReadonlyArray<number>) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -141,7 +141,7 @@ export const permute = (model: Model, orders = 2): Model =>
     const rotated = (k: number): Decision =>
       makeDecision({
         name: decision.name,
-        questions: Object.fromEntries(
+        questions: Object.fromEntries<Question>(
           Object.entries(questions).map(([key, question]) => {
             if (question._tag !== "Classify") {
               return [key, question];
