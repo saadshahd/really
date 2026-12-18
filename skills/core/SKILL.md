@@ -53,6 +53,13 @@ each answer is a number for a probability, a label for a classify or a scale (su
 `impact: "None, it only reads"`), or `{ box }` for a locate. Fakes work from code only;
 the CLI takes provider ids.
 
+To send a provider's calls to a proxy, gateway or own server, pass an endpoint:
+`model(id, { baseURL, apiKey, headers })` or `open(id, source, capUsd, endpoint)`.
+`apiKey` and header values may be functions, run before every call, for tokens
+that expire; headers replace the key's `Authorization`. Unset fields fall back to
+`<VENDOR>_BASE_URL` and the provider's key variable; a key is needed only at the
+provider's own URL. Cost stays the model id's list price.
+
 Recordings live in `lab/fixtures/<model id with / as __>.jsonl` and exist only for
 what `really lab run --record` has asked. Recordings match the exact questions and input.
 A miss rejects with `MissingFixture`, naming the decision and the start of the input;

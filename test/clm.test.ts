@@ -1,5 +1,3 @@
-import { createServer } from "node:http";
-import type { IncomingMessage, Server, ServerResponse } from "node:http";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   classify,
@@ -10,60 +8,12 @@ import {
   probability,
   scale,
 } from "../src/index.ts";
-
-interface RecordedRequest {
-  readonly url: string | undefined;
-  readonly authorization: string | undefined;
-  readonly body: unknown;
-}
-
-const servers: Array<Server> = [];
-
-const startStub = async (
-  handler: (req: RecordedRequest, res: ServerResponse) => void,
-): Promise<{ readonly baseUrl: string; readonly requests: Array<RecordedRequest> }> => {
-  const requests: Array<RecordedRequest> = [];
-  const server = createServer((req: IncomingMessage, res: ServerResponse) => {
-    const chunks: Array<Buffer> = [];
-    req.on("data", (chunk: Buffer) => chunks.push(chunk));
-    req.on("end", () => {
-      const raw = Buffer.concat(chunks).toString("utf8");
-      const recorded: RecordedRequest = {
-        url: req.url,
-        authorization: req.headers.authorization,
-        body: raw === "" ? undefined : JSON.parse(raw),
-      };
-      requests.push(recorded);
-      handler(recorded, res);
-    });
-  });
-  servers.push(server);
-  await new Promise<void>((resolve) => {
-    server.listen(0, "127.0.0.1", () => resolve());
-  });
-  const address = server.address();
-  if (address === null || typeof address === "string") {
-    throw new Error("expected TCP address from loopback stub");
-  }
-  return { baseUrl: `http://127.0.0.1:${address.port}`, requests };
-};
+import { closeStubs, respondJson, startStub } from "./stub.ts";
 
 afterEach(async () => {
   vi.unstubAllEnvs();
-  await Promise.all(
-    servers.splice(0).map(
-      (server) =>
-        new Promise<void>((resolve, reject) => {
-          server.close((err) => (err ? reject(err) : resolve()));
-        }),
-    ),
-  );
+  await closeStubs();
 });
-
-const respondJson = (res: ServerResponse, status: number, payload: unknown) => {
-  res.writeHead(status, { "content-type": "application/json" });
-  res.end(JSON.stringify(payload));
-};
 
 const mixedDecision = decision({
   name: "clm-mixed@1",

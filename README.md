@@ -28,6 +28,34 @@ the full guide for agents:
 npx @saadshahd/really skills get core
 ```
 
+## Send calls somewhere else
+
+The model id picks the protocol and the price. A second argument picks where
+calls go and how they sign in, for every provider:
+
+```ts
+import { model } from "@saadshahd/really"
+
+const live = model("openai/gpt-test", {
+  baseURL: "https://proxy.example.com/openai/v1",
+  apiKey: () => readFreshToken(), // run before every call
+  headers: { "x-team": "search" },
+})
+```
+
+| Case | Set |
+| --- | --- |
+| A proxy or gateway in front of a provider | `baseURL`, and `headers` it needs |
+| A token that expires | `apiKey` as a function; it runs before each call |
+| A server that wants its own auth header | `headers: { authorization: ... }`; it replaces the key |
+| A self-hosted server with no auth | `baseURL` alone; no key is sent |
+
+Each field falls back to the environment: `<VENDOR>_BASE_URL` (such as
+`OPENAI_BASE_URL`), then the provider's key variable. A key is needed only at
+the provider's own URL. A `baseURL` with a query or fragment fails loud.
+`open(id, source, capUsd, endpoint)` takes the same endpoint. Cost is still the
+model id's list price, whatever the endpoint charges.
+
 ## Licence
 
 MIT, in `LICENSE`. Dependency licences are in `THIRD_PARTY_NOTICES.md`.

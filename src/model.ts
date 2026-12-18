@@ -8,6 +8,8 @@ import * as Schema from "effect/Schema";
 import * as EffectDecision from "effect/ai/Decision";
 import * as DecisionModel from "effect/ai/DecisionModel";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
+import * as HttpClient from "effect/http/HttpClient";
+import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import {
   CloudflareClient,
   CloudflareDecisionModel,
@@ -46,81 +48,184 @@ export const makeModel = (
   decide: (decision: Decision, input: Json) => Promise<Answer>,
 ): Model => Object.assign(decide, { id });
 
-const env = (name: string): Redacted.Redacted<string> => {
+/** A secret, or a function that returns one on each call, for tokens that expire. */
+export type Secret = string | (() => string | Promise<string>);
+
+/**
+ * Where a provider's calls go and how they authenticate. Each field falls back to the
+ * provider's environment variables, then to the provider's own URL.
+ */
+export interface Endpoint {
+  /** Base URL the provider's paths are appended to; else <VENDOR>_BASE_URL. */
+  readonly baseURL?: string;
+  /** Sent as a Bearer token; else the provider's key variable. Needed only at the provider's own URL. */
+  readonly apiKey?: Secret;
+  /** Sent on every call, after the key, so an Authorization header here replaces it. */
+  readonly headers?: Readonly<Record<string, Secret>>;
+}
+
+/** Auth comes only from `transformClient`, so no client gets a key of its own. */
+type ClientLayer = (options: {
+  readonly apiUrl: string | undefined;
+  readonly transformClient: (client: HttpClient.HttpClient) => HttpClient.HttpClient;
+}) => Layer.Layer<DecisionModel.DecisionModel, never, HttpClient.HttpClient>;
+
+interface Vendor {
+  readonly baseEnv: string;
+  readonly keyEnv: string;
+  /** A provider with its own URL needs a key there; one without (clm) never does. */
+  readonly ownUrl: boolean;
+  readonly apiUrl?: (base: string | undefined) => string;
+  readonly layer: (name: string) => ClientLayer;
+}
+
+const clmApiUrl = (raw: string | undefined): string => {
+  const base = (raw ?? "http://127.0.0.1:8700").replace(/\/+$/, "");
+  return base.endsWith("/v1") ? base : `${base}/v1`;
+};
+
+const typeSafeLayer = (name: string): ClientLayer => (options) =>
+  TypeSafeDecisionModel.layer({ model: name }).pipe(
+    Layer.provide(TypeSafeClient.layer(options)),
+  );
+
+const vendors: Readonly<Record<string, Vendor>> = {
+  typesafe: {
+    baseEnv: "TYPESAFE_BASE_URL",
+    keyEnv: "TYPESAFE_API_KEY",
+    ownUrl: true,
+    layer: typeSafeLayer,
+  },
+  clm: {
+    baseEnv: "CLM_BASE_URL",
+    keyEnv: "CLM_API_KEY",
+    ownUrl: false,
+    apiUrl: clmApiUrl,
+    layer: typeSafeLayer,
+  },
+  cloudflare: {
+    baseEnv: "CLOUDFLARE_BASE_URL",
+    keyEnv: "CLOUDFLARE_API_TOKEN",
+    ownUrl: true,
+    layer: (name) => (options) =>
+      CloudflareDecisionModel.layer({ model: name }).pipe(
+        Layer.provide(
+          CloudflareClient.layer({
+            ...options,
+            accountId: Redacted.value(required("CLOUDFLARE_ACCOUNT_ID")),
+            apiKey: Redacted.make(""),
+          }),
+        ),
+      ),
+  },
+  openrouter: {
+    baseEnv: "OPENROUTER_BASE_URL",
+    keyEnv: "OPENROUTER_API_KEY",
+    ownUrl: true,
+    layer: (name) => (options) =>
+      OpenRouterDecisionModel.layer({ model: name }).pipe(
+        Layer.provide(OpenRouterClient.layer(options)),
+      ),
+  },
+  openai: {
+    baseEnv: "OPENAI_BASE_URL",
+    keyEnv: "OPENAI_API_KEY",
+    ownUrl: true,
+    layer: (name) => (options) =>
+      OpenAiDecisionModel.layer({ model: name }).pipe(
+        Layer.provide(OpenAiClient.layer(options)),
+      ),
+  },
+};
+
+const fromEnv = (name: string): string | undefined => {
   const value = process.env[name];
-  if (value === undefined || value === "") {
+  return value === undefined || value === "" ? undefined : value;
+};
+
+const required = (name: string): Redacted.Redacted<string> => {
+  const value = fromEnv(name);
+  if (value === undefined) {
     throw new ReallyError("UnknownProvider", `set ${name} for a live call`);
   }
   return Redacted.make(value);
 };
 
-const optionalEnv = (name: string): Redacted.Redacted<string> | undefined => {
-  const value = process.env[name];
-  return value === undefined || value === "" ? undefined : Redacted.make(value);
-};
-
-const clmApiUrl = (raw = process.env.CLM_BASE_URL): string => {
-  const base = (raw && raw !== "" ? raw : "http://127.0.0.1:8700").replace(
-    /\/+$/,
-    "",
-  );
-  return base.endsWith("/v1") ? base : `${base}/v1`;
-};
-
-const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
-  const [vendor, ...rest] = id.split("/");
-  const name = rest.join("/");
-  const http = FetchHttpClient.layer;
-  switch (vendor) {
-    case "typesafe":
-      return TypeSafeDecisionModel.layer({ model: name }).pipe(
-        Layer.provide(
-          TypeSafeClient.layer({ apiKey: env("TYPESAFE_API_KEY") }),
-        ),
-        Layer.provide(http),
-      );
-    case "clm":
-      return TypeSafeDecisionModel.layer({ model: name }).pipe(
-        Layer.provide(
-          TypeSafeClient.layer({
-            apiUrl: clmApiUrl(),
-            apiKey: optionalEnv("CLM_API_KEY"),
-          }),
-        ),
-        Layer.provide(http),
-      );
-    case "cloudflare":
-      return CloudflareDecisionModel.layer({
-        model: name,
-      }).pipe(
-        Layer.provide(
-          CloudflareClient.layer({
-            accountId: Redacted.value(env("CLOUDFLARE_ACCOUNT_ID")),
-            apiKey: env("CLOUDFLARE_API_TOKEN"),
-          }),
-        ),
-        Layer.provide(http),
-      );
-    case "openrouter":
-      return OpenRouterDecisionModel.layer({ model: name }).pipe(
-        Layer.provide(
-          OpenRouterClient.layer({ apiKey: env("OPENROUTER_API_KEY") }),
-        ),
-        Layer.provide(http),
-      );
-    case "openai":
-      return OpenAiDecisionModel.layer({
-        model: name,
-      }).pipe(
-        Layer.provide(OpenAiClient.layer({ apiKey: env("OPENAI_API_KEY") })),
-        Layer.provide(http),
-      );
-    default:
+/** A secret's failure is a defect, so it reaches the caller as this ReallyError. */
+const reveal = (id: string, secret: Secret) =>
+  Effect.promise(async () => {
+    if (typeof secret === "string") {
+      return secret;
+    }
+    try {
+      return await secret();
+    } catch (error) {
       throw new ReallyError(
-        "UnknownProvider",
-        `unknown model "${id}"; use typesafe/, cloudflare/, openrouter/, openai/ or clm/`,
+        "Provider",
+        `${id}: a secret function failed: ${error instanceof Error ? error.message : String(error)}`,
       );
+    }
+  });
+
+const checkedBaseURL = (id: string, raw: string | undefined) => {
+  if (raw === undefined) {
+    return undefined;
   }
+  const url = URL.parse(raw);
+  if (url === null) {
+    throw new ReallyError("InvalidInput", `${id}: baseURL is no URL: ${raw}`);
+  }
+  if (url.search !== "" || url.hash !== "") {
+    throw new ReallyError(
+      "InvalidInput",
+      `${id}: baseURL must hold no query or fragment, since paths are appended to it: ${url.origin}${url.pathname}`,
+    );
+  }
+  return raw.replace(/\/+$/, "");
+};
+
+const layerOf = (
+  id: string,
+  endpoint: Endpoint,
+): Layer.Layer<DecisionModel.DecisionModel> => {
+  const [prefix = "", ...rest] = id.split("/");
+  const vendor = vendors[prefix];
+  if (vendor === undefined) {
+    throw new ReallyError(
+      "UnknownProvider",
+      `unknown model "${id}"; use typesafe/, cloudflare/, openrouter/, openai/ or clm/`,
+    );
+  }
+  const base = checkedBaseURL(id, endpoint.baseURL ?? fromEnv(vendor.baseEnv));
+  const apiUrl = vendor.apiUrl ? vendor.apiUrl(base) : base;
+  const key: Secret | undefined = endpoint.apiKey ?? fromEnv(vendor.keyEnv);
+  if (key === undefined && vendor.ownUrl && base === undefined) {
+    required(vendor.keyEnv);
+  }
+  const headers = Object.entries(endpoint.headers ?? {});
+  const transformClient = (client: HttpClient.HttpClient) =>
+    client.pipe(
+      HttpClient.mapRequestEffect((request) =>
+        Effect.gen(function* () {
+          let next =
+            key === undefined
+              ? HttpClientRequest.removeHeader(request, "authorization")
+              : HttpClientRequest.bearerToken(request, yield* reveal(id, key));
+          for (const [name, value] of headers) {
+            next = HttpClientRequest.setHeader(
+              next,
+              name,
+              yield* reveal(id, value),
+            );
+          }
+          return next;
+        }),
+      ),
+    );
+  return vendor.layer(rest.join("/"))({
+    apiUrl,
+    transformClient,
+  }).pipe(Layer.provide(FetchHttpClient.layer));
 };
 
 const definitions = new WeakMap<
@@ -152,14 +257,14 @@ const definitionOf = (decision: Decision) => {
 /**
  * A live provider: "typesafe/jev-latest", "cloudflare/clef", "cloudflare/clef-flash",
  * "openrouter/<model>" (text only), "openai/<model>" or "clm/<model>" (local/self-hosted,
- * uses CLM_BASE_URL defaulting to http://127.0.0.1:8700 and optional CLM_API_KEY).
- * Reads its key from the environment at the first call. Each hosted call costs money:
- * wrap it in budget().
+ * defaulting to http://127.0.0.1:8700). The id picks the protocol and the price; the
+ * endpoint picks where calls go and how they authenticate. Reads the environment at the
+ * first call. Each hosted call costs money: wrap it in budget().
  */
-export const model = (id: string): Model => {
+export const model = (id: string, endpoint: Endpoint = {}): Model => {
   let layer: Layer.Layer<DecisionModel.DecisionModel> | undefined;
   return makeModel(id, async (decision, input) => {
-    layer ??= layerOf(id);
+    layer ??= layerOf(id, endpoint);
     const started = performance.now();
     const exit = await Effect.runPromiseExit(
       DecisionModel.decideSettled(definitionOf(decision), { input }).pipe(
