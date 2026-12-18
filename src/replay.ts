@@ -1,11 +1,5 @@
 import { createHash } from "node:crypto";
-import {
-  appendFileSync,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  readFileSync,
-} from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Effect, Schema } from "effect";
 import type { Answer } from "./answer.ts";
@@ -94,12 +88,6 @@ const read = (path: string): Map<string, Answer> =>
         )
       : [],
   );
-
-/** Every answer recorded under `dir`, whatever the model; an unreadable line throws InvalidRecord. */
-export const recorded = (dir: string): ReadonlyArray<Answer> =>
-  readdirSync(dir)
-    .filter((name) => name.endsWith(".jsonl"))
-    .flatMap((name) => [...read(join(dir, name)).values()]);
 
 /**
  * Record once, replay free. In "replay" mode a call answers from

@@ -16,8 +16,7 @@ import type { Model } from "./model.ts";
 import type { Json, Odds, Unanswered } from "./question.ts";
 import type { Answer, Spent } from "./answer.ts";
 import { open } from "./open.ts";
-import { recorded } from "./replay.ts";
-import { formatValue, parseLog, value } from "./value.ts";
+import { formatValue, parseCalls, parseLog, value } from "./value.ts";
 import type { Source } from "./open.ts";
 
 const usage = `really: declare decisions in code, run them on decision models
@@ -25,7 +24,7 @@ const usage = `really: declare decisions in code, run them on decision models
   really decide <file.ts> <input.json|-> --model <id> [--fixtures dir] [--record] [--json]
   really lab run [pattern...] [--cases set] [--model id,id] [--lab lab/index.ts] [--record]
   really lab fit [pattern...] [--cases set] [--model id,id] [--accuracy 0.9,0.95,1]
-  really value --log <decide.log> --record <dir>
+  really value --log <decide.log> --calls <calls.jsonl>
   really skills list
   really skills get <name>
 
@@ -35,7 +34,7 @@ Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/
 --record calls live and records.
 lab run --record wraps each live model in the lab's guard export, its spend cap.
 Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.
-value joins roundup's decide.log with the answers recorded under <dir>: per point,
+value joins each line of roundup's decide.log to its own row of the add-on's calls.jsonl: per point,
 how often the provider agreed with what happened, against the base rate, plus latency and cost.
 It reads files only and calls no provider.
 lab reads each case set and its recordings from <lab>/cases and <lab>/fixtures,
@@ -116,13 +115,13 @@ const sourceOf = (fixtures: string | undefined, record: boolean): Source =>
       : { from: "replay", dir: fixtures };
 
 const main = async (argv: ReadonlyArray<string>): Promise<string> => {
-  /* value takes --record <dir>; the other commands take --record as a flag, so it parses apart. */
+  /* value takes its own flags, so it parses apart. */
   if (argv[0] === "value") {
     const { values } = parseArgs({
       args: argv.slice(1),
       options: {
         log: { type: "string" },
-        record: { type: "string" },
+        calls: { type: "string" },
         help: { type: "boolean", short: "h", default: false },
       },
     });
@@ -130,9 +129,12 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
       return usage;
     }
     const log = values.log ?? fail("value needs --log <decide.log>");
-    const dir = values.record ?? fail("value needs --record <dir>");
+    const calls = values.calls ?? fail("value needs --calls <calls.jsonl>");
     return formatValue(
-      value(parseLog(readFileSync(log, "utf8"), log), recorded(dir)),
+      value(
+        parseLog(readFileSync(log, "utf8"), log),
+        parseCalls(readFileSync(calls, "utf8"), calls),
+      ),
     );
   }
   const { positionals, values } = parseArgs({
