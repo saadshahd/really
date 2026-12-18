@@ -25,13 +25,15 @@ export default defineConfig({
     },
   ],
   rules: {
-    // Off at adoption; each gets its own commit.
-    "typescript/no-unsafe-type-assertion": "off",
     // No React here; the rule reads any function named use as a hook.
     "react-hooks/rules-of-hooks": "off",
     // Arrays here hold tens of items; filter then map reads clearest.
     "quality/no-array-filter-map": "off",
     // A helper used in one function stays beside that use.
     "unicorn/consistent-function-scoping": "off",
+    // Casts read JSON the repo wrote (cases, fixtures, ledger, hook input) or
+    // narrow a generic the compiler cannot follow, such as Answer<Qs> from a
+    // Model. Turning this on needs a parse step for each JSON record.
+    "typescript/no-unsafe-type-assertion": "off",
   },
 });
