@@ -4,6 +4,7 @@
  * `really lab fit` fits each pattern's bands with `calibrations`.
  */
 import { readFileSync } from "node:fs";
+import { budget } from "./budget.ts";
 import type { Calibration } from "../src/calibrate.ts";
 import {
   cascade,
@@ -36,6 +37,9 @@ import {
 } from "./decisions.ts";
 import { advise } from "./advise.ts";
 import { doorBands, doorNeed, stopAsks, stopBands } from "./roundup.ts";
+
+/** The lab's spend cap: `really lab run --record` calls live only through this, $5 in all, kept in .really/spend.jsonl. */
+export const guard = (live: Model): Model => budget(live, 5);
 
 /** Auto-approval is what matters live: right when the gate acts exactly on the commands the user allowed. */
 const approvedRight = (result: Gated, expected: string) =>

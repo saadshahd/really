@@ -6,7 +6,6 @@ import { describe, expect, it } from "vitest";
 import {
   atomic,
   batch,
-  budget,
   cascade,
   classify,
   decide,
@@ -22,7 +21,6 @@ import {
   route,
   scale,
   score,
-  spentUsd,
 } from "../src/index.ts";
 import type { Model } from "../src/index.ts";
 
@@ -260,32 +258,6 @@ describe("wrappers", () => {
     expect(await decide(replay(unpriced, dir), risks, {})).toEqual(recorded);
   });
 
-  it("budget stops at the cap and closes on a call with no known cost", async () => {
-    const dir = mkdtempSync(join(tmpdir(), "really-"));
-    const ledger = join(dir, "spend.jsonl");
-    const priced = budget(
-      fake("f", () => ({ destructive: 0.1, impact: "none" }), { costUsd: 0.6 }),
-      1,
-      ledger,
-    );
-    await decide(priced, risks, {});
-    await decide(priced, risks, {});
-    expect(spentUsd(ledger)).toBeCloseTo(1.2);
-    await expect(decide(priced, risks, {})).rejects.toMatchObject({
-      code: "SpendCap",
-    });
-
-    const unpriced = makeModel("unpriced", async (d, input) => ({
-      ...(await fake("f", () => ({}))(d, input)),
-      costUsd: undefined,
-    }));
-    const otherLedger = join(dir, "other.jsonl");
-    await expect(
-      decide(budget(unpriced, 1, otherLedger), risks, {}),
-    ).rejects.toMatchObject({ code: "SpendCap" });
-    expect(spentUsd(otherLedger)).toBe(1);
-  });
-
   it("lab rejects a case line with no id", async () => {
     const dir = mkdtempSync(join(tmpdir(), "really-"));
     writeFileSync(join(dir, "c.jsonl"), '{"input":{},"expected":1}\n');
@@ -305,23 +277,6 @@ describe("wrappers", () => {
         mode: "replay",
       }),
     ).rejects.toMatchObject({ code: "InvalidRecord" });
-  });
-
-  it("budget calls nothing when a ledger line is unreadable", async () => {
-    const ledger = join(mkdtempSync(join(tmpdir(), "really-")), "spend.jsonl");
-    writeFileSync(
-      ledger,
-      '{"at":"x","model":"m","costUsd":0.1}\n{"costUsd":"0"}\n',
-    );
-    let called = false;
-    const watched = makeModel("watched", async (d, input) => {
-      called = true;
-      return fake("f", () => ({}))(d, input);
-    });
-    await expect(
-      decide(budget(watched, 5, ledger), risks, {}),
-    ).rejects.toMatchObject({ code: "InvalidRecord" });
-    expect(called).toBe(false);
   });
 });
 

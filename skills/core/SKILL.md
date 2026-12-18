@@ -3,7 +3,7 @@ name: core
 description: >
   Build an agent decision with really: declare questions about one input in
   code, then gate, pick, rank, rate, check, find or watch with them, or compose
-  the core (decide, score, route, cascade, jury, budget, replay) yourself, on
+  the core (decide, score, route, cascade, jury, replay) yourself, on
   Cloudflare Clef, TypeSafe Jev, OpenRouter, OpenAI or CLM decision models, live or
   from recordings. Use when an agent step turns state into one of a known set
   of outcomes, a point on a scale, or a box on an image.
@@ -21,7 +21,7 @@ sources:
 metadata:
   purpose: >
     Teach an agent the really SDK and CLI: decisions, models and wrappers,
-    pure functions on answers, the seven moves, recordings and the spend cap.
+    pure functions on answers, the seven moves, and recordings.
   version: "0.1.0"
   library_version: "0.1.0"
 ---
@@ -54,7 +54,7 @@ each answer is a number for a probability, a label for a classify or a scale (su
 the CLI takes provider ids.
 
 To send a provider's calls to a proxy, gateway or own server, pass an endpoint:
-`model(id, { baseURL, apiKey, headers })` or `open(id, source, capUsd, endpoint)`.
+`model(id, { baseURL, apiKey, headers })` or `open(id, source, endpoint)`.
 `apiKey` and header values may be functions, run before every call, for tokens
 that expire; headers replace the key's `Authorization`. Unset fields fall back to
 `<VENDOR>_BASE_URL` and the provider's key variable; a key is needed only at the
@@ -112,7 +112,7 @@ why.outcome, why.margins, why.notTaken
 | Kind | Functions |
 | --- | --- |
 | Questions | `probability(text, criteria?)`, `classify(text, labels)`, `scale(text, levels)`, `locate(imageField, target)`; `decision({ name, input?, questions })`; `atomic(name, { key: text })` |
-| Model → Model | `cascade([cheap, strong], { sure })`, `jury(models)`, `budget(model, usd)`, `replay(model, dir, mode)`, `batch(model)`, `permute(model, orders)` |
+| Model → Model | `cascade([cheap, strong], { sure })`, `jury(models)`, `replay(model, dir, mode)`, `batch(model)`, `permute(model, orders)` |
 | Pure on answers | `score.any`, `score.all`, `score.weighted`, `score.noisyOr`, `route(score, bands)`, `fit(points, { accuracy, outcomes })` |
 | Types | `Model`, `Answer`, `Decision`, `Trace`, `Bands`, `Gated` and the other move results |
 
@@ -144,7 +144,7 @@ the whole JSONL row. `gate.ts` takes the model from `--model`; it calls no `open
 with `outcome` and `why` it prints `<outcome> <why.score>  <latency>ms  $<cost>`; for an
 Answer it prints each question's odds; `--json` prints the whole result. Errors print
 `error <code>: <message>` and exit 1. Codes: `InvalidInput`, `InvalidRecord`,
-`Unanswered`, `MissingFixture`, `SpendCap`, `UnknownProvider`, `Provider`.
+`Unanswered`, `MissingFixture`, `UnknownProvider`, `Provider`.
 
 ## 5. Measure it in the lab
 

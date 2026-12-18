@@ -3,62 +3,62 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "eb85d0c5fd4e09fa64733db90c90db424331469e21a7ca582adebcb8c4a95fcb",
+      "fingerprint": "7aaddcef6b80a735ec8f18ec92bae1912f39b4a6af3f7600fc1709d94db613d4",
       "snapshot": {
-        "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
+        "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
-        "skills/_artifacts/domain_map.yaml": "de2252a7dcababf0fcca32578a6b130e9d9beceb15e626105a5649a9ace82a19",
-        "skills/_artifacts/skill_spec.md": "5cf8fb3b30ae517bbf72070d9c06a259a07d10e3282546454717ce5bf60b9b82",
-        "skills/_artifacts/skill_tree.yaml": "eca2977af6be33b90e8cb428ff8a880a84f64c627cb9290a54e0079f4a4d2f7d",
-        "skills/core/SKILL.md": "afdadd11e9685aecbaf98ed6fb10cce92d0a043d92c2f67ef20dd8d7757a5f34",
-        "src/cli.ts": "535a776c322dd2e290401c4e14c6d2c7152bc1ec1ad8c59e48e2119c435bf716",
+        "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
+        "skills/_artifacts/domain_map.yaml": "6ef9660f228b9b259b9748577c8d48c39bfe64a4e4b8cebe5f7b4d41509309d6",
+        "skills/_artifacts/skill_spec.md": "5bde2f49a63fc9a33292033e849405bbf77f82d4fc1ecb9f65f8770c93c94a39",
+        "skills/_artifacts/skill_tree.yaml": "20cfb71649a9e8056b0d745ebde72217e16e0a914053135a8f9fdfe86e3e226e",
+        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
+        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
+        "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
-        "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
+        "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "value --help prints usage",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/cli.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
+        "Changed: lab/backfill.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "ff073c439ec37fca2dd81be9f751b0f4a92c28f119916b8ca28fc23790e1a762",
+      "fingerprint": "6f20ef4bfb861a74c8409baaa49e7f55459a5f35c1047cc1cf486d9c22fe9dc0",
       "snapshot": {
-        "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
+        "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
-        "skills/core/SKILL.md": "afdadd11e9685aecbaf98ed6fb10cce92d0a043d92c2f67ef20dd8d7757a5f34",
-        "src/cli.ts": "535a776c322dd2e290401c4e14c6d2c7152bc1ec1ad8c59e48e2119c435bf716",
+        "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
+        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
+        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
+        "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
-        "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
+        "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "value --help prints usage",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/cli.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
+        "Changed: lab/backfill.ts, lab/index.ts, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:examples/advisor-hook.ts": {
-      "fingerprint": "635f44e5ae4882772f312cd2361b78b6363aab385afa19ec1aff0f016a1fca27",
+      "fingerprint": "663315ac751608e3db7b20531ba1cceb9b3575c8fa6972823d8a4fa33aafdf6c",
       "snapshot": {
-        "examples/advisor-hook.ts": "5f89922028fa3b72d22321d409823e98caaa92f916d6ec0e0d9b2cf1aaf7ff27"
+        "examples/advisor-hook.ts": "22fa0561567cb806afaa0888f733f8fc43ba94a410f81c67398292f3b6150c98"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
-      "outcome": "out-of-scope",
-      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "examples/advisor-hook.ts"
+        "Changed: examples/advisor-hook.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lab/advise.ts": {
@@ -136,16 +136,15 @@
       ]
     },
     "source:examples/permission-hook.ts": {
-      "fingerprint": "855feaab56971d7b5c34c08d75e7cf3f10e4ec436e8c0264c374c29abf88cd95",
+      "fingerprint": "6424ac129868f3159870e068d8dea9cb39343f7e620218ac45e462f6f53147cc",
       "snapshot": {
-        "examples/permission-hook.ts": "1370036db190c16bf0387fbfd72cbf34b2ec0993e486424d2e4c0c1a2e2f7668"
+        "examples/permission-hook.ts": "c5be687e6198a335e7d8ebf125c80012944f57dba629604de6d74812918c6dfa"
       },
-      "head": "c2da04fab0206d1392e8f67009dff441a71c71ff",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "git diff 776089a..HEAD -- examples/permission-hook.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "Changed: examples/permission-hook.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lefthook.yml": {
@@ -186,16 +185,15 @@
       ]
     },
     "source:src/budget.ts": {
-      "fingerprint": "8f969a20e4a09d9f67a233d539457488f95b733fe3de6a726fd515f4c4abc397",
+      "fingerprint": "50ba56f141398ca541eb8b8d28f010bd4433d3111e66bd018d77b32fb9ce2a29",
       "snapshot": {
-        "src/budget.ts": "da39b50843a7c74c72723be91fc28813fc90548cf70615d917028b6ec0c3b6a2"
+        "src/budget.ts": null
       },
-      "head": "c2da04fab0206d1392e8f67009dff441a71c71ff",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "git diff 776089a..HEAD -- src/budget.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "Changed: src/budget.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/calibrate.ts": {
@@ -224,15 +222,15 @@
       ]
     },
     "source:src/lab.ts": {
-      "fingerprint": "016eaea3f541d0ea750afd58dbe9f1f602f08cd5ad65f6c1245786c2224aa402",
+      "fingerprint": "e579b8505c807a4515e4ed896098e94c314d67e3ec9b158285fa3377e2cd3c6b",
       "snapshot": {
-        "src/lab.ts": "1c4f9571c06e29a9241ed796f1d254fb533eaa53d5bf21818cbdc1f99f6250a4"
+        "src/lab.ts": "8f450bdf1b0871d843b0b0bbdba9e0c5a3264765e5b5f421543c6c506c251d7b"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/lab.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/lab.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/patterns.ts": {
@@ -297,29 +295,27 @@
       ]
     },
     "source:test/core.test.ts": {
-      "fingerprint": "e21eeda311b8a2e54a841ee0f758c294ea535d5d34a67c27dba4aaa790b54eba",
+      "fingerprint": "5254429d6e36260fe738f778f55f7057a959c6ddb0bb08b280b9d3ff94d8f55e",
       "snapshot": {
-        "test/core.test.ts": "e95f6acd357f2ebd21ea9b2c84d78787a4015e886e1bf0fedf9b16ec6c2eca08"
+        "test/core.test.ts": "6796d54a9826ae283ffb4d7df7fd8d41652799f3bb840ac1d857e7b1c38636f8"
       },
-      "head": "c2da04fab0206d1392e8f67009dff441a71c71ff",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "git diff 776089a..HEAD -- test/core.test.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "Changed: test/core.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/errors.ts": {
-      "fingerprint": "2bffafc38887c87bdeeefd5bce81ec2f764f4982294f31a9e0e003d5a2d263a1",
+      "fingerprint": "538e6f080b467706e372af28f351eefa1605d8246500678c487d92ea93996f7b",
       "snapshot": {
-        "src/errors.ts": "d22603ff5cdb8946b5217d5596ca3d232e78b17b421eeefa2b0a4255956b0bd1"
+        "src/errors.ts": "87984486f5ef925d839cf8893068fb8f28ee54d0243ee676931c7649e880eeeb"
       },
-      "head": "c2da04fab0206d1392e8f67009dff441a71c71ff",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "git diff 776089a..HEAD -- src/errors.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "Changed: src/errors.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/jsonl.ts": {
@@ -1056,15 +1052,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "72242fd453f396b226eaeba2548918459a9cab5b9d4c373c448b065cd32f52c4",
+      "fingerprint": "dfaa2578511a95768e77ea71d144ed3a9e2fc8f978e5224c61386328830bd92a",
       "snapshot": {
-        "README.md": "60a748d87478dd54e876aa0c4bedb1e0199dfffa5ee162b6de405be9896fb70c"
+        "README.md": "0d799d13a7b069bf46f59d517d49974ab6d2cf02847a720217e37c998cefff09"
       },
-      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: README.md at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
+        "Changed: README.md at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:THIRD_PARTY_NOTICES.md": {
@@ -1080,27 +1076,27 @@
       ]
     },
     "source:examples/roundup/door-triage.ts": {
-      "fingerprint": "e33f0030e40628db5766ff7320216dbfc1168a4ce1358abac519e134ca8ecfda",
+      "fingerprint": "d203fe209d9b7c9dff20d8f50dc0ea48ec41b9101d889400fcd6923c24c947ff",
       "snapshot": {
-        "examples/roundup/door-triage.ts": "68960a23e8fe9534a952db8daae45561a2199050ea197c87b1fff50e7e369c43"
+        "examples/roundup/door-triage.ts": "069b820f879e71fce31ea5a175fec88d4522549ebc8924e763b9184ceed6b1c1"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
-      "outcome": "out-of-scope",
-      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "examples/roundup/door-triage.ts"
+        "Changed: examples/roundup/door-triage.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:examples/roundup/stop-judge.ts": {
-      "fingerprint": "f6b889b466efa630d40fffb1de632c69b3bd848d67092d6418741f14fc718bef",
+      "fingerprint": "f8ecdaef28ee150ee8f28a780746f936eebe751d4dd10360a8a31b1678dcf993",
       "snapshot": {
-        "examples/roundup/stop-judge.ts": "494a55025ee88444994602617b56a4c653a1c7ca121066ff1dac2e7088051605"
+        "examples/roundup/stop-judge.ts": "712153d04afe888034ac728653c1b6c50eb020f71294641109760bb822052dea"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
-      "outcome": "out-of-scope",
-      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "examples/roundup/stop-judge.ts"
+        "Changed: examples/roundup/stop-judge.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lab/cases/ask-or-decide.jsonl": {
@@ -1248,15 +1244,15 @@
       ]
     },
     "source:src/index.ts": {
-      "fingerprint": "6d553a6cacb1a8d8ab585631cde9f52d07570f05907f42fe70d9888c4bd99711",
+      "fingerprint": "ba79762aeac63fbb6a4bf7615f5c4bec715e946803828549de59b27b0c775410",
       "snapshot": {
-        "src/index.ts": "c3461fae2cc118bc253a7eb4187412c6d240645cc1930a24365ff6845786b1c6"
+        "src/index.ts": "5f6e7a299bf4d451cfc6045ee5be8258519b0de4478b5977308cfa68b9ff05f6"
       },
-      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/index.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
+        "Changed: src/index.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:test/endpoint.test.ts": {
@@ -1305,6 +1301,42 @@
       "reason": "value --help prints usage",
       "evidence": [
         "Changed: test/value.test.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
+      ]
+    },
+    "source:lab/budget.ts": {
+      "fingerprint": "c7de69834e74252f948bfffa19f18b763b70333eec30e0494dd793e1d2b5b2e3",
+      "snapshot": {
+        "lab/budget.ts": "0941bb831b295345c747d03c90933b0bd60cab165699052da457d4efeddaa6ea"
+      },
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
+      "evidence": [
+        "Changed: lab/budget.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
+      ]
+    },
+    "source:test/adapter.test.ts": {
+      "fingerprint": "9ce14ba42cd171b12b635962d2a20ff186e1ce0f0491dc9de502024edbdf17ba",
+      "snapshot": {
+        "test/adapter.test.ts": "16279861622563df80b1056cbdc30c2d35b4fc56be98777b20afdbddfaf30966"
+      },
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
+      "evidence": [
+        "Changed: test/adapter.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
+      ]
+    },
+    "source:test/budget.test.ts": {
+      "fingerprint": "87e130c56fb90adc07f45428f90a34db7fb482684ba02fba12b56518816dd390",
+      "snapshot": {
+        "test/budget.test.ts": "02e014d4b7542b8ff56da9421320bf7f7c5729cff174da360c50da49212febfb"
+      },
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
+      "evidence": [
+        "Changed: test/budget.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     }
   }

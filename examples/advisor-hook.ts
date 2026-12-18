@@ -22,9 +22,10 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { advise } from "../lab/advise.ts";
+import { budget } from "../lab/budget.ts";
 import { callInput, hookEvent } from "../lab/claude-code.ts";
 import { local } from "../lab/local.ts";
-import { budget, model, replay } from "../src/index.ts";
+import { model, replay } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
 if (existsSync(keys)) {

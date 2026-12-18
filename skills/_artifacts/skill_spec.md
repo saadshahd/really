@@ -19,6 +19,8 @@
 
 - 2026-12-18, @saadshahd/really 0.1.0, revision 6: added custom endpoint support (`baseURL`, `apiKey`, `headers`, function secrets and `<VENDOR>_BASE_URL` fallback) to `core` section 1.
   Task: send a provider's calls to a proxy, gateway or own server.
+- 2026-12-18, @saadshahd/really 0.1.0, revision 7: removed `budget`, `spentUsd`, the `SpendCap` error and the `capUsd` argument of `open` (now `open(id, source, endpoint)`) from `core`; the spend cap lives in `lab/budget.ts`.
+  Task: none new; a breaking change for 0.2.0.
 
 ## Decisions
 

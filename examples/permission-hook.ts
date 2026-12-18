@@ -18,7 +18,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { hookEvent } from "../lab/claude-code.ts";
 import { warden } from "../lab/decisions.ts";
-import { cascade, gate, open } from "../src/index.ts";
+import { guard } from "../lab/index.ts";
+import { cascade, gate, model } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
 if (existsSync(keys)) {
@@ -36,11 +37,11 @@ try {
     command: text("command") ?? `${event.tool_name} ${text("file_path") ?? ""}`,
     description: text("description") ?? "",
   };
-  const model = cascade([
-    open("cloudflare/clef-flash", { from: "live" }),
-    open("typesafe/jev-latest", { from: "live" }),
+  const cheapThenStrong = cascade([
+    guard(model("cloudflare/clef-flash")),
+    guard(model("typesafe/jev-latest")),
   ]);
-  const result = await gate(model, input, warden);
+  const result = await gate(cheapThenStrong, input, warden);
   const decision = result.outcome === "act" ? "allow" : "ask";
   if (decision === "allow") {
     mkdirSync(".really", { recursive: true });
