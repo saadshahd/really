@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { decide } from "./decide.ts";
 import type { Decision } from "./decision.ts";
@@ -33,7 +33,7 @@ Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.
 Example:
   really decide lab/gates.ts case.json --model cloudflare/clef-flash --fixtures lab/fixtures`;
 
-const skillsDir = join(dirname(fileURLToPath(import.meta.url)), "..", "skills");
+const skillsDir = join(import.meta.dirname, "..", "skills");
 
 const fail = (message: string): never => {
   throw new ReallyError("InvalidInput", message);
