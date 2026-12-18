@@ -22,8 +22,8 @@ metadata:
   purpose: >
     Teach an agent the really SDK and CLI: decisions, models and wrappers,
     pure functions on answers, the seven moves, and recordings.
-  version: "0.1.0"
-  library_version: "0.1.0"
+  version: "0.2.0"
+  library_version: "0.2.0"
 ---
 
 # Build a decision with really

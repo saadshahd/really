@@ -1,6 +1,6 @@
 {
   "name": "@saadshahd/really",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Declare agent decisions in code and run them as patterns on decision models",
   "type": "module",
   "license": "MIT",
