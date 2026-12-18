@@ -14,6 +14,9 @@
 - 2026-12-18, really 0.0.0, revision 4: added `clm/<model>` local/self-hosted provider support to `core` section 1.
   Task: run decisions against a CLM server (`CLM_BASE_URL`, optional `CLM_API_KEY`, `$0` cost, no `locate`/images).
 
+- 2026-12-18, @saadshahd/really 0.1.0, revision 5: renamed the package in imports; moved the transcript case sets to `lab/local` in section 5; swapped the section 2 gate input for a `shell-safety` case.
+  Task: replay the section 2 gate from the public recordings.
+
 ## Decisions
 
 - One skill: the four tasks share one model (decision → plan → run), so an agent needs them together.

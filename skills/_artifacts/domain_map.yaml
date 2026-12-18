@@ -1,6 +1,6 @@
 library:
-  name: really
-  version: 0.0.0
+  name: "@saadshahd/really"
+  version: 0.1.0
 domains:
   - slug: decisions
     name: Decisions

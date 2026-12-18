@@ -1,9 +1,18 @@
 {
-  "name": "really",
-  "version": "0.0.0",
+  "name": "@saadshahd/really",
+  "version": "0.1.0",
   "description": "Declare agent decisions in code and run them as patterns on decision models",
   "type": "module",
   "license": "MIT",
+  "author": "Saad Shahd",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/saadshahd/really.git"
+  },
+  "homepage": "https://github.com/saadshahd/really#readme",
+  "bugs": {
+    "url": "https://github.com/saadshahd/really/issues"
+  },
   "packageManager": "pnpm@10.14.0",
   "engines": {
     "node": ">=22.18"
@@ -20,15 +29,21 @@
   "files": [
     "dist",
     "skills",
-    "!skills/_artifacts"
+    "!skills/_artifacts",
+    "THIRD_PARTY_NOTICES.md"
   ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
     "build": "tsdown",
     "lint": "oxlint .",
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "really": "node src/cli.ts",
-    "lab": "node src/cli.ts lab run"
+    "lab": "node src/cli.ts lab run",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "@effect/ai-cloudflare": "4.2.1",

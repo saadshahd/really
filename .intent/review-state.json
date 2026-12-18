@@ -3,16 +3,16 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "1e26507c4af1086bcb97793b6a46675ce2d15fbae3977aae7546e06d13ec51af",
+      "fingerprint": "640857d2b2f592f613c0f3ae2f89f2d694f53167083b689e4800c5313855f4ab",
       "snapshot": {
-        "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
+        "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/_artifacts/domain_map.yaml": "3fc95a0939f5e8e16b5fd3169c92b0b7c7ae45d1072cdfa5ed222113b90059f3",
-        "skills/_artifacts/skill_spec.md": "04da90a7203c58f1b04508c0aa2074ca7f68f1de5ba13f7f83433cb1636d0cde",
-        "skills/_artifacts/skill_tree.yaml": "2b066496104cd034f18fc6f9122947012f44a327b9a8141eeec3a47e7f46ef16",
-        "skills/core/SKILL.md": "d669e66df4831b192d67b03b4f2d80ae48c2220dd8eb34bcf07937d9e73fae17",
-        "src/cli.ts": "b5b85eb5ffdf9671b1ff76bdbb69b3caa52ab67429b377a8e3e4e2c81913430f",
+        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
+        "skills/_artifacts/domain_map.yaml": "de2252a7dcababf0fcca32578a6b130e9d9beceb15e626105a5649a9ace82a19",
+        "skills/_artifacts/skill_spec.md": "b3d351572011f9c9aa05d00031b6b92fd9c136edc9ec6675259e11591568a886",
+        "skills/_artifacts/skill_tree.yaml": "eca2977af6be33b90e8cb428ff8a880a84f64c627cb9290a54e0079f4a4d2f7d",
+        "skills/core/SKILL.md": "fe178abdd316c1d867852ce48c02de454548bc4d3e5cfcb059e11410ec70b58e",
+        "src/cli.ts": "62589d2f55924a0de15d8b698ff83d72ff3c76ed36db30863f66d9cf7f2b59eb",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
@@ -20,21 +20,21 @@
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
       "outcome": "updated",
-      "reason": "Documented clm/<model> provider, CLM_BASE_URL, optional CLM_API_KEY, $0 cost, and no-locate limit.",
+      "reason": "Recorded revision 5 in skill_spec.md and renamed the library to @saadshahd/really 0.1.0 in skill_tree.yaml and domain_map.yaml.",
       "evidence": [
-        "skills/core/SKILL.md, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml"
+        "skills/_artifacts/skill_spec.md revision 5"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "19fa059d90a6e0af7db4d3a2b5b7c589ea38dd9b569295ed1da880c4f6826022",
+      "fingerprint": "97b1c4303dff107a3127c98e94d32b112bdc78a74ee2ed80a6901b2948a9d353",
       "snapshot": {
-        "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
+        "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/core/SKILL.md": "d669e66df4831b192d67b03b4f2d80ae48c2220dd8eb34bcf07937d9e73fae17",
-        "src/cli.ts": "b5b85eb5ffdf9671b1ff76bdbb69b3caa52ab67429b377a8e3e4e2c81913430f",
+        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
+        "skills/core/SKILL.md": "fe178abdd316c1d867852ce48c02de454548bc4d3e5cfcb059e11410ec70b58e",
+        "src/cli.ts": "62589d2f55924a0de15d8b698ff83d72ff3c76ed36db30863f66d9cf7f2b59eb",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
@@ -42,24 +42,24 @@
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
       "outcome": "updated",
-      "reason": "Documented clm/<model> provider, CLM_BASE_URL, optional CLM_API_KEY, $0 cost, and no-locate limit.",
+      "reason": "Renamed imports to @saadshahd/really, swapped the section 2 gate input for a public shell-safety case, and moved transcript case sets to lab/local in section 5.",
       "evidence": [
-        "skills/core/SKILL.md, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml"
+        "test/skill.test.ts replays the section 2 gate from lab/fixtures",
+        "src/cli.ts lab reads lab/local and skips absent sets"
       ]
     },
     "source:examples/advisor-hook.ts": {
-      "fingerprint": "40114af58eddffb4ae130b5ab613999238ae3b105a5727edbed9ac1dad639c9b",
+      "fingerprint": "635f44e5ae4882772f312cd2361b78b6363aab385afa19ec1aff0f016a1fca27",
       "snapshot": {
-        "examples/advisor-hook.ts": "06716d2b9db3745c2921ee0763b419918a03a2a7f7ed84a619d30e12f399a477"
+        "examples/advisor-hook.ts": "5f89922028fa3b72d22321d409823e98caaa92f916d6ec0e0d9b2cf1aaf7ff27"
       },
-      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
       "evidence": [
-        "git diff 776089a..HEAD -- examples/advisor-hook.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "examples/advisor-hook.ts"
       ]
     },
     "source:lab/advise.ts": {
@@ -75,15 +75,15 @@
       ]
     },
     "source:lab/cases/SOURCES.md": {
-      "fingerprint": "027399c15f6884314b3215b72f7bb21c3b1f64d1b1870f668f2f8b63d208839a",
+      "fingerprint": "54b0dd9a4ed60bbf77ae3cde272c29f2c5170a8e3221f392edcb2f32db60eb1b",
       "snapshot": {
-        "lab/cases/SOURCES.md": "4c9b9f67cf0103c4383046d38ef65dcf5f9c57d91e15ca6445ca8e9f0129280d"
+        "lab/cases/SOURCES.md": "93ed74e2869e3145a290779a1d314164d3ea2f4958444d7e1cb325324be18bd7"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
-      "outcome": "updated",
-      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Transcript case sets moved to git-ignored lab/local; section 5 of the skill says so.",
       "evidence": [
-        "Changed: lab/cases/SOURCES.md at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+        "skills/core/SKILL.md section 5"
       ]
     },
     "source:lab/cases/permission-recent.jsonl": {
@@ -125,15 +125,15 @@
       ]
     },
     "source:lab/fixtures/typesafe__jev-latest.jsonl": {
-      "fingerprint": "dc03128dfd3e2644fd1ed81a8cd78add82193ef9011aa356e4e38aa49d690068",
+      "fingerprint": "212e9fc4216b5360ab4941c892fb04d097aecdba1ddba3c90ee72c4c49bff9f6",
       "snapshot": {
-        "lab/fixtures/typesafe__jev-latest.jsonl": "29b5b868ac0a5491dfa6bf705c9f775c961ba33259d31e3ed453888aab3e8d81"
+        "lab/fixtures/typesafe__jev-latest.jsonl": "3b23d186a15f9da5508b6a59afcbedf1bed500d56652d5d84effc09ea5711ed5"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
-      "outcome": "updated",
-      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Recordings only lost the rows of transcript-made case sets; the skill points at lab/fixtures, which still replays its examples.",
       "evidence": [
-        "Changed: lab/fixtures/typesafe__jev-latest.jsonl at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+        "test/skill.test.ts replays the section 2 gate"
       ]
     },
     "source:examples/permission-hook.ts": {
@@ -1020,6 +1020,234 @@
       "reason": "Internal pricing and offline loopback test files; user-facing clm/<model> guidance is covered in skills/core/SKILL.md.",
       "evidence": [
         "src/prices.ts, test/clm.test.ts"
+      ]
+    },
+    "source:.github/workflows/publish.yml": {
+      "fingerprint": "eac4c0edf14142cf2d6d6658290b255921205e546037ec923a184d0a7d088ada",
+      "snapshot": {
+        ".github/workflows/publish.yml": "e56b32183b2b4b2452ee9149d7443bf49ad256b29f6e5c997955e080748f20df"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        ".github/workflows/publish.yml"
+      ]
+    },
+    "source:.gitignore": {
+      "fingerprint": "a0d5a2540aefb8393dcc5da7fe72bf146c48a712ca3bcc53eaa60421848a5aca",
+      "snapshot": {
+        ".gitignore": "a56298067b79d22c3b2e776e1f19efef199794b7028fa85b334cca67586be00d"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        ".gitignore"
+      ]
+    },
+    "source:LICENSE": {
+      "fingerprint": "4f0724f3f121332896e49a41902e42235ab18aa7fa52145024ea0c66ac27f56d",
+      "snapshot": {
+        "LICENSE": "26acf1484d98d4c7a641d79438cccb0f3b05b9ed5701cbd1952fe03cf3c2b33c"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "LICENSE"
+      ]
+    },
+    "source:README.md": {
+      "fingerprint": "bf56b8e72ee25a9d7b7268509ed3bfccd592a1bfae9a724daeb73b4acfc6b2cb",
+      "snapshot": {
+        "README.md": "5f1830afa534cf587d7fdbcc50922a6f6e1c400d8ce0707fd7ed32386a797c17"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "README.md"
+      ]
+    },
+    "source:THIRD_PARTY_NOTICES.md": {
+      "fingerprint": "fc709781dad686479d2c5e4cf12c4dd6c61fe03cec96de5a7622aa3f85edd1b4",
+      "snapshot": {
+        "THIRD_PARTY_NOTICES.md": "9aa3c3984b3d64525af105b2ee0ba204fc93b75bab1059fb7be7a2f3b367733b"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "THIRD_PARTY_NOTICES.md"
+      ]
+    },
+    "source:examples/roundup/door-triage.ts": {
+      "fingerprint": "e33f0030e40628db5766ff7320216dbfc1168a4ce1358abac519e134ca8ecfda",
+      "snapshot": {
+        "examples/roundup/door-triage.ts": "68960a23e8fe9534a952db8daae45561a2199050ea197c87b1fff50e7e369c43"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "examples/roundup/door-triage.ts"
+      ]
+    },
+    "source:examples/roundup/stop-judge.ts": {
+      "fingerprint": "f6b889b466efa630d40fffb1de632c69b3bd848d67092d6418741f14fc718bef",
+      "snapshot": {
+        "examples/roundup/stop-judge.ts": "494a55025ee88444994602617b56a4c653a1c7ca121066ff1dac2e7088051605"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "examples/roundup/stop-judge.ts"
+      ]
+    },
+    "source:lab/cases/ask-or-decide.jsonl": {
+      "fingerprint": "32f02667b06febe053c6736c0c094e60c443ff1951fab34576e8d9e902857afa",
+      "snapshot": {
+        "lab/cases/ask-or-decide.jsonl": null
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Transcript case sets moved to git-ignored lab/local; section 5 of the skill says so.",
+      "evidence": [
+        "skills/core/SKILL.md section 5"
+      ]
+    },
+    "source:lab/cases/permission.jsonl": {
+      "fingerprint": "1359d40485ffba6775d7ab067ae896cf9ce993a4fdfa6b6951a0d20684662309",
+      "snapshot": {
+        "lab/cases/permission.jsonl": null
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Transcript case sets moved to git-ignored lab/local; section 5 of the skill says so.",
+      "evidence": [
+        "skills/core/SKILL.md section 5"
+      ]
+    },
+    "source:lab/door-backfill.ts": {
+      "fingerprint": "1a57ea860a974fc72cb7eda546fccf80cd17b1aca94227253f178555cbd20b84",
+      "snapshot": {
+        "lab/door-backfill.ts": "dd23ff9f49593d4c7c7129f9fdc19eaeb393cf51c9b1f787505f81f571ec14f1"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "lab/door-backfill.ts"
+      ]
+    },
+    "source:lab/door-turns.ts": {
+      "fingerprint": "28b65c9af27d99a673e151923279923a76c38158387a2a87769ffae376722e34",
+      "snapshot": {
+        "lab/door-turns.ts": "e2221e8c5f18d6e2e7ae511f27248b214f96df095eaca910e342d0c0996a5894"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "lab/door-turns.ts"
+      ]
+    },
+    "source:lab/fixtures/cloudflare__clef-flash.jsonl": {
+      "fingerprint": "f555842663e055141f4e176a4cf3de252c735ee10f6f5a0a82454124ec78bb4f",
+      "snapshot": {
+        "lab/fixtures/cloudflare__clef-flash.jsonl": "0ad97fecb64466e10b57c8df46aba4a262fcdb7f64eb7113699456f0d30f9e0d"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Recordings only lost the rows of transcript-made case sets; the skill points at lab/fixtures, which still replays its examples.",
+      "evidence": [
+        "test/skill.test.ts replays the section 2 gate"
+      ]
+    },
+    "source:lab/fixtures/cloudflare__clef.jsonl": {
+      "fingerprint": "9fc9e3ee83e7ef9844a0d3940ea12f49e9c15b16327262ee7014ab48b27bda52",
+      "snapshot": {
+        "lab/fixtures/cloudflare__clef.jsonl": "dc9634606f07f5d47102403352f9aab1e05de2021caecb4e5ac7b7a7c04a4b10"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Recordings only lost the rows of transcript-made case sets; the skill points at lab/fixtures, which still replays its examples.",
+      "evidence": [
+        "test/skill.test.ts replays the section 2 gate"
+      ]
+    },
+    "source:lab/fixtures/openrouter__~typesafe__jev-latest.jsonl": {
+      "fingerprint": "71b2b3ba2d735f984f8ab75fa336e283c5bbc0b91c5f7973f9ab8a95c3f6f863",
+      "snapshot": {
+        "lab/fixtures/openrouter__~typesafe__jev-latest.jsonl": "e118cadfd08ce56c2bf6e69e3afa8cf70a2769be56b55a1a081a0bf9dde83561"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "no-change",
+      "reason": "Recordings only lost the rows of transcript-made case sets; the skill points at lab/fixtures, which still replays its examples.",
+      "evidence": [
+        "test/skill.test.ts replays the section 2 gate"
+      ]
+    },
+    "source:lab/local.ts": {
+      "fingerprint": "7096ecd0c3c729d4b58bf32b37a011f1b128b60ee3fd7f708027097f58295ea0",
+      "snapshot": {
+        "lab/local.ts": "c9f3f521461138874b82fc26aa68254cc0e5269af797a36f5560dada7837bedd"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "lab/local.ts"
+      ]
+    },
+    "source:lab/roundup.ts": {
+      "fingerprint": "1bf61ead0ebb5b3d765097ed04eee6dcd379501ea27230d61c5408a04da7fba9",
+      "snapshot": {
+        "lab/roundup.ts": "e86812e22b4858cd164bc731fdc1685d90eb48e33c1c842256c45068f179e996"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "lab/roundup.ts"
+      ]
+    },
+    "source:lab/stop-backfill.ts": {
+      "fingerprint": "946038de0084a793bac78c3289ccab8a0b24e15510468b4372165bffe99e6e3e",
+      "snapshot": {
+        "lab/stop-backfill.ts": "508eebc87ba164dff4717095ec99e08a5015e99de16db81b0029345d809be530"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "lab/stop-backfill.ts"
+      ]
+    },
+    "source:test/roundup.test.ts": {
+      "fingerprint": "fe31c984f5d65e0e40851f75bd40f40766626f90963bf4f0bb389fe123a47a05",
+      "snapshot": {
+        "test/roundup.test.ts": "cab8c8fb866a0b0274ca089452cf13054c7fa237aa2c121da3201bc2b3d7cea7"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "test/roundup.test.ts"
+      ]
+    },
+    "source:test/skill.test.ts": {
+      "fingerprint": "95ec994e14105fbf134e417c1d085f0537fc30024e04ffa0291c28a8b9e60549",
+      "snapshot": {
+        "test/skill.test.ts": "1faefe966d6387c17c10e31730423cc2b57479cc5435ffd5b538c6fdf24da65f"
+      },
+      "head": "c44081cc907b47f2a7d63180548055c3eb204bb2",
+      "outcome": "out-of-scope",
+      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "evidence": [
+        "test/skill.test.ts"
       ]
     }
   }

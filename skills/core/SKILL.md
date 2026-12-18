@@ -23,7 +23,7 @@ metadata:
     Teach an agent the really SDK and CLI: decisions, models and wrappers,
     pure functions on answers, the seven moves, recordings and the spend cap.
   version: "0.1.0"
-  library_version: "0.0.0"
+  library_version: "0.1.0"
 ---
 
 # Build a decision with really
@@ -36,7 +36,7 @@ is the only call that reaches a provider.
 ## 1. Get a model
 
 ```ts
-import { open } from "really"
+import { open } from "@saadshahd/really"
 
 // Recordings: answers from lab/fixtures.
 const flash = open("cloudflare/clef-flash", { from: "replay", dir: "lab/fixtures" })
@@ -79,7 +79,7 @@ the gate's pooled risk is `why.score`. `criteria` is a Decision or
 `{ key: "plain sentence" }`, one probability each, read as risks.
 
 ```ts
-import { gate, open } from "really"
+import { gate, open } from "@saadshahd/really"
 import { warden } from "./lab/decisions.ts"
 
 const model = open("cloudflare/clef-flash", { from: "replay", dir: "lab/fixtures" })
@@ -93,7 +93,7 @@ result.outcome // "act" | "ask" | "deny"
 Each move is a few lines of core. The gate above is:
 
 ```ts
-import { decide, route, score } from "really"
+import { decide, route, score } from "@saadshahd/really"
 
 const answer = await decide(model, warden, input)
 const risk = score.any(answer) // the highest risk is a veto
@@ -150,8 +150,10 @@ really lab run <pattern> --cases <set>
 really lab fit <pattern> --cases <set>   # bands fitted on half, scored on the held-out half
 ```
 
-Case sets: `permission`, `permission-recent` and `ask-or-decide` (the user's own sessions),
-`shell-safety`, `orwell`, `formality`, `design-check` (rendered UI images). Live calls need approval; recording uses `--record`.
+Case sets in the repo: `shell-safety`, `orwell`, `formality`, `design-check` (rendered UI images).
+`permission`, `permission-recent`, `ask-or-decide`, `door-notes` and `stop-texts` come from the user's
+own sessions: they and their recordings live in `lab/local`, which git ignores, and `lab run` skips
+a set it cannot find. Live calls need approval; recording uses `--record`.
 
 `node lab/backfill.ts` reads the user's Claude Code transcripts, adds each new prompt
 decision to `permission-recent`, and logs the advisor's verdict beside it in
