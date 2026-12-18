@@ -17,6 +17,7 @@ src/
   decide.ts     decide(): the only call that reaches a provider
   combine.ts    cascade, jury, batch, permute: Model -> Model
   budget.ts     budget(): spend cap, ledger in .really/spend.jsonl
+  jsonl.ts      parseLines: JSONL rows through an effect/Schema
   replay.ts     replay(): record once, replay free
   open.ts       open(id, source): a model wired for live, replay or record
   route.ts      score, route, Trace: pure functions on answers

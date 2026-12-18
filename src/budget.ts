@@ -1,20 +1,28 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
+import { Schema } from "effect";
 import { ReallyError } from "./errors.ts";
+import { parseLines } from "./jsonl.ts";
 import { makeModel } from "./model.ts";
 import type { Model } from "./model.ts";
 
-/** Total spent so far: the sum of every line in the ledger. */
+/** One ledger line: when a call ran, on which model, and what it cost. */
+const LedgerRow = Schema.Struct({
+  at: Schema.String,
+  model: Schema.String,
+  costUsd: Schema.Finite,
+});
+
+/**
+ * Total spent so far: the sum of every line in the ledger. A line it cannot
+ * read throws InvalidRecord, so budget() calls nothing past it.
+ */
 export const spentUsd = (ledger: string): number =>
   existsSync(ledger)
-    ? readFileSync(ledger, "utf8")
-        .split("\n")
-        .filter((line) => line.trim() !== "")
-        .reduce(
-          (sum, line) =>
-            sum + (JSON.parse(line) as { costUsd: number }).costUsd,
-          0,
-        )
+    ? parseLines(readFileSync(ledger, "utf8"), LedgerRow, ledger).reduce(
+        (sum, row) => sum + row.costUsd,
+        0,
+      )
     : 0;
 
 /**
@@ -46,7 +54,7 @@ export const budget = (
         at: new Date().toISOString(),
         model: model.id,
         costUsd,
-      }) + "\n",
+      } satisfies typeof LedgerRow.Type) + "\n",
     );
     if (answer.costUsd === undefined) {
       throw new ReallyError(

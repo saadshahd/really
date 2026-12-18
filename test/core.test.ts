@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { StandardSchemaV1 } from "@standard-schema/spec";
@@ -276,6 +276,23 @@ describe("wrappers", () => {
       decide(budget(unpriced, 1, otherLedger), risks, {}),
     ).rejects.toMatchObject({ code: "SpendCap" });
     expect(spentUsd(otherLedger)).toBe(1);
+  });
+
+  it("budget calls nothing when a ledger line is unreadable", async () => {
+    const ledger = join(mkdtempSync(join(tmpdir(), "really-")), "spend.jsonl");
+    writeFileSync(
+      ledger,
+      '{"at":"x","model":"m","costUsd":0.1}\n{"costUsd":"0"}\n',
+    );
+    let called = false;
+    const watched = makeModel("watched", async (d, input) => {
+      called = true;
+      return fake("f", () => ({}))(d, input);
+    });
+    await expect(
+      decide(budget(watched, 5, ledger), risks, {}),
+    ).rejects.toMatchObject({ code: "InvalidRecord" });
+    expect(called).toBe(false);
   });
 });
 

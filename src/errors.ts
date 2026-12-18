@@ -1,5 +1,6 @@
 export type ReallyErrorCode =
   | "InvalidInput"
+  | "InvalidRecord"
   | "Unanswered"
   | "MissingFixture"
   | "SpendCap"

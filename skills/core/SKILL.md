@@ -135,8 +135,8 @@ Run it from the repo root: `--fixtures` is a path. `input.json` holds one case's
 the whole JSONL row. `gate.ts` takes the model from `--model`; it calls no `open`. It default-exports a Decision, or `(model, input) => Promise<result>`. For a result
 with `outcome` and `why` it prints `<outcome> <why.score>  <latency>ms  $<cost>`; for an
 Answer it prints each question's odds; `--json` prints the whole result. Errors print
-`error <code>: <message>` and exit 1. Codes: `InvalidInput`, `Unanswered`,
-`MissingFixture`, `SpendCap`, `UnknownProvider`, `Provider`.
+`error <code>: <message>` and exit 1. Codes: `InvalidInput`, `InvalidRecord`,
+`Unanswered`, `MissingFixture`, `SpendCap`, `UnknownProvider`, `Provider`.
 
 ## 5. Measure it in the lab
 
