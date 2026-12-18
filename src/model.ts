@@ -29,7 +29,7 @@ import type { Json, LocateOdds, Odds, Question } from "./question.ts";
  * cascade, jury, budget, replay, batch and permute take models and return one.
  */
 export interface Model {
-  (decision: Decision<any, any>, input: Json): Promise<Answer>;
+  (decision: Decision, input: Json): Promise<Answer>;
   /** Provider id such as "cloudflare/clef-flash", or the wrapper around one such as "cascade(a,b)". */
   readonly id: string;
 }
@@ -37,7 +37,7 @@ export interface Model {
 /** Builds a Model from its id and its function. */
 export const makeModel = (
   id: string,
-  decide: (decision: Decision<any, any>, input: Json) => Promise<Answer>,
+  decide: (decision: Decision, input: Json) => Promise<Answer>,
 ): Model => Object.assign(decide, { id });
 
 const env = (name: string): Redacted.Redacted<string> => {
@@ -212,20 +212,18 @@ export const fake = (
   makeModel(`fake/${name}`, async (decision, input) => {
     const given = answer(input, decision.questions);
     const odds = Object.fromEntries(
-      Object.entries(decision.questions as Record<string, Question>).map(
-        ([key, question]) => {
-          const value = given[key];
-          return [
-            key,
-            value === undefined
-              ? {
-                  unanswered: "Missing",
-                  description: `fake/${name} gave no answer`,
-                }
-              : fakeOdds(question, value),
-          ];
-        },
-      ),
+      Object.entries(decision.questions).map(([key, question]) => {
+        const value = given[key];
+        return [
+          key,
+          value === undefined
+            ? {
+                unanswered: "Missing",
+                description: `fake/${name} gave no answer`,
+              }
+            : fakeOdds(question, value),
+        ];
+      }),
     );
     return {
       decision: decision.name,

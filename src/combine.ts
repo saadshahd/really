@@ -5,7 +5,7 @@ import type { Decision } from "./decision.ts";
 import { makeModel } from "./model.ts";
 import type { Model } from "./model.ts";
 import { isUnanswered } from "./question.ts";
-import type { Classify, Odds, Question, Unanswered } from "./question.ts";
+import type { Classify, Odds, Unanswered } from "./question.ts";
 
 const mean = (values: ReadonlyArray<number>) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -132,7 +132,7 @@ export const jury = (models: ReadonlyArray<Model>): Model => {
  */
 export const permute = (model: Model, orders = 2): Model =>
   makeModel(model.id, async (decision, input) => {
-    const questions = decision.questions as Record<string, Question>;
+    const questions = decision.questions;
     if (
       !Object.values(questions).some((question) => question._tag === "Classify")
     ) {

@@ -7,7 +7,7 @@ import type { Decision } from "./decision.ts";
 import type { Model } from "./model.ts";
 import { atomic } from "./patterns.ts";
 import { classify, isUnanswered, locate, probability } from "./question.ts";
-import type { LocateOdds, Question } from "./question.ts";
+import type { LocateOdds } from "./question.ts";
 import { route, score } from "./route.ts";
 import type { Bands, Trace } from "./route.ts";
 
@@ -17,15 +17,11 @@ import type { Bands, Trace } from "./route.ts";
  */
 
 /** Plain-sentence criteria, one probability each; or a Decision you declared. */
-export type Criteria =
-  Decision<any, Record<string, Question>> | Readonly<Record<string, string>>;
+export type Criteria = Decision | Readonly<Record<string, string>>;
 
-const asDecision = (
-  name: string,
-  criteria: Criteria,
-): Decision<any, Record<string, Question>> =>
+const asDecision = (name: string, criteria: Criteria): Decision =>
   "_tag" in criteria && criteria._tag === "Decision"
-    ? (criteria as Decision<any, Record<string, Question>>)
+    ? (criteria as Decision)
     : atomic(name, criteria as Readonly<Record<string, string>>);
 
 const spent = (answer: Answer): Spent => ({

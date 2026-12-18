@@ -214,7 +214,11 @@ describe("wrappers", () => {
   it("permute asks each label order and averages the odds", async () => {
     const seen: Array<string> = [];
     const leaning = makeModel("leaning", async (d, input) => {
-      const first = Object.keys(d.questions.c.criteria)[0];
+      const question = d.questions.c;
+      if (question._tag !== "Classify") {
+        throw new Error("permute test: c is a classify question");
+      }
+      const first = Object.keys(question.criteria)[0];
       seen.push(first);
       return fake("f", () => ({ c: first }))(d, input);
     });

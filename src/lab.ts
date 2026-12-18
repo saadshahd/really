@@ -12,14 +12,19 @@ import type { Source } from "./open.ts";
  * judge one result. Cases live in `<casesDir>/<cases>.jsonl`, one
  * { id, input, expected } per line.
  */
-export interface LabPattern<R extends Spent = any, E = any> {
+/*
+ * Methods, not function fields: a list of patterns with different result and
+ * expected types reads as LabPattern, since TypeScript checks method
+ * parameters both ways.
+ */
+export interface LabPattern<R extends Spent = Spent, E = unknown> {
   readonly name: string;
   readonly cases: string;
   /** Provider ids. One row each, unless `combine` joins them into one model. */
   readonly models: ReadonlyArray<string>;
   readonly combine?: ((models: ReadonlyArray<Model>) => Model) | undefined;
-  readonly run: (model: Model, input: any) => Promise<R>;
-  readonly correct: (result: R, expected: E) => boolean;
+  run(model: Model, input: unknown): Promise<R>;
+  correct(result: R, expected: E): boolean;
 }
 
 export interface LabRow {
@@ -93,7 +98,7 @@ export interface LabOptions {
 }
 
 /** One row's results, case by case: what `labRun` counts and `calibrate` fits on. */
-export interface LabResults<R extends Spent = any, E = any> {
+export interface LabResults<R extends Spent = Spent, E = unknown> {
   readonly pattern: LabPattern<R, E>;
   readonly model: string;
   readonly n: number;

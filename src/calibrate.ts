@@ -4,16 +4,17 @@ import { route } from "./route.ts";
 import type { Bands } from "./route.ts";
 
 /** How to read one pattern's results as scored points, and the bands it routes with now. */
-export interface Calibration<R = any, E = any> {
+export interface Calibration<R = unknown, E = unknown> {
   /** Outcomes from the highest score band to the lowest. */
   readonly outcomes: readonly [high: string, middle: string, low: string];
   readonly bands: Bands;
   /** The outcome that goes ahead with no person, whose wrong calls get counted. */
   readonly act?: string | undefined;
-  readonly point: (
+  /** A method, so a record of calibrations with different types reads as Calibration. */
+  point(
     result: R,
     expected: E,
-  ) => { readonly score: number; readonly right: string };
+  ): { readonly score: number; readonly right: string };
 }
 
 export interface CalibrationRow {

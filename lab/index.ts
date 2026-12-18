@@ -162,21 +162,24 @@ export const patterns: ReadonlyArray<LabPattern> = [
     name: "overlap",
     cases: "design-check",
     models: imageModels,
-    run: async (model, input) => (await checkCase(model, input)).overlap,
+    run: async (model, input: { image: string }) =>
+      (await checkCase(model, input)).overlap,
     correct: overlapCheck.correct,
   },
   {
     name: "contrast",
     cases: "design-check",
     models: imageModels,
-    run: async (model, input) => (await checkCase(model, input)).contrast,
+    run: async (model, input: { image: string }) =>
+      (await checkCase(model, input)).contrast,
     correct: contrastCheck.correct,
   },
   {
     name: "find",
     cases: "design-check",
     models: imageModels,
-    run: async (model, input) => (await checkCase(model, input)).button,
+    run: async (model, input: { image: string }) =>
+      (await checkCase(model, input)).button,
     correct: (result: Found, expected: Design) =>
       expected.button === null
         ? result.box === null

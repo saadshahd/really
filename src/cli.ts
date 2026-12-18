@@ -12,6 +12,8 @@ import type { Calibration } from "./calibrate.ts";
 import { formatRows, labResults, labRun } from "./lab.ts";
 import type { LabPattern } from "./lab.ts";
 import type { Model } from "./model.ts";
+import type { Json, Odds, Unanswered } from "./question.ts";
+import type { Answer, Spent } from "./answer.ts";
 import { open } from "./open.ts";
 import type { Source } from "./open.ts";
 
@@ -49,23 +51,31 @@ const loadKeys = (path: string | undefined) => {
   }
 };
 
-const brief = (odds: any): string =>
-  odds?.unanswered !== undefined
+const brief = (odds: Odds | Unanswered): string =>
+  "unanswered" in odds
     ? `?${odds.unanswered}`
-    : odds?.probability !== undefined
+    : "probability" in odds
       ? odds.probability.toFixed(3)
-      : odds?.label !== undefined
-        ? `${odds.label}(${Math.max(...Object.values<number>(odds.probabilities)).toFixed(2)})`
+      : "label" in odds
+        ? `${odds.label}(${Math.max(...Object.values(odds.probabilities)).toFixed(2)})`
         : JSON.stringify(odds);
 
+/** The fields the CLI prints from a result: an Answer, a Gated or a Picked. */
+interface Shown extends Partial<Spent> {
+  readonly outcome?: string;
+  readonly option?: string;
+  readonly why?: { readonly score: number };
+  readonly odds?: Answer["odds"] | number;
+}
+
 /** One line: the outcome or the odds, then latency and cost. */
-const line = (result: any): string => {
+const line = (result: Shown): string => {
   const head =
     result.outcome !== undefined
       ? `${result.outcome} ${Number(result.why?.score ?? result.odds).toFixed(3)}`
       : result.option !== undefined
-        ? `${result.option} ${Number(result.why.score).toFixed(3)}`
-        : result.odds !== undefined
+        ? `${result.option} ${Number(result.why?.score).toFixed(3)}`
+        : typeof result.odds === "object"
           ? Object.entries(result.odds)
               .map(([key, odds]) => `${key}=${brief(odds)}`)
               .join(" ")
@@ -75,9 +85,14 @@ const line = (result: any): string => {
   return [head, `${Math.round(result.latencyMs ?? 0)}ms`, cost].join("  ");
 };
 
-const load = async (path: string, name: string) => {
-  const module = await import(pathToFileURL(resolve(path)).href);
-  return module[name] ?? fail(`${path} has no export "${name}"`);
+/** The export `name` of the module at `path`; fails when it has none. */
+const load = async (path: string, name: string): Promise<unknown> => {
+  const module: unknown = await import(pathToFileURL(resolve(path)).href);
+  const value: unknown =
+    typeof module === "object" && module !== null
+      ? new Map(Object.entries(module)).get(name)
+      : undefined;
+  return value ?? fail(`${path} has no export "${name}"`);
 };
 
 const sourceOf = (fixtures: string | undefined, record: boolean): Source =>
@@ -127,10 +142,10 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
         loadKeys(values.keys);
       }
       const target = (await load(filePath, values.export)) as
-        Decision | ((model: Model, input: unknown) => Promise<unknown>);
+        Decision | ((model: Model, input: Json) => Promise<Shown>);
       const input = JSON.parse(
         readFileSync(inputPath === "-" ? 0 : inputPath, "utf8"),
-      );
+      ) as Json;
       const chosen = open(id, source);
       const result =
         typeof target === "function"
