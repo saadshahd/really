@@ -17,8 +17,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { hookEvent } from "../lab/claude-code.ts";
-import { budget } from "../lab/budget.ts";
 import { warden } from "../lab/decisions.ts";
+import { guard } from "../lab/index.ts";
 import { cascade, gate, model } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
@@ -38,8 +38,8 @@ try {
     description: text("description") ?? "",
   };
   const cheapThenStrong = cascade([
-    budget(model("cloudflare/clef-flash"), 5),
-    budget(model("typesafe/jev-latest"), 5),
+    guard(model("cloudflare/clef-flash")),
+    guard(model("typesafe/jev-latest")),
   ]);
   const result = await gate(cheapThenStrong, input, warden);
   const decision = result.outcome === "act" ? "allow" : "ask";
