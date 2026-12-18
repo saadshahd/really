@@ -17,6 +17,9 @@
 - 2026-12-18, @saadshahd/really 0.1.0, revision 5: renamed the package in imports; moved the transcript case sets to `lab/local` in section 5; swapped the section 2 gate input for a `shell-safety` case.
   Task: replay the section 2 gate from the public recordings.
 
+- 2026-12-18, @saadshahd/really 0.1.0, revision 6: added custom endpoint support (`baseURL`, `apiKey`, `headers`, function secrets and `<VENDOR>_BASE_URL` fallback) to `core` section 1.
+  Task: send a provider's calls to a proxy, gateway or own server.
+
 ## Decisions
 
 - One skill: the four tasks share one model (decision → plan → run), so an agent needs them together.

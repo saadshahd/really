@@ -3,51 +3,50 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "640857d2b2f592f613c0f3ae2f89f2d694f53167083b689e4800c5313855f4ab",
+      "fingerprint": "b249eccf977f40bf3bfb2a3b76b72a273bace0b83f19a1eb728d842e19d4100d",
       "snapshot": {
         "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
         "skills/_artifacts/domain_map.yaml": "de2252a7dcababf0fcca32578a6b130e9d9beceb15e626105a5649a9ace82a19",
-        "skills/_artifacts/skill_spec.md": "b3d351572011f9c9aa05d00031b6b92fd9c136edc9ec6675259e11591568a886",
+        "skills/_artifacts/skill_spec.md": "5cf8fb3b30ae517bbf72070d9c06a259a07d10e3282546454717ce5bf60b9b82",
         "skills/_artifacts/skill_tree.yaml": "eca2977af6be33b90e8cb428ff8a880a84f64c627cb9290a54e0079f4a4d2f7d",
-        "skills/core/SKILL.md": "fe178abdd316c1d867852ce48c02de454548bc4d3e5cfcb059e11410ec70b58e",
+        "skills/core/SKILL.md": "98a478607e448a60df39fe9ca6e0ecd0b3a1a2c6e8bacb93d7074429a256852b",
         "src/cli.ts": "62589d2f55924a0de15d8b698ff83d72ff3c76ed36db30863f66d9cf7f2b59eb",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
+        "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
-        "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
+        "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
       "outcome": "updated",
-      "reason": "Recorded revision 5 in skill_spec.md and renamed the library to @saadshahd/really 0.1.0 in skill_tree.yaml and domain_map.yaml.",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
       "evidence": [
-        "skills/_artifacts/skill_spec.md revision 5"
+        "Changed: skills/_artifacts/skill_spec.md, skills/core/SKILL.md, src/model.ts, src/open.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "97b1c4303dff107a3127c98e94d32b112bdc78a74ee2ed80a6901b2948a9d353",
+      "fingerprint": "fe90fc799e6f3356fc35688fd6ab5b9b91a450bd4913f09898e6b7c7d679ccdf",
       "snapshot": {
         "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
-        "skills/core/SKILL.md": "fe178abdd316c1d867852ce48c02de454548bc4d3e5cfcb059e11410ec70b58e",
+        "skills/core/SKILL.md": "98a478607e448a60df39fe9ca6e0ecd0b3a1a2c6e8bacb93d7074429a256852b",
         "src/cli.ts": "62589d2f55924a0de15d8b698ff83d72ff3c76ed36db30863f66d9cf7f2b59eb",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
+        "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
-        "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
+        "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
       "outcome": "updated",
-      "reason": "Renamed imports to @saadshahd/really, swapped the section 2 gate input for a public shell-safety case, and moved transcript case sets to lab/local in section 5.",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
       "evidence": [
-        "test/skill.test.ts replays the section 2 gate from lab/fixtures",
-        "src/cli.ts lab reads lab/local and skips absent sets"
+        "Changed: skills/core/SKILL.md, src/model.ts, src/open.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -1011,15 +1010,15 @@
       ]
     },
     "source:test/clm.test.ts": {
-      "fingerprint": "215521e60fe8b825a099193f9c75dea2d91d385fbb43b2ee69b875a54a77b881",
+      "fingerprint": "b7be294bd47767ebb84fb06becdf7f046daffe13691596432ad53a9ea9c87e2e",
       "snapshot": {
-        "test/clm.test.ts": "02de9a9dc1abba7bb1b65cd6150eeeb51927e9911dd3ec71c4f5b6c933d1d021"
+        "test/clm.test.ts": "13ae75fe6ec9b1299a0ff3fb33410d26e2dac021bf620863a1500c05f77cdf0f"
       },
-      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
-      "outcome": "no-change",
-      "reason": "Internal pricing and offline loopback test files; user-facing clm/<model> guidance is covered in skills/core/SKILL.md.",
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "outcome": "updated",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
       "evidence": [
-        "src/prices.ts, test/clm.test.ts"
+        "Changed: test/clm.test.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     },
     "source:.github/workflows/publish.yml": {
@@ -1059,15 +1058,15 @@
       ]
     },
     "source:README.md": {
-      "fingerprint": "bf56b8e72ee25a9d7b7268509ed3bfccd592a1bfae9a724daeb73b4acfc6b2cb",
+      "fingerprint": "72242fd453f396b226eaeba2548918459a9cab5b9d4c373c448b065cd32f52c4",
       "snapshot": {
-        "README.md": "5f1830afa534cf587d7fdbcc50922a6f6e1c400d8ce0707fd7ed32386a797c17"
+        "README.md": "60a748d87478dd54e876aa0c4bedb1e0199dfffa5ee162b6de405be9896fb70c"
       },
-      "head": "74cac0920bc2016195eb64f6c962e79cfbfba34e",
-      "outcome": "out-of-scope",
-      "reason": "Repo, release or lab internals that the core skill does not teach.",
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "outcome": "updated",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
       "evidence": [
-        "README.md"
+        "Changed: README.md at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     },
     "source:THIRD_PARTY_NOTICES.md": {
@@ -1248,6 +1247,42 @@
       "reason": "Repo, release or lab internals that the core skill does not teach.",
       "evidence": [
         "test/skill.test.ts"
+      ]
+    },
+    "source:src/index.ts": {
+      "fingerprint": "6d553a6cacb1a8d8ab585631cde9f52d07570f05907f42fe70d9888c4bd99711",
+      "snapshot": {
+        "src/index.ts": "c3461fae2cc118bc253a7eb4187412c6d240645cc1930a24365ff6845786b1c6"
+      },
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "outcome": "updated",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
+      "evidence": [
+        "Changed: src/index.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
+      ]
+    },
+    "source:test/endpoint.test.ts": {
+      "fingerprint": "fa846627b84f46ed1d38ea8692c0e0342b017fc194fb0e253618bf5e1e17aabc",
+      "snapshot": {
+        "test/endpoint.test.ts": "bff391cd8353b5f1eb591c4580c4d157413646acfa24d25b087cdd97112d3453"
+      },
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "outcome": "updated",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
+      "evidence": [
+        "Changed: test/endpoint.test.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
+      ]
+    },
+    "source:test/stub.ts": {
+      "fingerprint": "9a381ac27318645a051d51a83b734b81d51787246ac18ec60d9a0f41bc67294e",
+      "snapshot": {
+        "test/stub.ts": "26444d2e957bd7e1223dc28a03c5d6d5b2d0aa1c21267ebe3d8a688f24bedf3b"
+      },
+      "head": "156dbcf4c55537654155cd95af5ed3ccf0aa8bee",
+      "outcome": "updated",
+      "reason": "Documented model(id, endpoint) and open(id, source, capUsd, endpoint) with baseURL, apiKey and headers, function secrets, and <VENDOR>_BASE_URL fallback in skills/core/SKILL.md and skills/_artifacts/skill_spec.md.",
+      "evidence": [
+        "Changed: test/stub.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     }
   }
