@@ -23,9 +23,10 @@ import {
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import type { Schema } from "effect";
 import { budget, model, replay, spentUsd } from "../src/index.ts";
-import { prompted } from "./claude-code.ts";
-import type { CallInput, Prompted } from "./claude-code.ts";
+import { parseLines } from "../src/jsonl.ts";
+import { PermissionCase, Prompted, prompted } from "./claude-code.ts";
 import { freshCalls, verdictBeside } from "./advise.ts";
 
 const { values } = parseArgs({
@@ -42,15 +43,15 @@ const { values } = parseArgs({
 
 const lab = import.meta.dirname;
 const casesPath = join(lab, "cases", "permission-recent.jsonl");
-const lines = (path: string) =>
-  existsSync(path)
-    ? readFileSync(path, "utf8")
-        .split("\n")
-        .filter((line) => line.trim() !== "")
-    : [];
+/** The rows in `path`, none when it is missing; a line that does not fit throws InvalidRecord. */
+const rows = <S extends Schema.ConstraintDecoder<unknown>>(
+  path: string,
+  schema: S,
+) =>
+  existsSync(path) ? parseLines(readFileSync(path, "utf8"), schema, path) : [];
 const known = [join(lab, "cases", "permission.jsonl"), casesPath]
-  .flatMap(lines)
-  .map((line) => (JSON.parse(line) as { input: CallInput }).input);
+  .flatMap((path) => rows(path, PermissionCase))
+  .map((row) => row.input);
 
 const transcripts = readdirSync(values.projects, { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
@@ -77,7 +78,7 @@ const advisor = values.record
   ? replay(budget(model(id), capUsd, values.ledger), fixtures, "record")
   : replay(model(id), fixtures);
 
-const start = lines(casesPath).length;
+const start = rows(casesPath, Prompted).length;
 appendFileSync(
   casesPath,
   fresh
@@ -92,8 +93,8 @@ appendFileSync(
 );
 
 const advice = [];
-for (const line of lines(casesPath)) {
-  advice.push(await verdictBeside(advisor, JSON.parse(line) as Prompted));
+for (const call of rows(casesPath, Prompted)) {
+  advice.push(await verdictBeside(advisor, call));
 }
 mkdirSync(".really", { recursive: true });
 writeFileSync(

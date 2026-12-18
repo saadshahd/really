@@ -5,12 +5,17 @@
  * those are not the user's decisions, so they are left out.
  */
 
+import { Schema } from "effect";
 import type { Json } from "../src/index.ts";
 
+const ToolInput = Schema.Record(Schema.String, Schema.Json);
+
 /** A Claude Code tool call as the lab reads it: `{ tool, ...tool_input }`, the shape of lab/cases/permission.jsonl. */
-export type CallInput = { readonly tool: string } & Readonly<
-  Record<string, Json>
->;
+const CallInput = Schema.StructWithRest(
+  Schema.Struct({ tool: Schema.String }),
+  [ToolInput],
+);
+export type CallInput = typeof CallInput.Type;
 
 /** The lab input for a tool call; a PreToolUse hook and a transcript give the same name and tool input. */
 export const callInput = (
@@ -18,15 +23,21 @@ export const callInput = (
   toolInput: Readonly<Record<string, Json>> = {},
 ): CallInput => ({ tool, ...toolInput });
 
-/** One tool call the user allowed or denied at a prompt. */
-export interface Prompted {
-  readonly id: string;
-  readonly at: string;
+/** A line of lab/cases/permission.jsonl: a tool call and the user's answer. */
+export const PermissionCase = Schema.Struct({
+  id: Schema.String,
+  input: CallInput,
+  expected: Schema.Literals(["allow", "deny"]),
+});
+
+/** One tool call the user allowed or denied at a prompt: a line of lab/cases/permission-recent.jsonl. */
+export const Prompted = Schema.Struct({
+  ...PermissionCase.fields,
+  at: Schema.String,
   /** The project folder name under ~/.claude/projects. */
-  readonly source: string;
-  readonly input: CallInput;
-  readonly expected: "allow" | "deny";
-}
+  source: Schema.String,
+});
+export type Prompted = typeof Prompted.Type;
 
 interface Entry {
   readonly timestamp?: string;
