@@ -29,7 +29,6 @@ export default defineConfig({
     "typescript/no-unsafe-return": "off",
     "typescript/no-unsafe-assignment": "off",
     "quality/no-unsafe-dictionary-type": "off",
-    "unicorn/consistent-function-scoping": "off",
     "typescript/no-unsafe-call": "off",
     "quality/no-unknown-returns": "off",
     "quality/no-chained-type-assertions": "off",
@@ -38,5 +37,7 @@ export default defineConfig({
     "react-hooks/rules-of-hooks": "off",
     // Arrays here hold tens of items; filter then map reads clearest.
     "quality/no-array-filter-map": "off",
+    // A helper used in one function stays beside that use.
+    "unicorn/consistent-function-scoping": "off",
   },
 });
