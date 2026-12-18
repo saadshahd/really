@@ -41,8 +41,8 @@ export interface CalibrationRow {
 
 const hash = (text: string) =>
   [...text].reduce(
-    (h, char) => Math.imul(h ^ char.charCodeAt(0), 16777619) >>> 0,
-    2166136261,
+    (h, char) => Math.imul(h ^ char.charCodeAt(0), 16_777_619) >>> 0,
+    2_166_136_261,
   );
 
 /**

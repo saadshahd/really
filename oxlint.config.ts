@@ -22,7 +22,6 @@ export default defineConfig({
     "react-hooks/rules-of-hooks": "off",
     "no-console": "off",
     "quality/no-array-filter-map": "off",
-    "unicorn/numeric-separators-style": "off",
     "typescript/no-unsafe-call": "off",
     "unicorn/prefer-at": "off",
     "unicorn/catch-error-name": "off",
