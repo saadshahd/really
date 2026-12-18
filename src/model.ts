@@ -62,7 +62,7 @@ const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
       );
     case "cloudflare":
       return CloudflareDecisionModel.layer({
-        model: name as CloudflareDecisionModel.Model,
+        model: name,
       }).pipe(
         Layer.provide(
           CloudflareClient.layer({
@@ -81,7 +81,7 @@ const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
       );
     case "openai":
       return OpenAiDecisionModel.layer({
-        model: name as OpenAiDecisionModel.Model,
+        model: name,
       }).pipe(
         Layer.provide(OpenAiClient.layer({ apiKey: env("OPENAI_API_KEY") })),
         Layer.provide(http),
@@ -163,7 +163,7 @@ export const model = (id: string): Model => {
       usage: response.usage,
       costUsd: costOf(id, response.usage, reported),
       latencyMs,
-    } as Answer;
+    };
   });
 };
 

@@ -214,7 +214,7 @@ describe("wrappers", () => {
   it("permute asks each label order and averages the odds", async () => {
     const seen: Array<string> = [];
     const leaning = makeModel("leaning", async (d, input) => {
-      const first = Object.keys((d.questions as any).c.criteria)[0];
+      const first = Object.keys(d.questions.c.criteria)[0];
       seen.push(first);
       return fake("f", () => ({ c: first }))(d, input);
     });

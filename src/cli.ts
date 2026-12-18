@@ -126,10 +126,10 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
       if (source.from !== "replay") {
         loadKeys(values.keys);
       }
-      const target = (await load(filePath!, values.export)) as
+      const target = (await load(filePath, values.export)) as
         Decision | ((model: Model, input: unknown) => Promise<unknown>);
       const input = JSON.parse(
-        readFileSync(inputPath === "-" ? 0 : inputPath!, "utf8"),
+        readFileSync(inputPath === "-" ? 0 : inputPath, "utf8"),
       );
       const chosen = open(id, source);
       const result =

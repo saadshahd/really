@@ -69,9 +69,9 @@ describe("advisor", () => {
 
   it("logs its verdict beside the user's decision", async () => {
     const [denied, allowed] = prompted(transcript, "proj");
-    const advice = await verdictBeside(risk(0.95), denied!);
+    const advice = await verdictBeside(risk(0.95), denied);
     expect(advice).toMatchObject({ actual: "deny", verdict: "deny" });
-    expect((await verdictBeside(risk(0.01), allowed!)).verdict).toBe("act");
+    expect((await verdictBeside(risk(0.01), allowed)).verdict).toBe("act");
   });
 
   it("logs the error when the advisor gives no answer", async () => {
@@ -79,7 +79,7 @@ describe("advisor", () => {
     const broken = fake("broken", () => {
       throw new Error("down");
     });
-    const advice = await verdictBeside(broken, call!);
+    const advice = await verdictBeside(broken, call);
     expect(advice.verdict).toBeUndefined();
     expect(advice.error).toContain("down");
   });
@@ -87,7 +87,7 @@ describe("advisor", () => {
   it("keeps only new, judged, credential-free calls", () => {
     const base = prompted(transcript, "proj");
     const call = (command: string, tool = "Bash") => ({
-      ...base[0]!,
+      ...base[0],
       input: { tool, command },
     });
     const kept = freshCalls(

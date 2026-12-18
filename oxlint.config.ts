@@ -13,7 +13,6 @@ export default defineConfig({
     "typescript/no-unsafe-member-access": "off",
     "typescript/no-explicit-any": "off",
     "typescript/no-unsafe-argument": "off",
-    "typescript/no-unnecessary-type-assertion": "off",
     "typescript/no-non-null-assertion": "off",
     "import/no-namespace": "off",
     "typescript/no-unsafe-return": "off",

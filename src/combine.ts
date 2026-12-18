@@ -188,9 +188,10 @@ export const batch = (model: Model): Model => {
       name: waiting.map((part) => part.decision.name).join("+"),
       questions: Object.fromEntries(
         waiting.flatMap((part, i) =>
-          Object.entries(
-            part.decision.questions as Record<string, Question>,
-          ).map(([q, question]) => [`q${i}_${q}`, question]),
+          Object.entries(part.decision.questions).map(([q, question]) => [
+            `q${i}_${q}`,
+            question,
+          ]),
         ),
       ),
     });
