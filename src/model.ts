@@ -106,9 +106,14 @@ const definitionOf = (decision: Decision) => {
   if (definition === undefined) {
     definition = EffectDecision.make({
       input: Schema.Json,
-      decisions: decision.questions as unknown as Record<
+      // Effect types Locate's image as a key of the input schema; Schema.Json
+      // has no fixed keys, so a really Locate names its image field by string.
+      decisions: decision.questions as Record<
         string,
-        EffectDecision.Classify<string>
+        | EffectDecision.Classify<string>
+        | EffectDecision.Rate<string>
+        | EffectDecision.Probability
+        | EffectDecision.Locate<never>
       >,
     });
     definitions.set(decision, definition);
