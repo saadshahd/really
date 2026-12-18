@@ -3,15 +3,15 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "04a775be768efe788a5b9a059c3664e5f975dda1374a0065b65950bcbcf12a75",
+      "fingerprint": "ed2d5ac68870c41432d90acf4de398d31d167021f764868c121830819a0c6a8f",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
+        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
         "skills/_artifacts/domain_map.yaml": "3fc95a0939f5e8e16b5fd3169c92b0b7c7ae45d1072cdfa5ed222113b90059f3",
         "skills/_artifacts/skill_spec.md": "4a3dd189b446c01a0481bef942f45d7647dcef550953b2958f8cc2fb7d10901f",
         "skills/_artifacts/skill_tree.yaml": "748d5763edd1af67dcde7b461b756ccfee6fd6b98ed8bacc0cbbfdd6b42db649",
-        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
+        "skills/core/SKILL.md": "84971d23784921a2d0f347005cc36c60266fa8045f385c58dde06e988c2f79b3",
         "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -20,20 +20,20 @@
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
       "outcome": "no-change",
-      "reason": "The cuts remove repeated prose only; domain, scope and skill tree stay true.",
+      "reason": "The new roundup patterns use gate, bands and lab fit as the core skill already teaches; no guidance changes.",
       "evidence": [
-        "skills/_artifacts/* name no cut text; git diff shows no needed change"
+        "skills/core/SKILL.md sections 2 and 3 cover gate, bands and lab fit, as lab/roundup.ts uses them"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "b070dfc15ef0455133e83c6a1e67b9947b48529f36db45c468ceb7744d382b56",
+      "fingerprint": "97e15fb8bfa89208cab7ee8faf206907b9b388978636cf591acb63aca09e5550",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
-        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
+        "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
+        "skills/core/SKILL.md": "84971d23784921a2d0f347005cc36c60266fa8045f385c58dde06e988c2f79b3",
         "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -42,11 +42,11 @@
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
-      "outcome": "updated",
-      "reason": "Cut the wrapper sentence, repeat comments, repeat cost/latency note, pi-jev comment and lab-run output line from the core skill.",
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "no-change",
+      "reason": "The new roundup patterns use gate, bands and lab fit as the core skill already teaches; no guidance changes.",
       "evidence": [
-        "skills/core/SKILL.md diff; src/cli.ts usage text cut to match"
+        "skills/core/SKILL.md sections 2 and 3 cover gate, bands and lab fit, as lab/roundup.ts uses them"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -75,15 +75,15 @@
       ]
     },
     "source:lab/cases/SOURCES.md": {
-      "fingerprint": "027399c15f6884314b3215b72f7bb21c3b1f64d1b1870f668f2f8b63d208839a",
+      "fingerprint": "fddab9fdb3d77eab21921bb8cce39209aab09e9ab23101ba6b3e350032069b14",
       "snapshot": {
-        "lab/cases/SOURCES.md": "4c9b9f67cf0103c4383046d38ef65dcf5f9c57d91e15ca6445ca8e9f0129280d"
+        "lab/cases/SOURCES.md": "9556cef39c19120ae8ac5a060b17475d2fc08228077862be2b6dcd94c12064a4"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
-      "outcome": "updated",
-      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
       "evidence": [
-        "Changed: lab/cases/SOURCES.md at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+        "lab/cases/SOURCES.md"
       ]
     },
     "source:lab/cases/permission-recent.jsonl": {
@@ -996,6 +996,126 @@
       "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
       "evidence": [
         "Changed: lab/render-design.py at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:.gitattributes": {
+      "fingerprint": "3d1385182cd051c6af7df286b06928af3fa768192b084fc35b489ecacebed5f5",
+      "snapshot": {
+        ".gitattributes": "88bd669b3aea203ac11317bdf128bd1f72d4aced06dd69196ebec487db82ac52"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Changed by an earlier commit on this branch, not by this work.",
+      "evidence": [
+        "git log -- .gitattributes"
+      ]
+    },
+    "source:examples/roundup/door-triage.ts": {
+      "fingerprint": "6f7abe703b6cd4863333ed55ec712579e95068579e646e2483602a1b10b537a7",
+      "snapshot": {
+        "examples/roundup/door-triage.ts": "80859e1bf57eb8b2557745012a9eddbb43c89a5ac1fd68c92247c98a3e9a00d1"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "examples/roundup/door-triage.ts"
+      ]
+    },
+    "source:examples/roundup/stop-judge.ts": {
+      "fingerprint": "807168638835985be6fe4b61b1d6abfb934d852d4b87261ac97672282576484e",
+      "snapshot": {
+        "examples/roundup/stop-judge.ts": "552e1dee00fcbe81101da642d2dc850e99687e528c4266b482e493670935c9d3"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "examples/roundup/stop-judge.ts"
+      ]
+    },
+    "source:lab/cases/door-notes.jsonl": {
+      "fingerprint": "fd91db1ac7d60f188c82d18727720b067d1b0e207864fb676d44980b934bb316",
+      "snapshot": {
+        "lab/cases/door-notes.jsonl": "11e2c383b37f6ac4cf5f840d6e0a731e583fecb913e37bc2d8a09b840f5e37ba"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/cases/door-notes.jsonl"
+      ]
+    },
+    "source:lab/cases/stop-texts.jsonl": {
+      "fingerprint": "430f7f4d7c99e01edd86cbafb230828d959d05006b362e1c7e83ca7dbed8e8a8",
+      "snapshot": {
+        "lab/cases/stop-texts.jsonl": "79f3f60ffac8d0b53b105ff1fa5d848572c614293dc1c7653862135cf73139d1"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/cases/stop-texts.jsonl"
+      ]
+    },
+    "source:lab/door-backfill.ts": {
+      "fingerprint": "e877858816b7ad9cb46951de54f27acb9d5b77981058ed8a33f21cbdcb6f0102",
+      "snapshot": {
+        "lab/door-backfill.ts": "0966df98216220b4d95f6738f65a254471c67f469010ff871f6b9b352430850e"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/door-backfill.ts"
+      ]
+    },
+    "source:lab/door-turns.ts": {
+      "fingerprint": "28b65c9af27d99a673e151923279923a76c38158387a2a87769ffae376722e34",
+      "snapshot": {
+        "lab/door-turns.ts": "e2221e8c5f18d6e2e7ae511f27248b214f96df095eaca910e342d0c0996a5894"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/door-turns.ts"
+      ]
+    },
+    "source:lab/roundup.ts": {
+      "fingerprint": "1bf61ead0ebb5b3d765097ed04eee6dcd379501ea27230d61c5408a04da7fba9",
+      "snapshot": {
+        "lab/roundup.ts": "e86812e22b4858cd164bc731fdc1685d90eb48e33c1c842256c45068f179e996"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/roundup.ts"
+      ]
+    },
+    "source:lab/stop-backfill.ts": {
+      "fingerprint": "465c5d0c042a2b000b85f21017fca26347eac15f10bfaecfd9c993a48e100ca3",
+      "snapshot": {
+        "lab/stop-backfill.ts": "603f69dd0e0b8350f0719169fbef8e4f61b8595878c8ef9390af58133e8f900c"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "lab/stop-backfill.ts"
+      ]
+    },
+    "source:test/roundup.test.ts": {
+      "fingerprint": "fe31c984f5d65e0e40851f75bd40f40766626f90963bf4f0bb389fe123a47a05",
+      "snapshot": {
+        "test/roundup.test.ts": "cab8c8fb866a0b0274ca089452cf13054c7fa237aa2c121da3201bc2b3d7cea7"
+      },
+      "head": "843f5d77e7e55566e0b6dd65dca0205e3e1b4145",
+      "outcome": "out-of-scope",
+      "reason": "Lab cases, roundup prototypes and their tests; no skill teaches them.",
+      "evidence": [
+        "test/roundup.test.ts"
       ]
     }
   }
