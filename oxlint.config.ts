@@ -32,7 +32,6 @@ export default defineConfig({
     "typescript/no-unsafe-call": "off",
     "quality/no-unknown-returns": "off",
     "quality/no-chained-type-assertions": "off",
-    "typescript/no-misused-spread": "off",
     // No React here; the rule reads any function named use as a hook.
     "react-hooks/rules-of-hooks": "off",
     // Arrays here hold tens of items; filter then map reads clearest.

@@ -40,6 +40,7 @@ export interface CalibrationRow {
 }
 
 const hash = (text: string) =>
+  // oxlint-disable-next-line typescript/no-misused-spread -- splits must stay as recorded; the hash has always walked code points.
   [...text].reduce(
     (h, char) => Math.imul(h ^ char.charCodeAt(0), 16_777_619) >>> 0,
     2_166_136_261,
