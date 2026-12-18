@@ -25,6 +25,8 @@ export interface Answer<
 export const addCosts = (
   costs: ReadonlyArray<number | undefined>,
 ): number | undefined =>
-  costs.some((cost) => cost === undefined)
-    ? undefined
-    : costs.reduce<number>((sum, cost) => sum + cost!, 0);
+  costs.reduce<number | undefined>(
+    (sum, cost) =>
+      sum === undefined || cost === undefined ? undefined : sum + cost,
+    0,
+  );

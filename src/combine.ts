@@ -177,7 +177,10 @@ export const batch = (model: Model): Model => {
   };
   const queues = new Map<string, Array<Waiting>>();
   const flush = async (key: string) => {
-    const waiting = queues.get(key)!;
+    const waiting = queues.get(key);
+    if (waiting === undefined) {
+      return;
+    }
     queues.delete(key);
     const input = JSON.parse(key);
     if (waiting.length === 1) {

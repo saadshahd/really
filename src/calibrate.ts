@@ -231,21 +231,29 @@ export const formatCalibration = (
       .trimEnd(),
   );
   const fittedActs = rows.filter(
-    (row) => row.fitted !== "now" && row.wrongActs !== undefined,
+    (
+      row,
+    ): row is CalibrationRow & {
+      readonly acts: number;
+      readonly wrongActs: number;
+    } =>
+      row.fitted !== "now" &&
+      row.acts !== undefined &&
+      row.wrongActs !== undefined,
   );
   const keyOf = (row: CalibrationRow) =>
     `${row.pattern}/${row.cases}/${row.model}`;
   const notes = [...new Set(fittedActs.map(keyOf))].flatMap((key) => {
     const fitted = fittedActs.filter((row) => keyOf(row) === key);
-    if (fitted.some((row) => row.wrongActs === 0 && row.acts! > 0)) {
+    if (fitted.some((row) => row.wrongActs === 0 && row.acts > 0)) {
       return [];
     }
-    const acting = fitted.filter((row) => row.acts! > 0);
+    const acting = fitted.filter((row) => row.acts > 0);
     if (acting.length === 0) {
       return [`${key}: no fitted band acts on any held-out case`];
     }
     const closest = acting.reduce((best, row) =>
-      row.wrongActs! < best.wrongActs! ||
+      row.wrongActs < best.wrongActs ||
       (row.wrongActs === best.wrongActs && row.coverage > best.coverage)
         ? row
         : best,

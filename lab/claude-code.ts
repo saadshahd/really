@@ -74,8 +74,11 @@ export const prompted = (
   const calls = new Map(
     entries
       .flatMap(blocks)
-      .filter((block) => block.type === "tool_use" && block.id !== undefined)
-      .map((block) => [block.id!, block] as const),
+      .flatMap((block) =>
+        block.type === "tool_use" && block.id !== undefined
+          ? [[block.id, { ...block, id: block.id }] as const]
+          : [],
+      ),
   );
   return entries.flatMap((entry) => {
     const expected = answerOf(entry);
@@ -91,7 +94,7 @@ export const prompted = (
         ? []
         : [
             {
-              id: call.id!,
+              id: call.id,
               at: entry.timestamp ?? "",
               source,
               input: callInput(call.name ?? "", call.input),
