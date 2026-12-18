@@ -16,8 +16,9 @@ import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
+import { budget } from "../../lab/budget.ts";
 import { local } from "../../lab/local.ts";
-import { budget, gate, model, replay } from "../../src/index.ts";
+import { gate, model, replay } from "../../src/index.ts";
 import { stopAsks, stopBands, stopText } from "../../lab/roundup.ts";
 
 const { values } = parseArgs({

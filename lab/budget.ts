@@ -1,10 +1,14 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { Schema } from "effect";
-import { ReallyError } from "./errors.ts";
-import { parseLines } from "./jsonl.ts";
-import { makeModel } from "./model.ts";
-import type { Model } from "./model.ts";
+import { makeModel } from "../src/index.ts";
+import type { Model } from "../src/index.ts";
+import { parseLines } from "../src/jsonl.ts";
+
+/** What stops a call: the lab's spend cap is spent, or a call's cost is unknown. */
+export class SpendCap extends Error {
+  override readonly name = "SpendCap";
+}
 
 /** One ledger line: when a call ran, on which model, and what it cost. */
 const LedgerRow = Schema.Struct({
@@ -40,8 +44,7 @@ export const budget = (
   makeModel(model.id, async (decision, input) => {
     const spent = spentUsd(ledger);
     if (spent >= capUsd) {
-      throw new ReallyError(
-        "SpendCap",
+      throw new SpendCap(
         `spent $${spent.toFixed(4)} of $${capUsd}; ${model.id} not called`,
       );
     }
@@ -57,8 +60,7 @@ export const budget = (
       } satisfies typeof LedgerRow.Type) + "\n",
     );
     if (answer.costUsd === undefined) {
-      throw new ReallyError(
-        "SpendCap",
+      throw new SpendCap(
         `${model.id} reported no cost and has no row in prices.ts; budget closed`,
       );
     }

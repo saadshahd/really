@@ -3,7 +3,6 @@ export type ReallyErrorCode =
   | "InvalidRecord"
   | "Unanswered"
   | "MissingFixture"
-  | "SpendCap"
   | "UnknownProvider"
   | "Provider";
 

@@ -5,7 +5,7 @@ Declare agent decisions in code and run them on decision models.
 A decision is data: named questions about one input. A model answers it with
 odds per outcome, plus cost and latency. Moves such as `gate`, `pick` and
 `rank` turn those odds into one outcome; the core (`decide`, `score`,
-`route`, `cascade`, `jury`, `budget`, `replay`) builds the rest.
+`route`, `cascade`, `jury`, `replay`) builds the rest.
 
 ```sh
 npm install @saadshahd/really
@@ -21,8 +21,7 @@ const result = await gate(model, { command: "rm -rf build" }, {
 result.outcome // "act" | "ask" | "deny"
 ```
 
-Live calls stop at a $5 total, kept in `.really/spend.jsonl`. The CLI prints
-the full guide for agents:
+The SDK sets no spend limit. The CLI prints the full guide for agents:
 
 ```sh
 npx @saadshahd/really skills get core
@@ -53,7 +52,7 @@ const live = model("openai/gpt-test", {
 Each field falls back to the environment: `<VENDOR>_BASE_URL` (such as
 `OPENAI_BASE_URL`), then the provider's key variable. A key is needed only at
 the provider's own URL. A `baseURL` with a query or fragment fails loud.
-`open(id, source, capUsd, endpoint)` takes the same endpoint. Cost is still the
+`open(id, source, endpoint)` takes the same endpoint. Cost is still the
 model id's list price, whatever the endpoint charges.
 
 ## Licence

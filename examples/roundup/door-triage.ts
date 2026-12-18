@@ -17,7 +17,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { local } from "../../lab/local.ts";
-import { budget, model, replay } from "../../src/index.ts";
+import { budget } from "../../lab/budget.ts";
+import { model, replay } from "../../src/index.ts";
 import { triage } from "../../lab/roundup.ts";
 
 const { values } = parseArgs({

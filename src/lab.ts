@@ -97,6 +97,8 @@ export interface LabOptions {
   readonly fixturesDir: string;
   readonly mode: "replay" | "record";
   readonly concurrency?: number | undefined;
+  /** Wraps each live model in record mode; the lab's spend cap goes here. */
+  readonly guard?: ((live: Model) => Model) | undefined;
   /** Run only rows whose models are all in this list. */
   readonly only?: ReadonlyArray<string> | undefined;
 }
@@ -137,7 +139,7 @@ export const labResults = async (
     ) {
       continue;
     }
-    const models = ids.map((id) => open(id, source));
+    const models = ids.map((id) => open(id, source, {}, options.guard));
     const lineups =
       pattern.combine === undefined ? models : [pattern.combine(models)];
     for (const model of lineups) {

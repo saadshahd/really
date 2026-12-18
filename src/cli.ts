@@ -29,7 +29,8 @@ const usage = `really: declare decisions in code, run them on decision models
 <file.ts> default-exports a Decision, or (model, input) => Promise<result>.
 Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/<model>, openai/<model>, clm/<model>.
 --fixtures replays recorded answers and spends nothing. Without it the call is live.
---record calls live and records. Live calls stop at $5 total, kept in .really/spend.jsonl.
+--record calls live and records.
+lab run --record wraps each live model in the lab's guard export, its spend cap.
 Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.
 lab reads each case set and its recordings from <lab>/cases and <lab>/fixtures,
 else <lab>/local/cases and <lab>/local/fixtures; it skips a set in neither.`;
@@ -173,6 +174,9 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
       if (patterns.length === 0) {
         fail(`no pattern matches; have: ${all.map((p) => p.name).join(", ")}`);
       }
+      const guard = values.record
+        ? await load<(live: Model) => Model>(labPath, "guard")
+        : undefined;
       if (values.record) {
         loadKeys(values.keys);
       }
@@ -203,6 +207,7 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
                 fixturesDir: values.fixtures ?? join(home, "fixtures"),
                 mode: values.record ? ("record" as const) : ("replay" as const),
                 only: values.model?.split(","),
+                guard,
               },
             ];
       });

@@ -12,7 +12,6 @@ src/
   model.ts      Model type; model(id) wraps @effect/ai-*; fake() for tests
   decide.ts     decide(): the only call that reaches a provider
   combine.ts    cascade, jury, batch, permute: Model -> Model
-  budget.ts     budget(): spend cap, ledger in .really/spend.jsonl
   jsonl.ts      parseLines: JSONL rows through an effect/Schema
   replay.ts     replay(): record once, replay free
   open.ts       open(id, source): a model wired for live, replay or record
@@ -24,6 +23,7 @@ src/
   prices.ts     dated list prices for providers that report no cost
   lab.ts        lab runner and table
 lab/
+  budget.ts     budget(): the lab's spend cap, ledger in .really/spend.jsonl
   decisions.ts  decisions with recordings
   claude-code.ts  prompt decisions read from Claude Code transcripts
   advise.ts     the read-only advisor: its verdict beside the user's decision
@@ -50,7 +50,7 @@ skills/         agent skills, authored with TanStack Intent, printed by the CLI
 - Effect stays inside. Export no Effect type from `src/index.ts`; check `dist/index.d.mts` after a build.
 - Write no provider adapter. Use `@effect/ai-*` and reach them through `model.ts`.
 - Tests run offline: use `fake()` or a recording through `replay`. A test that needs the network is a bug.
-- Ask before any live provider call. Live calls stop at the cap in `.really/spend.jsonl`; never raise it or delete the file to get past it.
+- Ask before any live provider call. The SDK has no spend cap. Live lab runs stop at the cap in `.really/spend.jsonl` (`lab/budget.ts`); never raise it or delete the file to get past it.
 - Score the lab against recordings only. The live auto-approve gate ships as `examples/permission-hook.ts`; install it in no one's settings.
 - Check a package version at npm before adding it; pin exact versions.
 - A new pattern composes the core: decide, Model -> Model wrappers, and pure functions on answers. Add no `map`; `route` never acts.

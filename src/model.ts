@@ -34,7 +34,7 @@ import type {
 
 /**
  * A model answers a decision about one input. Each provider is one;
- * cascade, jury, budget, replay, batch and permute take models and return one.
+ * cascade, jury, replay, batch and permute take models and return one.
  */
 export interface Model {
   (decision: Decision, input: Json): Promise<Answer>;
@@ -259,7 +259,7 @@ const definitionOf = (decision: Decision) => {
  * "openrouter/<model>" (text only), "openai/<model>" or "clm/<model>" (local/self-hosted,
  * defaulting to http://127.0.0.1:8700). The id picks the protocol and the price; the
  * endpoint picks where calls go and how they authenticate. Reads the environment at the
- * first call. Each hosted call costs money: wrap it in budget().
+ * first call. Each hosted call costs money.
  */
 export const model = (id: string, endpoint: Endpoint = {}): Model => {
   let layer: Layer.Layer<DecisionModel.DecisionModel> | undefined;

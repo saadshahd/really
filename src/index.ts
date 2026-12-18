@@ -3,7 +3,6 @@
  * Plain Promise API; Effect stays inside.
  */
 export { type Answer, type Spent } from "./answer.ts";
-export { budget, spentUsd } from "./budget.ts";
 export { batch, cascade, jury, permute } from "./combine.ts";
 export { decide } from "./decide.ts";
 export { decision, type Decision } from "./decision.ts";

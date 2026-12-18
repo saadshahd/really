@@ -2,15 +2,8 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import {
-  atomic,
-  budget,
-  decide,
-  model,
-  open,
-  replay,
-  spentUsd,
-} from "../src/index.ts";
+import { budget, spentUsd } from "../lab/budget.ts";
+import { atomic, decide, model, open, replay } from "../src/index.ts";
 
 // One TypeSafe-shaped response, served by a stubbed fetch through the real
 // @effect/ai-typesafe adapter, recorded, then replayed with the network gone.
@@ -80,7 +73,7 @@ describe("typesafe adapter", () => {
         style,
         { text: "x" },
       ),
-    ).rejects.toMatchObject({ code: "SpendCap" });
+    ).rejects.toMatchObject({ name: "SpendCap" });
     expect(fetch).not.toHaveBeenCalled();
   });
 });

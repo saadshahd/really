@@ -1,4 +1,3 @@
-import { budget } from "./budget.ts";
 import { model } from "./model.ts";
 import type { Endpoint, Model } from "./model.ts";
 import { replay } from "./replay.ts";
@@ -10,23 +9,23 @@ export type Source =
   | { readonly from: "record"; readonly dir: string };
 
 /**
- * A provider model wired for a source. Live and record calls go through
- * `budget` (default $5 in .really/spend.jsonl); replay spends nothing.
+ * A provider model wired for a source. `guard` wraps each live model, so
+ * live and record calls pass through it; replay never calls live.
  *
- * Core: `replay(budget(model(id, endpoint), capUsd), dir, "record")`, `replay(model(id, endpoint), dir)` or `budget(model(id, endpoint), capUsd)`
+ * Core: `replay(guard(model(id, endpoint)), dir, "record")`, `replay(model(id, endpoint), dir)` or `guard(model(id, endpoint))`
  */
 export const open = (
   id: string,
   source: Source,
-  capUsd = 5,
   endpoint: Endpoint = {},
+  guard: (live: Model) => Model = (live) => live,
 ): Model => {
   switch (source.from) {
     case "live":
-      return budget(model(id, endpoint), capUsd);
+      return guard(model(id, endpoint));
     case "replay":
       return replay(model(id, endpoint), source.dir);
     case "record":
-      return replay(budget(model(id, endpoint), capUsd), source.dir, "record");
+      return replay(guard(model(id, endpoint)), source.dir, "record");
   }
 };

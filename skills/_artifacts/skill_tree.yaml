@@ -12,7 +12,7 @@ skills:
     description: >
       Build an agent decision with really: declare questions about one input in
       code, then gate, pick, rank, rate, check, find or watch with them, or
-      compose the core (decide, score, route, cascade, jury, budget, replay)
+      compose the core (decide, score, route, cascade, jury, replay)
       yourself, on Cloudflare Clef, TypeSafe Jev, OpenRouter, OpenAI or CLM decision
       models, live or from recordings. Use when an agent step turns state into
       one of a known set of outcomes, a point on a scale, or a box on an image.
@@ -30,7 +30,6 @@ skills:
     requires: []
     purpose: >
       Teach an agent the really SDK and CLI: decisions, models and wrappers,
-      pure functions on answers, the seven moves, recordings and the spend
-      cap.
+      pure functions on answers, the seven moves, and recordings.
 distribution:
   mode: none
