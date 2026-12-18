@@ -3,19 +3,32 @@
  * `really lab run` prints accuracy, median latency and cost for every row;
  * `really lab fit` fits each pattern's bands with `calibrations`.
  */
+import { readFileSync } from "node:fs";
 import type { Calibration } from "../src/calibrate.ts";
 import {
   cascade,
+  type Found,
   gate,
   type Gated,
+  isUnanswered,
   jury,
   type LabPattern,
+  type Model,
   pick,
   type Picked,
   rate,
   type Rated,
 } from "../src/index.ts";
-import { askOrDecide, formality, models, style, warden } from "./decisions.ts";
+import {
+  askOrDecide,
+  designCheck,
+  formality,
+  imageModels,
+  models,
+  style,
+  warden,
+  wardenWait,
+} from "./decisions.ts";
 import { advise } from "./advise.ts";
 
 /** Auto-approval is what matters live: right when the gate acts exactly on the commands the user allowed. */
@@ -39,6 +52,57 @@ const gateWait = (cases: string): LabPattern<Gated, string> => ({
   run: advise,
   correct: approvedRight,
 });
+
+type Design = {
+  readonly overlap: boolean;
+  readonly lowContrast: boolean;
+  readonly button: Found["box"];
+};
+
+/** Intersection over union of two boxes, 0 when either is missing. */
+const overlapOf = (a: Found["box"], b: Found["box"]) => {
+  if (a === null || b === null) return 0;
+  const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+  const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+  const both = Math.max(0, w) * Math.max(0, h);
+  const area = (x: NonNullable<Found["box"]>) =>
+    (x.right - x.left) * (x.bottom - x.top);
+  return both / (area(a) + area(b) - both);
+};
+
+/** A box counts as found when it covers the true button at IoU 0.5 or more. */
+const boxRight = (box: Found["box"], expected: Design) =>
+  overlapOf(box, expected.button) >= 0.5;
+
+const designDefect = (key: "overlap" | "lowContrast") => ({
+  correct: (result: Gated, expected: Design) =>
+    (result.outcome === "act") === !expected[key],
+  calibration: {
+    outcomes: ["defect", "unsure", "clean"],
+    bands: { defect: 0.8, unsure: 0.2, clean: 0 },
+    act: "clean",
+    point: (result: Gated, expected: Design) => ({
+      score: result.why.score,
+      right: expected[key] ? "defect" : "clean",
+    }),
+  } satisfies Calibration<Gated, Design>,
+});
+/** A PNG under lab/cases, by its path there, as a decision input image. */
+const png = (path: string) => ({
+  "~effect/ai/Decision/Image": {
+    mediaType: "image/png",
+    base64: readFileSync(new URL(`cases/${path}`, import.meta.url)).toString(
+      "base64",
+    ),
+  },
+});
+
+/** The design checks on one case, whose `image` names its PNG. */
+const checkCase = (model: Model, input: { image: string }) =>
+  designCheck(model, { image: png(input.image) });
+
+const overlapCheck = designDefect("overlap");
+const contrastCheck = designDefect("lowContrast");
 
 const wardenGate = (cases: string): Array<LabPattern<Gated, string>> => [
   {
@@ -71,6 +135,30 @@ export const patterns: ReadonlyArray<LabPattern> = [
   ...wardenGate("permission"),
   ...wardenGate("shell-safety"),
   gateWait("permission-recent"),
+  {
+    name: "overlap",
+    cases: "design-check",
+    models: imageModels,
+    run: async (model, input) => (await checkCase(model, input)).overlap,
+    correct: overlapCheck.correct,
+  },
+  {
+    name: "contrast",
+    cases: "design-check",
+    models: imageModels,
+    run: async (model, input) => (await checkCase(model, input)).contrast,
+    correct: contrastCheck.correct,
+  },
+  {
+    name: "find",
+    cases: "design-check",
+    models: imageModels,
+    run: async (model, input) => (await checkCase(model, input)).button,
+    correct: (result: Found, expected: Design) =>
+      expected.button === null
+        ? result.box === null
+        : boxRight(result.box, expected),
+  },
   {
     name: "pick",
     cases: "ask-or-decide",
@@ -113,6 +201,24 @@ export const calibrations: Readonly<Record<string, Calibration>> = {
   cascade: wardenBands,
   jury: wardenBands,
   "gate-wait": wardenBands,
+  overlap: overlapCheck.calibration,
+  contrast: contrastCheck.calibration,
+  /** Acting clicks the box: right only when the box covers the true button. */
+  find: {
+    outcomes: ["found", "unsure", "absent"],
+    bands: { found: 0.5, absent: 0 },
+    act: "found",
+    point: (result: Found, expected: Design) => {
+      const box = result.answer.odds.box;
+      return {
+        score: result.odds,
+        right:
+          !isUnanswered(box) && "box" in box && boxRight(box.box, expected)
+            ? "found"
+            : "absent",
+      };
+    },
+  },
   pick: {
     outcomes: ["ask", "unsure", "decide"],
     bands: { ask: 0.8, unsure: 0.2, decide: 0 },

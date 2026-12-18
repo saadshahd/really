@@ -33,7 +33,9 @@ lab/
   advise.ts     the read-only advisor: its verdict beside the user's decision
   backfill.ts   recent prompt decisions -> cases/permission-recent.jsonl
   index.ts      lab patterns
+  render-design.py  renders cases/design-check/ PNGs and labels (Pillow)
   cases/        case sets, JSONL; SOURCES.md names each source and license
+    design-check/   52 rendered UI PNGs; rerun render-design.py to rebuild
   fixtures/     recordings, one JSONL file per model
 examples/       permission-hook.ts: a live auto-approve hook, not installed
                 advisor-hook.ts: a read-only hook that records verdicts, not installed

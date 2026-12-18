@@ -3,7 +3,16 @@
  * questions and input, so reuse these to replay; new bands, cascades and
  * juries over them replay too, at no cost.
  */
-import { atomic, decision, probability, scale } from "../src/index.ts";
+import {
+  atomic,
+  batch,
+  decision,
+  find,
+  gate,
+  type Model,
+  probability,
+  scale,
+} from "../src/index.ts";
 
 /**
  * The four questions pi-jev's gate asks before each bash, write or edit, verbatim.
@@ -84,6 +93,31 @@ export const askOrDecide = {
 export const formality = {
   formal: "`text` is written in a formal register",
 } as const;
+
+/** Design checks on a rendered UI screenshot. Input: { image }. */
+export const design = {
+  overlap: "Two pieces of text in `image` overlap each other",
+  contrast:
+    "Some text in `image` has too little contrast with its background to read easily",
+  button: "the primary action button, filled with a solid colour",
+} as const;
+
+/**
+ * The three design checks, merged by batch into one call per image, so one
+ * recording serves every design pattern.
+ */
+export const designCheck = async (model: Model, input: { image: unknown }) => {
+  const merged = batch(model);
+  const [overlap, contrast, button] = await Promise.all([
+    gate(merged, input, { overlap: design.overlap }),
+    gate(merged, input, { contrast: design.contrast }),
+    find(merged, input.image, design.button),
+  ]);
+  return { overlap, contrast, button };
+};
+
+/** Models that read images. */
+export const imageModels = ["typesafe/jev-1.14.0"];
 
 /** Models the lab records. */
 export const models = [

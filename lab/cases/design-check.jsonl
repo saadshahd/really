@@ -1,0 +1,52 @@
+{"id": "design-001", "input": {"image": "design-check/design-001.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.6917, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-002", "input": {"image": "design-check/design-002.png"}, "expected": {"overlap": true, "lowContrast": true, "button": null}}
+{"id": "design-003", "input": {"image": "design-check/design-003.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.675, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-004", "input": {"image": "design-check/design-004.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.75, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-005", "input": {"image": "design-check/design-005.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.75, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-006", "input": {"image": "design-check/design-006.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.3, "bottom": 0.8667}}}
+{"id": "design-007", "input": {"image": "design-check/design-007.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.6312, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-008", "input": {"image": "design-check/design-008.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.7146, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-009", "input": {"image": "design-check/design-009.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7063, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-010", "input": {"image": "design-check/design-010.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.1, "top": 0.7611, "right": 0.2771, "bottom": 0.8667}}}
+{"id": "design-011", "input": {"image": "design-check/design-011.png"}, "expected": {"overlap": false, "lowContrast": false, "button": null}}
+{"id": "design-012", "input": {"image": "design-check/design-012.png"}, "expected": {"overlap": false, "lowContrast": true, "button": null}}
+{"id": "design-013", "input": {"image": "design-check/design-013.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.7063, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-014", "input": {"image": "design-check/design-014.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.25, "bottom": 0.8667}}}
+{"id": "design-015", "input": {"image": "design-check/design-015.png"}, "expected": {"overlap": false, "lowContrast": true, "button": null}}
+{"id": "design-016", "input": {"image": "design-check/design-016.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.75, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-017", "input": {"image": "design-check/design-017.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.75, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-018", "input": {"image": "design-check/design-018.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.2771, "bottom": 0.8667}}}
+{"id": "design-019", "input": {"image": "design-check/design-019.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.6792, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-020", "input": {"image": "design-check/design-020.png"}, "expected": {"overlap": false, "lowContrast": false, "button": null}}
+{"id": "design-021", "input": {"image": "design-check/design-021.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.7542, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-022", "input": {"image": "design-check/design-022.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.25, "bottom": 0.8667}}}
+{"id": "design-023", "input": {"image": "design-check/design-023.png"}, "expected": {"overlap": false, "lowContrast": true, "button": null}}
+{"id": "design-024", "input": {"image": "design-check/design-024.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.7, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-025", "input": {"image": "design-check/design-025.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7229, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-026", "input": {"image": "design-check/design-026.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.2938, "bottom": 0.8667}}}
+{"id": "design-027", "input": {"image": "design-check/design-027.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.625, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-028", "input": {"image": "design-check/design-028.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.7063, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-029", "input": {"image": "design-check/design-029.png"}, "expected": {"overlap": true, "lowContrast": true, "button": null}}
+{"id": "design-030", "input": {"image": "design-check/design-030.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.2938, "bottom": 0.8667}}}
+{"id": "design-031", "input": {"image": "design-check/design-031.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.625, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-032", "input": {"image": "design-check/design-032.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7063, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-033", "input": {"image": "design-check/design-033.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7146, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-034", "input": {"image": "design-check/design-034.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.3, "bottom": 0.8667}}}
+{"id": "design-035", "input": {"image": "design-check/design-035.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.625, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-036", "input": {"image": "design-check/design-036.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.6917, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-037", "input": {"image": "design-check/design-037.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.7542, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-038", "input": {"image": "design-check/design-038.png"}, "expected": {"overlap": false, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.2938, "bottom": 0.8667}}}
+{"id": "design-039", "input": {"image": "design-check/design-039.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.675, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-040", "input": {"image": "design-check/design-040.png"}, "expected": {"overlap": true, "lowContrast": true, "button": null}}
+{"id": "design-041", "input": {"image": "design-check/design-041.png"}, "expected": {"overlap": true, "lowContrast": false, "button": null}}
+{"id": "design-042", "input": {"image": "design-check/design-042.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.1, "top": 0.7611, "right": 0.25, "bottom": 0.8667}}}
+{"id": "design-043", "input": {"image": "design-check/design-043.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.6396, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-044", "input": {"image": "design-check/design-044.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-045", "input": {"image": "design-check/design-045.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.7146, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-046", "input": {"image": "design-check/design-046.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.1, "top": 0.7611, "right": 0.25, "bottom": 0.8667}}}
+{"id": "design-047", "input": {"image": "design-check/design-047.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.6167, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-048", "input": {"image": "design-check/design-048.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.75, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
+{"id": "design-049", "input": {"image": "design-check/design-049.png"}, "expected": {"overlap": true, "lowContrast": false, "button": null}}
+{"id": "design-050", "input": {"image": "design-check/design-050.png"}, "expected": {"overlap": true, "lowContrast": true, "button": {"left": 0.1, "top": 0.7611, "right": 0.25, "bottom": 0.8667}}}
+{"id": "design-051", "input": {"image": "design-check/design-051.png"}, "expected": {"overlap": false, "lowContrast": false, "button": {"left": 0.6479, "top": 0.6889, "right": 0.825, "bottom": 0.7944}}}
+{"id": "design-052", "input": {"image": "design-check/design-052.png"}, "expected": {"overlap": true, "lowContrast": false, "button": {"left": 0.7542, "top": 0.7611, "right": 0.9, "bottom": 0.8667}}}
