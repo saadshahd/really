@@ -3,50 +3,50 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "04a775be768efe788a5b9a059c3664e5f975dda1374a0065b65950bcbcf12a75",
+      "fingerprint": "1e26507c4af1086bcb97793b6a46675ce2d15fbae3977aae7546e06d13ec51af",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
         "skills/_artifacts/domain_map.yaml": "3fc95a0939f5e8e16b5fd3169c92b0b7c7ae45d1072cdfa5ed222113b90059f3",
-        "skills/_artifacts/skill_spec.md": "4a3dd189b446c01a0481bef942f45d7647dcef550953b2958f8cc2fb7d10901f",
-        "skills/_artifacts/skill_tree.yaml": "748d5763edd1af67dcde7b461b756ccfee6fd6b98ed8bacc0cbbfdd6b42db649",
-        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
-        "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
+        "skills/_artifacts/skill_spec.md": "04da90a7203c58f1b04508c0aa2074ca7f68f1de5ba13f7f83433cb1636d0cde",
+        "skills/_artifacts/skill_tree.yaml": "2b066496104cd034f18fc6f9122947012f44a327b9a8141eeec3a47e7f46ef16",
+        "skills/core/SKILL.md": "d669e66df4831b192d67b03b4f2d80ae48c2220dd8eb34bcf07937d9e73fae17",
+        "src/cli.ts": "b5b85eb5ffdf9671b1ff76bdbb69b3caa52ab67429b377a8e3e4e2c81913430f",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
+        "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
-      "outcome": "no-change",
-      "reason": "The cuts remove repeated prose only; domain, scope and skill tree stay true.",
+      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
+      "outcome": "updated",
+      "reason": "Documented clm/<model> provider, CLM_BASE_URL, optional CLM_API_KEY, $0 cost, and no-locate limit.",
       "evidence": [
-        "skills/_artifacts/* name no cut text; git diff shows no needed change"
+        "skills/core/SKILL.md, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "b070dfc15ef0455133e83c6a1e67b9947b48529f36db45c468ceb7744d382b56",
+      "fingerprint": "19fa059d90a6e0af7db4d3a2b5b7c589ea38dd9b569295ed1da880c4f6826022",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
-        "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
+        "skills/core/SKILL.md": "d669e66df4831b192d67b03b4f2d80ae48c2220dd8eb34bcf07937d9e73fae17",
+        "src/cli.ts": "b5b85eb5ffdf9671b1ff76bdbb69b3caa52ab67429b377a8e3e4e2c81913430f",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
-        "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
+        "src/model.ts": "674ca5ace75770d05a7aad006df1f468e6006db3b553633d5fb7a318abfae803",
         "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
       "outcome": "updated",
-      "reason": "Cut the wrapper sentence, repeat comments, repeat cost/latency note, pi-jev comment and lab-run output line from the core skill.",
+      "reason": "Documented clm/<model> provider, CLM_BASE_URL, optional CLM_API_KEY, $0 cost, and no-locate limit.",
       "evidence": [
-        "skills/core/SKILL.md diff; src/cli.ts usage text cut to match"
+        "skills/core/SKILL.md, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -251,15 +251,15 @@
       ]
     },
     "source:src/prices.ts": {
-      "fingerprint": "0ef774a1f164f5c8a98acd74639b4a3f15efe52734705b5dfda2c4d38e53b8f3",
+      "fingerprint": "446ea378be97068393e8debd4b355a3cbc70c2335d7d94f07120bcda28b8486f",
       "snapshot": {
-        "src/prices.ts": "2eb82208a3d75bad0f5b3f274080d0d15417c4a86b2f0f57c81b76708c955052"
+        "src/prices.ts": "20099bb3bc79f632897b5881bb4f5eed58a55f6f074042eff3e1ca97b65c3774"
       },
-      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
       "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "reason": "Internal pricing and offline loopback test files; user-facing clm/<model> guidance is covered in skills/core/SKILL.md.",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "src/prices.ts, test/clm.test.ts"
       ]
     },
     "source:src/question.ts": {
@@ -996,6 +996,30 @@
       "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
       "evidence": [
         "Changed: lab/render-design.py at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:.gitattributes": {
+      "fingerprint": "3d1385182cd051c6af7df286b06928af3fa768192b084fc35b489ecacebed5f5",
+      "snapshot": {
+        ".gitattributes": "88bd669b3aea203ac11317bdf128bd1f72d4aced06dd69196ebec487db82ac52"
+      },
+      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
+      "outcome": "out-of-scope",
+      "reason": "Pre-existing lab/design-check assets outside the clm/<model> change.",
+      "evidence": [
+        ".gitattributes"
+      ]
+    },
+    "source:test/clm.test.ts": {
+      "fingerprint": "215521e60fe8b825a099193f9c75dea2d91d385fbb43b2ee69b875a54a77b881",
+      "snapshot": {
+        "test/clm.test.ts": "02de9a9dc1abba7bb1b65cd6150eeeb51927e9911dd3ec71c4f5b6c933d1d021"
+      },
+      "head": "837b1630c4ecc0be5e0e03941d31a8f65669c927",
+      "outcome": "no-change",
+      "reason": "Internal pricing and offline loopback test files; user-facing clm/<model> guidance is covered in skills/core/SKILL.md.",
+      "evidence": [
+        "src/prices.ts, test/clm.test.ts"
       ]
     }
   }

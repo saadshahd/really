@@ -1,6 +1,7 @@
 /**
  * List prices in USD per 1M tokens, for providers whose responses report
  * tokens but no cost. OpenRouter reports cost on each response, so it needs no row.
+ * `clm/*` models are local/self-hosted and cost $0 when usage.inputTokens is present.
  * Seen 2026-12-17. Sources:
  * - TypeSafe: https://typesafe.ai/pricing (output tokens free)
  * - Cloudflare: https://developers.cloudflare.com/workers-ai/models/clef/ and /clef-flash/ (output tokens free)
@@ -31,8 +32,14 @@ export const costOf = (
   if (reported !== undefined) {
     return reported;
   }
+  if (usage.inputTokens === undefined) {
+    return undefined;
+  }
+  if (provider.startsWith("clm/")) {
+    return 0;
+  }
   const price = prices[provider];
-  if (price === undefined || usage.inputTokens === undefined) {
+  if (price === undefined) {
     return undefined;
   }
   return (

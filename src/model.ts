@@ -54,6 +54,19 @@ const env = (name: string): Redacted.Redacted<string> => {
   return Redacted.make(value);
 };
 
+const optionalEnv = (name: string): Redacted.Redacted<string> | undefined => {
+  const value = process.env[name];
+  return value === undefined || value === "" ? undefined : Redacted.make(value);
+};
+
+const clmApiUrl = (raw = process.env.CLM_BASE_URL): string => {
+  const base = (raw && raw !== "" ? raw : "http://127.0.0.1:8700").replace(
+    /\/+$/,
+    "",
+  );
+  return base.endsWith("/v1") ? base : `${base}/v1`;
+};
+
 const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
   const [vendor, ...rest] = id.split("/");
   const name = rest.join("/");
@@ -63,6 +76,16 @@ const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
       return TypeSafeDecisionModel.layer({ model: name }).pipe(
         Layer.provide(
           TypeSafeClient.layer({ apiKey: env("TYPESAFE_API_KEY") }),
+        ),
+        Layer.provide(http),
+      );
+    case "clm":
+      return TypeSafeDecisionModel.layer({ model: name }).pipe(
+        Layer.provide(
+          TypeSafeClient.layer({
+            apiUrl: clmApiUrl(),
+            apiKey: optionalEnv("CLM_API_KEY"),
+          }),
         ),
         Layer.provide(http),
       );
@@ -95,7 +118,7 @@ const layerOf = (id: string): Layer.Layer<DecisionModel.DecisionModel> => {
     default:
       throw new ReallyError(
         "UnknownProvider",
-        `unknown model "${id}"; use typesafe/, cloudflare/, openrouter/ or openai/`,
+        `unknown model "${id}"; use typesafe/, cloudflare/, openrouter/, openai/ or clm/`,
       );
   }
 };
@@ -128,8 +151,10 @@ const definitionOf = (decision: Decision) => {
 
 /**
  * A live provider: "typesafe/jev-latest", "cloudflare/clef", "cloudflare/clef-flash",
- * "openrouter/<model>" (text only) or "openai/<model>". Reads its key from the
- * environment at the first call. Each call costs money: wrap it in budget().
+ * "openrouter/<model>" (text only), "openai/<model>" or "clm/<model>" (local/self-hosted,
+ * uses CLM_BASE_URL defaulting to http://127.0.0.1:8700 and optional CLM_API_KEY).
+ * Reads its key from the environment at the first call. Each hosted call costs money:
+ * wrap it in budget().
  */
 export const model = (id: string): Model => {
   let layer: Layer.Layer<DecisionModel.DecisionModel> | undefined;

@@ -11,6 +11,9 @@
 - 2026-12-17, really 0.0.0, revision 3: added the read-only advisor backfill to `core` section 5.
   Task: refresh `permission-recent` from Claude Code transcripts and read the advisor's verdicts.
 
+- 2026-12-18, really 0.0.0, revision 4: added `clm/<model>` local/self-hosted provider support to `core` section 1.
+  Task: run decisions against a CLM server (`CLM_BASE_URL`, optional `CLM_API_KEY`, `$0` cost, no `locate`/images).
+
 ## Decisions
 
 - One skill: the four tasks share one model (decision → plan → run), so an agent needs them together.

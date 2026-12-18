@@ -4,7 +4,7 @@ description: >
   Build an agent decision with really: declare questions about one input in
   code, then gate, pick, rank, rate, check, find or watch with them, or compose
   the core (decide, score, route, cascade, jury, budget, replay) yourself, on
-  Cloudflare Clef, TypeSafe Jev, OpenRouter or OpenAI decision models, live or
+  Cloudflare Clef, TypeSafe Jev, OpenRouter, OpenAI or CLM decision models, live or
   from recordings. Use when an agent step turns state into one of a known set
   of outcomes, a point on a scale, or a box on an image.
 sources:
@@ -45,7 +45,9 @@ const live = open("typesafe/jev-latest", { from: "live" })
 ```
 
 Models: `cloudflare/clef-flash` (fastest), `cloudflare/clef`, `typesafe/jev-latest`,
-`openrouter/~typesafe/jev-latest` (text only; OpenRouter marks its alias with `~`), `openai/<model>`. For tests and offline work, `fake(name, (input, questions) => answers)` answers
+`openrouter/~typesafe/jev-latest` (text only; OpenRouter marks its alias with `~`), `openai/<model>`,
+`clm/<model>` (local/self-hosted via `CLM_BASE_URL`, default `http://127.0.0.1:8700`, optional
+`CLM_API_KEY`; supports probability, classify and scale, not `locate` or images; `$0` cost). For tests and offline work, `fake(name, (input, questions) => answers)` answers
 from a function: `questions` is the decision's map of question key to question, and
 each answer is a number for a probability, a label for a classify or a scale (such as
 `impact: "None, it only reads"`), or `{ box }` for a locate. Fakes work from code only;

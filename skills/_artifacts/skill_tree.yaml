@@ -13,7 +13,7 @@ skills:
       Build an agent decision with really: declare questions about one input in
       code, then gate, pick, rank, rate, check, find or watch with them, or
       compose the core (decide, score, route, cascade, jury, budget, replay)
-      yourself, on Cloudflare Clef, TypeSafe Jev, OpenRouter or OpenAI decision
+      yourself, on Cloudflare Clef, TypeSafe Jev, OpenRouter, OpenAI or CLM decision
       models, live or from recordings. Use when an agent step turns state into
       one of a known set of outcomes, a point on a scale, or a box on an image.
     sources:

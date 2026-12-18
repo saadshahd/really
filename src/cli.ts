@@ -27,7 +27,7 @@ const usage = `really: declare decisions in code, run them on decision models
   really skills get <name>
 
 <file.ts> default-exports a Decision, or (model, input) => Promise<result>.
-Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/<model>, openai/<model>.
+Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/<model>, openai/<model>, clm/<model>.
 --fixtures replays recorded answers and spends nothing. Without it the call is live.
 --record calls live and records. Live calls stop at $5 total, kept in .really/spend.jsonl.
 Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.`;
