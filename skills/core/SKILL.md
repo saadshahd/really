@@ -165,13 +165,14 @@ a set it cannot find. Live calls need approval; recording uses `--record`.
 Price a roundup decision point from its own logs. `really value` reads files only and calls no provider:
 
 ```sh
-really value --log decide.log --record ~/.really/calls
+really value --log decide.log --calls ~/.really/roundup/calls.jsonl
 ```
 
 Per point it prints how often the provider agreed with what happened (`agrees`), the majority-class rate (`base`),
 the share of calls it left unread, latency and cost. A point under its base rate stays in shadow.
-It prices each point from the recorded answers of one decision: `stop-asks@1` for `stopJudge`,
-`warden-wait@2` for `permissionAdvice`.
+It joins each log line to one row of the add-on's `calls.jsonl`, and takes latency and cost from that row.
+A `permissionAdvice` line joins the row with the same 16-digit `input` hash; a `stopJudge` line joins the
+unused row of its point nearest in time. A line with no row adds no latency or cost.
 
 `node lab/backfill.ts` reads the user's Claude Code transcripts, adds each new prompt
 decision to `permission-recent`, and logs the advisor's verdict beside it in

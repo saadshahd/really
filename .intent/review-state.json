@@ -3,7 +3,7 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "7aaddcef6b80a735ec8f18ec92bae1912f39b4a6af3f7600fc1709d94db613d4",
+      "fingerprint": "0e7fdd11ae86fbbc2e40ce266e104dd5f775cfccb4c2c42b620891691fda1c33",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
@@ -11,8 +11,8 @@
         "skills/_artifacts/domain_map.yaml": "6ef9660f228b9b259b9748577c8d48c39bfe64a4e4b8cebe5f7b4d41509309d6",
         "skills/_artifacts/skill_spec.md": "5bde2f49a63fc9a33292033e849405bbf77f82d4fc1ecb9f65f8770c93c94a39",
         "skills/_artifacts/skill_tree.yaml": "20cfb71649a9e8056b0d745ebde72217e16e0a914053135a8f9fdfe86e3e226e",
-        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
-        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
+        "skills/core/SKILL.md": "ba1645b8a9b2228793af245891620ff48da786931f2e1df69f1f4f6a2e407fa8",
+        "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
@@ -20,21 +20,21 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
       "outcome": "updated",
-      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
+      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
+        "Changed: skills/core/SKILL.md, src/cli.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "6f20ef4bfb861a74c8409baaa49e7f55459a5f35c1047cc1cf486d9c22fe9dc0",
+      "fingerprint": "84e2362826123083e9f1640379c627333e8cfb4a6454886461387969377dd27c",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
-        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
-        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
+        "skills/core/SKILL.md": "ba1645b8a9b2228793af245891620ff48da786931f2e1df69f1f4f6a2e407fa8",
+        "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
@@ -42,11 +42,11 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
       "outcome": "updated",
-      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
+      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/index.ts, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
+        "Changed: skills/core/SKILL.md, src/cli.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -271,15 +271,15 @@
       ]
     },
     "source:src/replay.ts": {
-      "fingerprint": "6ea332a9f427e8a7b9b53922fbca0ab3a68baa64674afaac0e510b7d2368fb56",
+      "fingerprint": "1f4ef32dc8c246c71ad7f9d52c1a8eedd7788e81707038531d4b4c87334e61f0",
       "snapshot": {
-        "src/replay.ts": "149c823a8b314b8106563d313515c4f2e41b41a26f8679abfe337cd9daf16493"
+        "src/replay.ts": "df3b5352ea4475c5f51c7528d243275af1bf4d99157e2f166e47cc25629acd20"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
-      "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "head": "c1881be0b79aa35674ff90efa6205688b1eaaf68",
+      "outcome": "no-change",
+      "reason": "replay.ts only lost the recorded() reader, which nothing else used; the core skill never named it",
       "evidence": [
-        "Changed: src/replay.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/replay.ts at c1881be0b79aa35674ff90efa6205688b1eaaf68"
       ]
     },
     "source:test/calibrate.test.ts": {
@@ -1280,27 +1280,27 @@
       ]
     },
     "source:src/value.ts": {
-      "fingerprint": "67cbf82ad8f82c3c3031511012113ecda38e3381ab6cf88986696ad1646b463f",
+      "fingerprint": "e1b06c4b4f770c46ccc7e6ed83850c7646128c2d45f568f91acaa91fd7553aaa",
       "snapshot": {
-        "src/value.ts": "8f13e83acf57d44135c7a4f743d07eaebd960258b9e8d06e5a0ef10e950c186e"
+        "src/value.ts": "08a975426831e99117e42cce9ba05a94696220091fd40cc37a24e2f8564a8d3e"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
       "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
       "evidence": [
-        "Changed: src/value.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/value.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
       ]
     },
     "source:test/value.test.ts": {
-      "fingerprint": "4f4e717f177f79a764c09d8a58bdf63e705f54e84d4ad09f0ef9369726aa5c43",
+      "fingerprint": "ce670e2f76a42a3f3c21a1f7338aea4d723348e9cce9bf84e168f2dd91f99d23",
       "snapshot": {
-        "test/value.test.ts": "cb9b8e77b124ff0a79fcf5ef670ab7afa4861fed2e8f31956e369053af556c31"
+        "test/value.test.ts": "78ffba5a54844bbc5b832c03db51af66d96a0af6d90677afbef7d607a1b76482"
       },
-      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
+      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
       "outcome": "updated",
-      "reason": "value --help prints usage",
+      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
       "evidence": [
-        "Changed: test/value.test.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
+        "Changed: test/value.test.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
       ]
     },
     "source:lab/budget.ts": {

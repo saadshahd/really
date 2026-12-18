@@ -1,16 +1,18 @@
+import { Schema } from "effect";
 import { addCosts } from "./answer.ts";
-import type { Answer } from "./answer.ts";
 import { ReallyError } from "./errors.ts";
+import { parseLines } from "./jsonl.ts";
 import { aligned, median } from "./lab.ts";
 
 /**
- * A roundup decision point read from decide.log: the decision whose
- * recordings price it, what happened (from the rules' field) and what the
- * provider said (from its field). The provider agrees when both name the same
- * class; a provider field that names none is unread.
+ * A roundup decision point read from decide.log: how a log line finds its call
+ * row, what happened (from the rules' field) and what the provider said (from
+ * its field). The provider agrees when both name the same class; a provider
+ * field that names none is unread.
  */
 interface Point {
-  readonly decision: string;
+  /** "hash": the line's input hash names its call. "time": the call nearest in time. */
+  readonly join: "hash" | "time";
   readonly happened: (rules: string) => string | undefined;
   readonly said: (provider: string) => string | undefined;
 }
@@ -20,21 +22,22 @@ const word = (text: string) => text.split(" ")[0];
 /** roundup's decision points. The stop judge's rules field is the built-in judge's word; the permission advisor's is the user's allow or deny. */
 export const points: Readonly<Record<string, Point>> = {
   stopJudge: {
-    decision: "stop-asks@1",
+    join: "time",
     happened: (rules) =>
       /^(asks|reports|middle)$/.test(rules) ? rules : undefined,
     said: (provider) =>
       /^(asks|reports|middle)$/.test(provider) ? provider : undefined,
   },
   permissionAdvice: {
-    decision: "warden-wait@2",
+    join: "hash",
     happened: (rules) => /\banswer=(allow|deny)$/.exec(rules)?.[1],
     said: (provider) => ({ approve: "allow", hold: "deny" })[word(provider)],
   },
 };
 
-/** One decide.log line: the point and what the rules and the provider said. */
+/** One decide.log line: when, the point, and what the rules and the provider said. */
 interface Entry {
+  readonly at: number;
   readonly point: string;
   readonly rules: string;
   readonly provider: string;
@@ -46,17 +49,87 @@ export const parseLog = (text: string, source: string): ReadonlyArray<Entry> =>
     if (line.trim() === "") {
       return [];
     }
-    const m = /^\S+ (\w+) rules=(.*?) provider=(.*)$/.exec(line);
+    const m = /^(\S+) (\w+) rules=(.*?) provider=(.*)$/.exec(line);
     if (m === null) {
       throw new ReallyError(
         "InvalidRecord",
         `${source} line ${i + 1}: not "<time> <point> rules=<…> provider=<…>"`,
       );
     }
-    return m[1] in points ? [{ point: m[1], rules: m[2], provider: m[3] }] : [];
+    const at = Date.parse(m[1]);
+    if (Number.isNaN(at)) {
+      throw new ReallyError(
+        "InvalidRecord",
+        `${source} line ${i + 1}: "${m[1]}" is not a time`,
+      );
+    }
+    return m[2] in points
+      ? [{ at, point: m[2], rules: m[3], provider: m[4] }]
+      : [];
   });
 
-/** What one decision point earned and cost. Rates are of the logged calls. */
+/** One row of the add-on's calls.jsonl: a live call, its point, latency and cost; permissionAdvice rows carry the input hash. */
+const CallRow = Schema.Struct({
+  at: Schema.String,
+  point: Schema.String,
+  input: Schema.optional(Schema.String),
+  latencyMs: Schema.Number,
+  costUsd: Schema.optional(Schema.Number),
+});
+
+export interface Call {
+  readonly at: number;
+  readonly point: string;
+  readonly input: string | undefined;
+  readonly latencyMs: number;
+  readonly costUsd: number | undefined;
+}
+
+/** The rows of a calls.jsonl; a row of no such shape or with no time throws InvalidRecord. */
+export const parseCalls = (text: string, source: string): ReadonlyArray<Call> =>
+  parseLines(text, CallRow, source).map((row, i) => {
+    const at = Date.parse(row.at);
+    if (Number.isNaN(at)) {
+      throw new ReallyError(
+        "InvalidRecord",
+        `${source} row ${i + 1}: "${row.at}" is not a time`,
+      );
+    }
+    return { ...row, at, input: row.input, costUsd: row.costUsd };
+  });
+
+const inputHash = (rules: string) => /\binput=(\w{16})\b/.exec(rules)?.[1];
+
+/**
+ * The call behind each entry, or undefined when none is left to join. A call
+ * joins one entry: a hash join takes the first unused call with the entry's
+ * hash; a time join takes the unused call of the point nearest in time, the
+ * earlier entry first.
+ */
+const join = (
+  entries: ReadonlyArray<Entry>,
+  calls: ReadonlyArray<Call>,
+): ReadonlyArray<Call | undefined> => {
+  const free = new Set(calls);
+  const joined = new Map<Entry, Call>();
+  for (const entry of entries.toSorted((a, b) => a.at - b.at)) {
+    const mine = [...free].filter((call) => call.point === entry.point);
+    const hash = inputHash(entry.rules);
+    const call =
+      points[entry.point].join === "hash"
+        ? mine.find((c) => hash !== undefined && c.input === hash)
+        : mine.toSorted(
+            (a, b) => Math.abs(a.at - entry.at) - Math.abs(b.at - entry.at),
+          )[0];
+    if (call !== undefined) {
+      free.delete(call);
+      joined.set(entry, call);
+    }
+  }
+  return entries.map((entry) => joined.get(entry));
+};
+
+/** What one decision point earned and cost. Rates are of the logged lines; latency and cost are of the lines that found a call row. */
 export interface ValueRow {
   readonly point: string;
   readonly calls: number;
@@ -68,7 +141,7 @@ export interface ValueRow {
   readonly unread: number;
   readonly p50Ms: number | undefined;
   readonly p95Ms: number | undefined;
-  /** Mean recorded cost per call; undefined without recordings or when a cost is unknown. */
+  /** Mean cost per joined call; undefined without a joined call or when a cost is unknown. */
   readonly usdPerCall: number | undefined;
   /** Cost per call over the share of calls that agreed. */
   readonly usdPerAgreed: number | undefined;
@@ -81,10 +154,10 @@ const percentile = (values: ReadonlyArray<number>, p: number) =>
 const share = (part: number, whole: number) =>
   whole === 0 ? undefined : part / whole;
 
-/** One row per decision point in `entries`, its recorded `answers` joined by decision name. */
+/** One row per decision point in `entries`, each entry joined to its own row of `calls`. */
 export const value = (
   entries: ReadonlyArray<Entry>,
-  answers: ReadonlyArray<Answer>,
+  calls: ReadonlyArray<Call>,
 ): ReadonlyArray<ValueRow> =>
   Object.entries(points).flatMap(([name, point]) => {
     const mine = entries.filter((entry) => entry.point === name);
@@ -106,9 +179,9 @@ export const value = (
         (h) => happened.filter((x) => x === h).length,
       ),
     );
-    const recorded = answers.filter((a) => a.decision === point.decision);
-    const usdPerCall = addCosts(recorded.map((a) => a.costUsd));
-    const latencies = recorded.map((a) => a.latencyMs);
+    const recorded = join(mine, calls).filter((c) => c !== undefined);
+    const usdPerCall = addCosts(recorded.map((c) => c.costUsd));
+    const latencies = recorded.map((c) => c.latencyMs);
     const perCall =
       usdPerCall === undefined ? undefined : usdPerCall / recorded.length;
     return [
