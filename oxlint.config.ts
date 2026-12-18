@@ -26,7 +26,6 @@ export default defineConfig({
     "typescript/no-unsafe-return": "off",
     "typescript/no-unsafe-assignment": "off",
     "quality/no-unsafe-dictionary-type": "off",
-    "typescript/no-unsafe-call": "off",
     "quality/no-unknown-returns": "off",
     "quality/no-chained-type-assertions": "off",
     // No React here; the rule reads any function named use as a hook.
