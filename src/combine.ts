@@ -5,7 +5,7 @@ import type { Decision } from "./decision.ts";
 import { makeModel } from "./model.ts";
 import type { Model } from "./model.ts";
 import { isUnanswered } from "./question.ts";
-import type { Classify, Odds, Question, Unanswered } from "./question.ts";
+import type { Json, Classify, Odds, Question, Unanswered } from "./question.ts";
 
 const mean = (values: ReadonlyArray<number>) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;
@@ -182,7 +182,8 @@ export const batch = (model: Model): Model => {
       return;
     }
     queues.delete(key);
-    const input = JSON.parse(key);
+    // The key is the JSON.stringify of a Json input, so it parses back to Json.
+    const input = JSON.parse(key) as Json;
     if (waiting.length === 1) {
       model(waiting[0].decision, input).then(
         waiting[0].resolve,
