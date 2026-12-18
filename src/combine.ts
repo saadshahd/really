@@ -175,15 +175,18 @@ export const batch = (model: Model): Model => {
     readonly resolve: (answer: Answer) => void;
     readonly reject: (error: unknown) => void;
   };
-  const queues = new Map<string, Array<Waiting>>();
+  /** Calls waiting on one input, keyed by its JSON text. */
+  const queues = new Map<
+    string,
+    { readonly input: Json; readonly waiting: Array<Waiting> }
+  >();
   const flush = async (key: string) => {
-    const waiting = queues.get(key);
-    if (waiting === undefined) {
+    const queued = queues.get(key);
+    if (queued === undefined) {
       return;
     }
     queues.delete(key);
-    // The key is the JSON.stringify of a Json input, so it parses back to Json.
-    const input = JSON.parse(key) as Json;
+    const { input, waiting } = queued;
     if (waiting.length === 1) {
       model(waiting[0].decision, input).then(
         waiting[0].resolve,
@@ -229,13 +232,13 @@ export const batch = (model: Model): Model => {
     (decision, input) =>
       new Promise<Answer>((resolve, reject) => {
         const key = JSON.stringify(input);
-        let waiting = queues.get(key);
-        if (waiting === undefined) {
-          waiting = [];
-          queues.set(key, waiting);
+        let queued = queues.get(key);
+        if (queued === undefined) {
+          queued = { input, waiting: [] };
+          queues.set(key, queued);
           setTimeout(() => void flush(key), 0);
         }
-        waiting.push({ decision, resolve, reject });
+        queued.waiting.push({ decision, resolve, reject });
       }),
   );
 };

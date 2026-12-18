@@ -4,6 +4,7 @@ import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
+import { Option, Schema } from "effect";
 import { decide } from "./decide.ts";
 import type { Decision } from "./decision.ts";
 import { ReallyError } from "./errors.ts";
@@ -36,6 +37,8 @@ Example:
   really decide lab/gates.ts case.json --model cloudflare/clef-flash --fixtures lab/fixtures`;
 
 const skillsDir = join(import.meta.dirname, "..", "skills");
+
+const jsonOf = Schema.decodeUnknownOption(Schema.fromJsonString(Schema.Json));
 
 const fail = (message: string): never => {
   throw new ReallyError("InvalidInput", message);
@@ -143,9 +146,10 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
       }
       const target = (await load(filePath, values.export)) as
         Decision | ((model: Model, input: Json) => Promise<Shown>);
-      const input = JSON.parse(
-        readFileSync(inputPath === "-" ? 0 : inputPath, "utf8"),
-      ) as Json;
+      const input = Option.getOrElse(
+        jsonOf(readFileSync(inputPath === "-" ? 0 : inputPath, "utf8")),
+        () => fail(`${inputPath} holds no JSON`),
+      );
       const chosen = open(id, source);
       const result =
         typeof target === "function"
