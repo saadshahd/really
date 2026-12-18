@@ -271,15 +271,15 @@
       ]
     },
     "source:src/replay.ts": {
-      "fingerprint": "6ea332a9f427e8a7b9b53922fbca0ab3a68baa64674afaac0e510b7d2368fb56",
+      "fingerprint": "1f4ef32dc8c246c71ad7f9d52c1a8eedd7788e81707038531d4b4c87334e61f0",
       "snapshot": {
-        "src/replay.ts": "149c823a8b314b8106563d313515c4f2e41b41a26f8679abfe337cd9daf16493"
+        "src/replay.ts": "df3b5352ea4475c5f51c7528d243275af1bf4d99157e2f166e47cc25629acd20"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
-      "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "head": "c1881be0b79aa35674ff90efa6205688b1eaaf68",
+      "outcome": "no-change",
+      "reason": "replay.ts only lost the recorded() reader, which nothing else used; the core skill never named it",
       "evidence": [
-        "Changed: src/replay.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/replay.ts at c1881be0b79aa35674ff90efa6205688b1eaaf68"
       ]
     },
     "source:test/calibrate.test.ts": {
