@@ -26,9 +26,5 @@ export default defineConfig({
     "quality/no-array-filter-map": "off",
     // A helper used in one function stays beside that use.
     "unicorn/consistent-function-scoping": "off",
-    // Casts read JSON the repo wrote (cases, fixtures, ledger, hook input) or
-    // narrow a generic the compiler cannot follow, such as Answer<Qs> from a
-    // Model. Turning this on needs a parse step for each JSON record.
-    "typescript/no-unsafe-type-assertion": "off",
   },
 });

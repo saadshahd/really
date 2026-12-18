@@ -96,6 +96,7 @@ const load = async <T>(path: string, name: string): Promise<T> => {
     typeof module === "object" && module !== null
       ? new Map(Object.entries(module)).get(name)
       : undefined;
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- a module the user names has no static type; its export is taken on trust.
   return (value ?? fail(`${path} has no export "${name}"`)) as T;
 };
 

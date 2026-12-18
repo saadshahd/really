@@ -13,6 +13,7 @@ export const atomic = <const Key extends string>(
 ) =>
   decision({
     name,
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Object.fromEntries types its keys as string; they are the keys of criteria.
     questions: Object.fromEntries(
       Object.entries<string>(criteria).map(([key, text]) => [
         key,

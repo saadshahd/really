@@ -36,6 +36,7 @@ export const decision = <
   return {
     _tag: "Decision",
     name: options.name,
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the return type names the schema's output through a conditional type the compiler cannot resolve here.
     input: options.input as StandardSchemaV1<unknown, never> | undefined,
     questions: options.questions,
   };

@@ -112,6 +112,7 @@ const definitionOf = (decision: Decision) => {
   if (definition === undefined) {
     definition = EffectDecision.make({
       input: Schema.Json,
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- Effect types a Locate image as a key of the input schema; Schema.Json has none, so really names it by string.
       decisions: decision.questions as Record<
         string,
         | EffectDecision.Classify<string>

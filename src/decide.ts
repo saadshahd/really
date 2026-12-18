@@ -15,6 +15,7 @@ export const decide = async <I, Qs extends Record<string, Question>>(
   input: I,
 ): Promise<Answer<Qs>> => {
   const checked = await checkedInput(decision, input);
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the input reaches the provider as JSON, and a Model answers the questions it got; the compiler follows neither.
   return (await model(decision, checked as Json)) as Answer<Qs>;
 };
 
