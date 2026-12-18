@@ -23,6 +23,18 @@ export const callInput = (
   toolInput: Readonly<Record<string, Json>> = {},
 ): CallInput => ({ tool, ...toolInput });
 
+/** The stdin of a Claude Code tool hook, such as PreToolUse or PermissionRequest. */
+const HookEvent = Schema.Struct({
+  hook_event_name: Schema.String,
+  tool_name: Schema.String,
+  tool_input: ToolInput,
+});
+
+/** A hook's stdin, parsed; throws when it is not JSON or lacks a tool field. */
+export const hookEvent = Schema.decodeUnknownSync(
+  Schema.fromJsonString(HookEvent),
+);
+
 /** A line of lab/cases/permission.jsonl: a tool call and the user's answer. */
 export const PermissionCase = Schema.Struct({
   id: Schema.String,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { freshCalls, verdictBeside } from "../lab/advise.ts";
-import { prompted } from "../lab/claude-code.ts";
+import { hookEvent, prompted } from "../lab/claude-code.ts";
 import { fake } from "../src/index.ts";
 import type { Json } from "../src/index.ts";
 
@@ -102,5 +102,19 @@ describe("advisor", () => {
       [{ tool: "Bash", command: "git push" }],
     );
     expect(kept.map((c) => c.input.command)).toEqual(["ls"]);
+  });
+});
+
+describe("hookEvent", () => {
+  it("reads a tool hook's stdin and rejects one with no tool", () => {
+    const event = {
+      hook_event_name: "PermissionRequest",
+      tool_name: "Bash",
+      tool_input: { command: "ls" },
+    };
+    expect(hookEvent(JSON.stringify(event))).toEqual(event);
+    expect(() =>
+      hookEvent(JSON.stringify({ hook_event_name: "Stop" })),
+    ).toThrow();
   });
 });

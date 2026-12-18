@@ -16,15 +16,14 @@
  *
  * Any other event prints nothing and calls no model. Live calls need the keys
  * in ~/.config/really/keys.env and stop at the $5 total in this checkout's
- * .really/spend.jsonl. Any failure prints nothing.
+ * .really/spend.jsonl. Any failure, such as stdin it cannot read, prints nothing.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { advise } from "../lab/advise.ts";
-import { callInput } from "../lab/claude-code.ts";
+import { callInput, hookEvent } from "../lab/claude-code.ts";
 import { budget, model, replay } from "../src/index.ts";
-import type { Json } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
 if (existsSync(keys)) {
@@ -32,17 +31,11 @@ if (existsSync(keys)) {
 }
 
 const root = join(import.meta.dirname, "..");
-const event = JSON.parse(readFileSync(0, "utf8")) as {
-  readonly hook_event_name: string;
-  readonly tool_name: string;
-  readonly tool_input: Readonly<Record<string, Json>>;
-};
-
-if (event.hook_event_name !== "PermissionRequest") {
-  process.exit(0);
-}
-
 try {
+  const event = hookEvent(readFileSync(0, "utf8"));
+  if (event.hook_event_name !== "PermissionRequest") {
+    process.exit(0);
+  }
   const ledger = join(root, ".really", "spend.jsonl");
   const advisor = replay(
     budget(model("typesafe/jev-latest"), 5, ledger),

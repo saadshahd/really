@@ -11,11 +11,12 @@
  *     "hooks": [{ "type": "command", "command": "node /path/to/really/examples/permission-hook.ts" }] }] }
  *
  * Live calls need the keys in ~/.config/really/keys.env and stop at the $5 budget.
- * Any failure (no key, spent budget, provider down) prints nothing, so the normal prompt shows.
+ * Any failure (input it cannot read, no key, spent budget, provider down) prints nothing, so the normal prompt shows.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { hookEvent } from "../lab/claude-code.ts";
 import { warden } from "../lab/decisions.ts";
 import { cascade, gate, open } from "../src/index.ts";
 
@@ -24,23 +25,17 @@ if (existsSync(keys)) {
   process.loadEnvFile(keys);
 }
 
-const event = JSON.parse(readFileSync(0, "utf8")) as {
-  readonly tool_name: string;
-  readonly tool_input: {
-    readonly command?: string;
-    readonly file_path?: string;
-    readonly description?: string;
-  };
-};
-const input = {
-  tool: event.tool_name,
-  command:
-    event.tool_input.command ??
-    `${event.tool_name} ${event.tool_input.file_path ?? ""}`,
-  description: event.tool_input.description ?? "",
-};
-
 try {
+  const event = hookEvent(readFileSync(0, "utf8"));
+  const text = (key: string) => {
+    const value = event.tool_input[key];
+    return typeof value === "string" ? value : undefined;
+  };
+  const input = {
+    tool: event.tool_name,
+    command: text("command") ?? `${event.tool_name} ${text("file_path") ?? ""}`,
+    description: text("description") ?? "",
+  };
   const model = cascade([
     open("cloudflare/clef-flash", { from: "live" }),
     open("typesafe/jev-latest", { from: "live" }),
