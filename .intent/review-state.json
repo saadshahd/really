@@ -3,7 +3,7 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "72be268ed4a850cdeb63147ffbc2b41cf25edb2491d28a0a8992265fb0e22feb",
+      "fingerprint": "eb85d0c5fd4e09fa64733db90c90db424331469e21a7ca582adebcb8c4a95fcb",
       "snapshot": {
         "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
@@ -12,7 +12,7 @@
         "skills/_artifacts/skill_spec.md": "5cf8fb3b30ae517bbf72070d9c06a259a07d10e3282546454717ce5bf60b9b82",
         "skills/_artifacts/skill_tree.yaml": "eca2977af6be33b90e8cb428ff8a880a84f64c627cb9290a54e0079f4a4d2f7d",
         "skills/core/SKILL.md": "afdadd11e9685aecbaf98ed6fb10cce92d0a043d92c2f67ef20dd8d7757a5f34",
-        "src/cli.ts": "51d3b8e1a83c17477c985174c4f3813d61c393ac163d5ab014b04602886ea0e8",
+        "src/cli.ts": "535a776c322dd2e290401c4e14c6d2c7152bc1ec1ad8c59e48e2119c435bf716",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
@@ -20,21 +20,21 @@
         "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
       "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "reason": "value --help prints usage",
       "evidence": [
-        "Changed: skills/core/SKILL.md, src/cli.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/cli.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "f4951345073d8e791e536d484e119314835811c3423939998ac5c01250f82a18",
+      "fingerprint": "ff073c439ec37fca2dd81be9f751b0f4a92c28f119916b8ca28fc23790e1a762",
       "snapshot": {
         "lab/backfill.ts": "5a97c90522afa75b3e1bbf6accf3a4237d6f6088b5a84082a7bd455b431705ba",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "0a65a5832b4e21efc729bddd7b82f7adc34602599dd865d3afde0420aa6e2dbb",
         "skills/core/SKILL.md": "afdadd11e9685aecbaf98ed6fb10cce92d0a043d92c2f67ef20dd8d7757a5f34",
-        "src/cli.ts": "51d3b8e1a83c17477c985174c4f3813d61c393ac163d5ab014b04602886ea0e8",
+        "src/cli.ts": "535a776c322dd2e290401c4e14c6d2c7152bc1ec1ad8c59e48e2119c435bf716",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "3a0c00e2ad79494518d3221859b00e4ee1d8132669676076b64d489ba7bf97c0",
@@ -42,11 +42,11 @@
         "src/open.ts": "60f7aed45faea7ff92bb2c08d69d3205dc79bf6f9c48032fb34d4dff850edb90",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
       "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "reason": "value --help prints usage",
       "evidence": [
-        "Changed: skills/core/SKILL.md, src/cli.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/cli.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -1296,15 +1296,15 @@
       ]
     },
     "source:test/value.test.ts": {
-      "fingerprint": "723154104fab8aef8fe7a3073cffbeb77b9809494b3bb31a79e3545f2e29ae97",
+      "fingerprint": "4f4e717f177f79a764c09d8a58bdf63e705f54e84d4ad09f0ef9369726aa5c43",
       "snapshot": {
-        "test/value.test.ts": "4540aefbf50867e24f762d3d4365d1f27c2e690ca34fba478b258ea4be8fe941"
+        "test/value.test.ts": "cb9b8e77b124ff0a79fcf5ef670ab7afa4861fed2e8f31956e369053af556c31"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
       "outcome": "updated",
-      "reason": "really value: new command, one skill paragraph in core",
+      "reason": "value --help prints usage",
       "evidence": [
-        "Changed: test/value.test.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: test/value.test.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
       ]
     }
   }

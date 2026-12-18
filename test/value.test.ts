@@ -82,6 +82,14 @@ describe("value", () => {
     ]);
   });
 
+  it("prints usage for --help", () => {
+    expect(
+      execFileSync("node", [resolve("src/cli.ts"), "value", "--help"], {
+        encoding: "utf8",
+      }),
+    ).toContain("really value --log <decide.log> --record <dir>");
+  });
+
   it("names the line of a log it cannot read", () => {
     expect(() => parseLog("garbage", "decide.log")).toThrow(
       "decide.log line 1",

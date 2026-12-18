@@ -119,8 +119,15 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
   if (argv[0] === "value") {
     const { values } = parseArgs({
       args: argv.slice(1),
-      options: { log: { type: "string" }, record: { type: "string" } },
+      options: {
+        log: { type: "string" },
+        record: { type: "string" },
+        help: { type: "boolean", short: "h", default: false },
+      },
     });
+    if (values.help) {
+      return usage;
+    }
     const log = values.log ?? fail("value needs --log <decide.log>");
     const dir = values.record ?? fail("value needs --record <dir>");
     return formatValue(
