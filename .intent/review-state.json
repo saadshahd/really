@@ -3,15 +3,15 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "0e7fdd11ae86fbbc2e40ce266e104dd5f775cfccb4c2c42b620891691fda1c33",
+      "fingerprint": "688d3f9e274947390110699204d34267062b80de9fd3fdd0017e41600945342f",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
-        "skills/_artifacts/domain_map.yaml": "6ef9660f228b9b259b9748577c8d48c39bfe64a4e4b8cebe5f7b4d41509309d6",
+        "skills/_artifacts/domain_map.yaml": "fffa3c0c98fa8514e31e6e05979d25664ceedda1ab9ef0b4004555b50b7be8fb",
         "skills/_artifacts/skill_spec.md": "5bde2f49a63fc9a33292033e849405bbf77f82d4fc1ecb9f65f8770c93c94a39",
-        "skills/_artifacts/skill_tree.yaml": "20cfb71649a9e8056b0d745ebde72217e16e0a914053135a8f9fdfe86e3e226e",
-        "skills/core/SKILL.md": "ba1645b8a9b2228793af245891620ff48da786931f2e1df69f1f4f6a2e407fa8",
+        "skills/_artifacts/skill_tree.yaml": "f44b70f193f324eeb676d3ae0ca30230abc0328b377ae2e629561db44c879f5d",
+        "skills/core/SKILL.md": "bf79e0f6c404298b545814ab39782502a0c3a220cf7d14a648dfa498a821f881",
         "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -20,20 +20,20 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
-      "outcome": "updated",
-      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
+      "head": "409030a1a3ffc681fc0bd2e5e9b913c140216436",
+      "outcome": "no-change",
+      "reason": "0.2.0 release: version fields only; guidance text unchanged",
       "evidence": [
-        "Changed: skills/core/SKILL.md, src/cli.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
+        "Changed: skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md at 409030a1a3ffc681fc0bd2e5e9b913c140216436"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "84e2362826123083e9f1640379c627333e8cfb4a6454886461387969377dd27c",
+      "fingerprint": "4eb38ca5a5aaca452153033bbfb34b2d90eb8a77cdcf34699381831e21b73542",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
-        "skills/core/SKILL.md": "ba1645b8a9b2228793af245891620ff48da786931f2e1df69f1f4f6a2e407fa8",
+        "skills/core/SKILL.md": "bf79e0f6c404298b545814ab39782502a0c3a220cf7d14a648dfa498a821f881",
         "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -42,11 +42,11 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "704e3847b0507e11eb48c7901e30e8f54a88d36b",
-      "outcome": "updated",
-      "reason": "core skill now documents value --calls and the per-call join; artifacts and other sources need no change",
+      "head": "409030a1a3ffc681fc0bd2e5e9b913c140216436",
+      "outcome": "no-change",
+      "reason": "0.2.0 release: version fields only; guidance text unchanged",
       "evidence": [
-        "Changed: skills/core/SKILL.md, src/cli.ts at 704e3847b0507e11eb48c7901e30e8f54a88d36b"
+        "Changed: skills/core/SKILL.md at 409030a1a3ffc681fc0bd2e5e9b913c140216436"
       ]
     },
     "source:examples/advisor-hook.ts": {
