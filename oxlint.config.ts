@@ -22,7 +22,6 @@ export default defineConfig({
   rules: {
     // Off at adoption; each gets its own commit.
     "typescript/no-unsafe-type-assertion": "off",
-    "typescript/no-unsafe-argument": "off",
     "quality/no-unsafe-dictionary-type": "off",
     "quality/no-unknown-returns": "off",
     "quality/no-chained-type-assertions": "off",
