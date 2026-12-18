@@ -252,6 +252,16 @@ describe("wrappers", () => {
     ).rejects.toMatchObject({ code: "MissingFixture" });
   });
 
+  it("replay reads back an answer with no known cost", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "really-"));
+    const unpriced = makeModel("unpriced", async (d, input) => ({
+      ...(await fake("f", () => ({ destructive: 0.1 }))(d, input)),
+      costUsd: undefined,
+    }));
+    const recorded = await decide(replay(unpriced, dir, "record"), risks, {});
+    expect(await decide(replay(unpriced, dir), risks, {})).toEqual(recorded);
+  });
+
   it("budget stops at the cap and closes on a call with no known cost", async () => {
     const dir = mkdtempSync(join(tmpdir(), "really-"));
     const ledger = join(dir, "spend.jsonl");
