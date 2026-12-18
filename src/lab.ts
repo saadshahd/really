@@ -72,7 +72,7 @@ const settleAll = async <A, B>(
       const i = next++;
       results[i] = await f(items[i]).then(
         (value) => ({ status: "fulfilled", value }) as const,
-        (reason: unknown) => ({ status: "rejected", reason }) as const,
+        (error: unknown) => ({ status: "rejected", reason: error }) as const,
       );
     }
   };
