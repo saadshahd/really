@@ -13,6 +13,11 @@ export default defineConfig({
       files: ["src/cli.ts", "lab/**", "examples/**"],
       rules: { "no-console": "off" },
     },
+    {
+      // Effect modules are namespaces; its docs import them with import * as.
+      files: ["src/model.ts"],
+      rules: { "import/no-namespace": "off" },
+    },
   ],
   rules: {
     // Off at adoption; each gets its own commit.
@@ -21,7 +26,6 @@ export default defineConfig({
     "typescript/no-explicit-any": "off",
     "typescript/no-unsafe-argument": "off",
     "typescript/no-non-null-assertion": "off",
-    "import/no-namespace": "off",
     "typescript/no-unsafe-return": "off",
     "typescript/no-unsafe-assignment": "off",
     "quality/no-unsafe-dictionary-type": "off",
