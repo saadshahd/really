@@ -1,4 +1,5 @@
 import { fit } from "./fit.ts";
+import { aligned } from "./lab.ts";
 import type { LabResults } from "./lab.ts";
 import { route } from "./route.ts";
 import type { Bands } from "./route.ts";
@@ -222,15 +223,6 @@ export const formatCalibration = (
       edges(row.bands),
     ]),
   ];
-  const widths = table[0].map((_, col) =>
-    Math.max(...table.map((line) => line[col].length)),
-  );
-  const lines = table.map((line) =>
-    line
-      .map((cell, col) => cell.padEnd(widths[col]))
-      .join("  ")
-      .trimEnd(),
-  );
   const fittedActs = rows.filter(
     (
       row,
@@ -269,5 +261,5 @@ export const formatCalibration = (
       ([cases, ids]) =>
         `suspect labels in ${cases} (every model scores them 0.7 or more away): ${ids.join(" ")}`,
     );
-  return [...lines, ...notes, ...flagged].join("\n");
+  return [aligned(table), ...notes, ...flagged].join("\n");
 };

@@ -22,6 +22,7 @@ src/
   patterns.ts   atomic, trainingRows
   prices.ts     dated list prices for providers that report no cost
   lab.ts        lab runner and table
+  value.ts      value: roundup's decide.log joined with recorded calls, per point
 lab/
   budget.ts     budget(): the lab's spend cap, ledger in .really/spend.jsonl
   decisions.ts  decisions with recordings

@@ -3,7 +3,7 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "8b73bf9c73e8f6ad446634d620ef5902a56d23ab363da793b022738a3a708cbb",
+      "fingerprint": "7aaddcef6b80a735ec8f18ec92bae1912f39b4a6af3f7600fc1709d94db613d4",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
@@ -11,8 +11,8 @@
         "skills/_artifacts/domain_map.yaml": "6ef9660f228b9b259b9748577c8d48c39bfe64a4e4b8cebe5f7b4d41509309d6",
         "skills/_artifacts/skill_spec.md": "5bde2f49a63fc9a33292033e849405bbf77f82d4fc1ecb9f65f8770c93c94a39",
         "skills/_artifacts/skill_tree.yaml": "20cfb71649a9e8056b0d745ebde72217e16e0a914053135a8f9fdfe86e3e226e",
-        "skills/core/SKILL.md": "a34a2eea134f5fd6303af36ba5279f8636e988ae1678c7c10e874f7808cfc7f8",
-        "src/cli.ts": "54445b0c226c25f563f737063b17abf8447565dcf4b2fbc4f73cd5478d4bc5af",
+        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
+        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
@@ -20,21 +20,21 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: lab/backfill.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "8cbee1ea70dcd65489fb5475eb093da6af997d437386c69bb9b8fedccd567f1c",
+      "fingerprint": "6f20ef4bfb861a74c8409baaa49e7f55459a5f35c1047cc1cf486d9c22fe9dc0",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
-        "skills/core/SKILL.md": "a34a2eea134f5fd6303af36ba5279f8636e988ae1678c7c10e874f7808cfc7f8",
-        "src/cli.ts": "54445b0c226c25f563f737063b17abf8447565dcf4b2fbc4f73cd5478d4bc5af",
+        "skills/core/SKILL.md": "c2b91bf0b681d743fa45154b1386b5fcd79d2828962b9c0761b1f1711f51fe68",
+        "src/cli.ts": "b27f510efa3d4295219901dd4d610276be868e2451a01bf0f298bee66ecfa57d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "d3984960391bf172aae7e4d59ea3f949b08c50652d58f7a2480259a4bb8642f2",
@@ -42,11 +42,11 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/index.ts, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: lab/backfill.ts, lab/index.ts, skills/core/SKILL.md, src/cli.ts, src/model.ts, src/open.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -54,11 +54,11 @@
       "snapshot": {
         "examples/advisor-hook.ts": "22fa0561567cb806afaa0888f733f8fc43ba94a410f81c67398292f3b6150c98"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: examples/advisor-hook.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: examples/advisor-hook.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lab/advise.ts": {
@@ -140,11 +140,11 @@
       "snapshot": {
         "examples/permission-hook.ts": "c5be687e6198a335e7d8ebf125c80012944f57dba629604de6d74812918c6dfa"
       },
-      "head": "0ffdae6bfe200eebbe92eceac11afd61d9415817",
-      "outcome": "no-change",
-      "reason": "examples/permission-hook.ts now calls the lab guard; no skill guidance changes.",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
+      "outcome": "updated",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: examples/permission-hook.ts at 0ffdae6bfe200eebbe92eceac11afd61d9415817"
+        "Changed: examples/permission-hook.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lefthook.yml": {
@@ -189,23 +189,23 @@
       "snapshot": {
         "src/budget.ts": null
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/budget.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/budget.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/calibrate.ts": {
-      "fingerprint": "0305b79c387b4e5a66629f1c971674295c631e4207e670d866a4dc863c608538",
+      "fingerprint": "006abc01e995e881352c3209cf289effd3ac0b7aa26ff83fcb3aed5bbedf9789",
       "snapshot": {
-        "src/calibrate.ts": "be5f716ae2f4729254261c3c301650bb9b1c2f691f9017a81ff0f7f5bc780a92"
+        "src/calibrate.ts": "ba239763a5e8db832d72ef14644c1662a1fdd0fec5e2362cdbbd4dbd0681ce17"
       },
-      "head": "4c8dab5e434cba859995bb6abfac7e7e53dc16cc",
-      "outcome": "no-change",
-      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "outcome": "updated",
+      "reason": "really value: new command, one skill paragraph in core",
       "evidence": [
-        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+        "Changed: src/calibrate.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
       ]
     },
     "source:src/decision.ts": {
@@ -222,15 +222,15 @@
       ]
     },
     "source:src/lab.ts": {
-      "fingerprint": "cf3a6e46d40ee4006c0e4885c032b8839721a2939e0a231a4755536c61acce4c",
+      "fingerprint": "e579b8505c807a4515e4ed896098e94c314d67e3ec9b158285fa3377e2cd3c6b",
       "snapshot": {
-        "src/lab.ts": "93b000a6088ae16048821aa43e37dc83d500def61a6a78a9f4a9c0452b26be1c"
+        "src/lab.ts": "8f450bdf1b0871d843b0b0bbdba9e0c5a3264765e5b5f421543c6c506c251d7b"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/lab.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/lab.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/patterns.ts": {
@@ -271,16 +271,15 @@
       ]
     },
     "source:src/replay.ts": {
-      "fingerprint": "1f4ef32dc8c246c71ad7f9d52c1a8eedd7788e81707038531d4b4c87334e61f0",
+      "fingerprint": "6ea332a9f427e8a7b9b53922fbca0ab3a68baa64674afaac0e510b7d2368fb56",
       "snapshot": {
-        "src/replay.ts": "df3b5352ea4475c5f51c7528d243275af1bf4d99157e2f166e47cc25629acd20"
+        "src/replay.ts": "149c823a8b314b8106563d313515c4f2e41b41a26f8679abfe337cd9daf16493"
       },
-      "head": "c2da04fab0206d1392e8f67009dff441a71c71ff",
-      "outcome": "no-change",
-      "reason": "Parses JSON records through effect/Schema or types a cast away; the core skill's guidance holds apart from the InvalidRecord code.",
+      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "outcome": "updated",
+      "reason": "really value: new command, one skill paragraph in core",
       "evidence": [
-        "git diff 776089a..HEAD -- src/replay.ts",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "Changed: src/replay.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
       ]
     },
     "source:test/calibrate.test.ts": {
@@ -300,11 +299,11 @@
       "snapshot": {
         "test/core.test.ts": "6796d54a9826ae283ffb4d7df7fd8d41652799f3bb840ac1d857e7b1c38636f8"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: test/core.test.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: test/core.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/errors.ts": {
@@ -312,11 +311,11 @@
       "snapshot": {
         "src/errors.ts": "87984486f5ef925d839cf8893068fb8f28ee54d0243ee676931c7649e880eeeb"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/errors.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/errors.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:src/jsonl.ts": {
@@ -1057,11 +1056,11 @@
       "snapshot": {
         "README.md": "0d799d13a7b069bf46f59d517d49974ab6d2cf02847a720217e37c998cefff09"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: README.md at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: README.md at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:THIRD_PARTY_NOTICES.md": {
@@ -1081,11 +1080,11 @@
       "snapshot": {
         "examples/roundup/door-triage.ts": "069b820f879e71fce31ea5a175fec88d4522549ebc8924e763b9184ceed6b1c1"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: examples/roundup/door-triage.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: examples/roundup/door-triage.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:examples/roundup/stop-judge.ts": {
@@ -1093,11 +1092,11 @@
       "snapshot": {
         "examples/roundup/stop-judge.ts": "712153d04afe888034ac728653c1b6c50eb020f71294641109760bb822052dea"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: examples/roundup/stop-judge.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: examples/roundup/stop-judge.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:lab/cases/ask-or-decide.jsonl": {
@@ -1249,11 +1248,11 @@
       "snapshot": {
         "src/index.ts": "5f6e7a299bf4d451cfc6045ee5be8258519b0de4478b5977308cfa68b9ff05f6"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: src/index.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: src/index.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:test/endpoint.test.ts": {
@@ -1280,16 +1279,40 @@
         "Changed: test/stub.ts at 156dbcf4c55537654155cd95af5ed3ccf0aa8bee"
       ]
     },
+    "source:src/value.ts": {
+      "fingerprint": "67cbf82ad8f82c3c3031511012113ecda38e3381ab6cf88986696ad1646b463f",
+      "snapshot": {
+        "src/value.ts": "8f13e83acf57d44135c7a4f743d07eaebd960258b9e8d06e5a0ef10e950c186e"
+      },
+      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "outcome": "updated",
+      "reason": "really value: new command, one skill paragraph in core",
+      "evidence": [
+        "Changed: src/value.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+      ]
+    },
+    "source:test/value.test.ts": {
+      "fingerprint": "4f4e717f177f79a764c09d8a58bdf63e705f54e84d4ad09f0ef9369726aa5c43",
+      "snapshot": {
+        "test/value.test.ts": "cb9b8e77b124ff0a79fcf5ef670ab7afa4861fed2e8f31956e369053af556c31"
+      },
+      "head": "9be45d5c7acee0e3c3f89c6faca61b5aa437f934",
+      "outcome": "updated",
+      "reason": "value --help prints usage",
+      "evidence": [
+        "Changed: test/value.test.ts at 9be45d5c7acee0e3c3f89c6faca61b5aa437f934"
+      ]
+    },
     "source:lab/budget.ts": {
       "fingerprint": "c7de69834e74252f948bfffa19f18b763b70333eec30e0494dd793e1d2b5b2e3",
       "snapshot": {
         "lab/budget.ts": "0941bb831b295345c747d03c90933b0bd60cab165699052da457d4efeddaa6ea"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: lab/budget.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: lab/budget.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:test/adapter.test.ts": {
@@ -1297,11 +1320,11 @@
       "snapshot": {
         "test/adapter.test.ts": "16279861622563df80b1056cbdc30c2d35b4fc56be98777b20afdbddfaf30966"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: test/adapter.test.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: test/adapter.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     },
     "source:test/budget.test.ts": {
@@ -1309,11 +1332,11 @@
       "snapshot": {
         "test/budget.test.ts": "02e014d4b7542b8ff56da9421320bf7f7c5729cff174da360c50da49212febfb"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
+      "head": "5f2b4a96116c234966f46f4fbe71d13743ad77a8",
       "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "reason": "Merged main (really value) with the spend cap move; skill and planning records cover both.",
       "evidence": [
-        "Changed: test/budget.test.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: test/budget.test.ts at 5f2b4a96116c234966f46f4fbe71d13743ad77a8"
       ]
     }
   }

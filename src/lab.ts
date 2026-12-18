@@ -55,7 +55,24 @@ const Case = Schema.Struct({
 const readCases = (path: string) =>
   parseLines(readFileSync(path, "utf8"), Case, path);
 
-const median = (values: ReadonlyArray<number>) => {
+/** Rows of cells as text, each column padded to its widest cell. */
+export const aligned = (
+  table: ReadonlyArray<ReadonlyArray<string>>,
+): string => {
+  const widths = table[0].map((_, col) =>
+    Math.max(...table.map((line) => line[col].length)),
+  );
+  return table
+    .map((line) =>
+      line
+        .map((cell, col) => cell.padEnd(widths[col]))
+        .join("  ")
+        .trimEnd(),
+    )
+    .join("\n");
+};
+
+export const median = (values: ReadonlyArray<number>) => {
   if (values.length === 0) {
     return 0;
   }
@@ -212,17 +229,8 @@ export const formatRows = (rows: ReadonlyArray<LabRow>): string => {
       String(row.failed),
     ]),
   ];
-  const widths = table[0].map((_, col) =>
-    Math.max(...table.map((line) => line[col].length)),
-  );
-  const lines = table.map((line) =>
-    line
-      .map((cell, col) => cell.padEnd(widths[col]))
-      .join("  ")
-      .trimEnd(),
-  );
   const notes = rows
     .filter((row) => row.firstError !== undefined)
     .map((row) => `${row.pattern}/${row.model}: ${row.firstError}`);
-  return [...lines, ...notes].join("\n");
+  return [aligned(table), ...notes].join("\n");
 };
