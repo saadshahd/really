@@ -136,15 +136,15 @@
       ]
     },
     "source:examples/permission-hook.ts": {
-      "fingerprint": "930b5bc9fe5ba5cc992e5f0500d3581c24580efbbb0ba1ca7182e6c1195f7f5e",
+      "fingerprint": "6424ac129868f3159870e068d8dea9cb39343f7e620218ac45e462f6f53147cc",
       "snapshot": {
-        "examples/permission-hook.ts": "1750e2ed55ac6a7edc81a812607c9a0d0f80bc5ec906fc5026657676d856ff0d"
+        "examples/permission-hook.ts": "c5be687e6198a335e7d8ebf125c80012944f57dba629604de6d74812918c6dfa"
       },
-      "head": "57f8318b727800c5a46ac21e46a1f12df36e7e1b",
-      "outcome": "updated",
-      "reason": "Removed budget, spentUsd, SpendCap and the capUsd argument of open from core, README and the planning records; the spend cap now lives in lab/budget.ts (skill_spec.md revision 7).",
+      "head": "0ffdae6bfe200eebbe92eceac11afd61d9415817",
+      "outcome": "no-change",
+      "reason": "examples/permission-hook.ts now calls the lab guard; no skill guidance changes.",
       "evidence": [
-        "Changed: examples/permission-hook.ts at 57f8318b727800c5a46ac21e46a1f12df36e7e1b"
+        "Changed: examples/permission-hook.ts at 0ffdae6bfe200eebbe92eceac11afd61d9415817"
       ]
     },
     "source:lefthook.yml": {
