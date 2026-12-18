@@ -67,7 +67,9 @@ const id = "typesafe/jev-latest";
 const fixtures = join(lab, "fixtures");
 if (values.record) {
   const keys = join(homedir(), ".config", "really", "keys.env");
-  if (existsSync(keys)) process.loadEnvFile(keys);
+  if (existsSync(keys)) {
+    process.loadEnvFile(keys);
+  }
 }
 const capUsd = Math.min(5, spentUsd(values.ledger) + Number(values.cap));
 const advisor = values.record
@@ -89,8 +91,9 @@ appendFileSync(
 );
 
 const advice = [];
-for (const line of lines(casesPath))
+for (const line of lines(casesPath)) {
   advice.push(await verdictBeside(advisor, JSON.parse(line) as Prompted));
+}
 mkdirSync(".really", { recursive: true });
 writeFileSync(
   join(".really", "advice.jsonl"),

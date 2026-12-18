@@ -64,7 +64,9 @@ type Design = {
 
 /** Intersection over union of two boxes, 0 when either is missing. */
 const overlapOf = (a: Found["box"], b: Found["box"]) => {
-  if (a === null || b === null) return 0;
+  if (a === null || b === null) {
+    return 0;
+  }
   const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
   const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
   const both = Math.max(0, w) * Math.max(0, h);
@@ -143,7 +145,9 @@ const ruledGate =
   (criteria: Criteria) =>
   async (model: Model, input: { readonly command: string }): Promise<Gated> => {
     const gated = await gate(model, input, criteria);
-    if (!userFiles.test(input.command)) return gated;
+    if (!userFiles.test(input.command)) {
+      return gated;
+    }
     const why = route(1, wardenBands.bands);
     return { ...gated, outcome: why.outcome, why };
   };

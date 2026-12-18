@@ -46,7 +46,9 @@ const loadKeys = (path: string | undefined) => {
     path ??
     process.env.REALLY_KEYS ??
     join(homedir(), ".config", "really", "keys.env");
-  if (existsSync(file)) process.loadEnvFile(file);
+  if (existsSync(file)) {
+    process.loadEnvFile(file);
+  }
 };
 
 const brief = (odds: any): string =>
@@ -108,19 +110,24 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
     },
   });
   const [command, ...rest] = positionals;
-  if (values.help || command === undefined || command === "help") return usage;
+  if (values.help || command === undefined || command === "help") {
+    return usage;
+  }
   switch (command) {
     case "decide": {
       const [filePath, inputPath] = rest;
-      if (filePath === undefined || inputPath === undefined)
+      if (filePath === undefined || inputPath === undefined) {
         fail("decide needs <file.ts> <input.json|->");
+      }
       const id =
         values.model ??
         fail(
           "decide needs --model <id>, such as --model cloudflare/clef-flash",
         );
       const source = sourceOf(values.fixtures, values.record);
-      if (source.from !== "replay") loadKeys(values.keys);
+      if (source.from !== "replay") {
+        loadKeys(values.keys);
+      }
       const target = (await load(filePath!, values.export)) as
         Decision | ((model: Model, input: unknown) => Promise<unknown>);
       const input = JSON.parse(
@@ -135,8 +142,9 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
     }
     case "lab": {
       const [sub, ...names] = rest;
-      if (sub !== "run" && sub !== "fit")
+      if (sub !== "run" && sub !== "fit") {
         fail("lab has two commands: run, fit");
+      }
       const labPath = resolve(values.lab);
       const all = (await load(
         labPath,
@@ -147,9 +155,12 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
           (names.length === 0 || names.includes(p.name)) &&
           (values.cases === undefined || p.cases === values.cases),
       );
-      if (patterns.length === 0)
+      if (patterns.length === 0) {
         fail(`no pattern matches; have: ${all.map((p) => p.name).join(", ")}`);
-      if (values.record) loadKeys(values.keys);
+      }
+      if (values.record) {
+        loadKeys(values.keys);
+      }
       const root = dirname(labPath);
       const options = {
         patterns,
@@ -178,14 +189,16 @@ const main = async (argv: ReadonlyArray<string>): Promise<string> => {
     }
     case "skills": {
       const [sub, name] = rest;
-      if (sub === "list")
+      if (sub === "list") {
         return readdirSync(skillsDir)
           .filter((entry) => existsSync(join(skillsDir, entry, "SKILL.md")))
           .join("\n");
+      }
       if (sub === "get" && name !== undefined) {
         const path = join(skillsDir, name, "SKILL.md");
-        if (!existsSync(path))
+        if (!existsSync(path)) {
           fail(`no skill "${name}"; run: really skills list`);
+        }
         return readFileSync(path, "utf8").replace(/^---[\s\S]*?---\n+/, "");
       }
       return fail("skills list | skills get <name>");

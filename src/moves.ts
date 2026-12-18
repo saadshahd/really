@@ -88,8 +88,9 @@ export const pick = async <const Option extends string>(
     input,
   );
   const odds = answer.odds.pick;
-  if (isUnanswered(odds))
+  if (isUnanswered(odds)) {
     throw new ReallyError("Unanswered", `pick: ${odds.description}`);
+  }
   const why = route(odds.probabilities[odds.label], {
     pick: settings.sure ?? 0.8,
     unsure: 0,
@@ -287,7 +288,9 @@ export const watch = async <const Outcome extends string>(
   for await (const state of states) {
     const answer = await decide(model, asked, state);
     const odds = answer.odds.state;
-    if (isUnanswered(odds)) continue;
+    if (isUnanswered(odds)) {
+      continue;
+    }
     if (odds.label !== previous) {
       onChange({ outcome: odds.label, previous, answer });
       previous = odds.label;

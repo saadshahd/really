@@ -54,7 +54,9 @@ export const replay = (
     recorded ??= read(path);
     const key = keyOf(model.id, decision, input);
     const hit = recorded.get(key);
-    if (hit !== undefined) return hit;
+    if (hit !== undefined) {
+      return hit;
+    }
     if (mode === "replay") {
       throw new ReallyError(
         "MissingFixture",

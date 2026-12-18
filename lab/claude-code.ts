@@ -79,7 +79,9 @@ export const prompted = (
   );
   return entries.flatMap((entry) => {
     const expected = answerOf(entry);
-    if (expected === undefined) return [];
+    if (expected === undefined) {
+      return [];
+    }
     return blocks(entry).flatMap((block) => {
       const call =
         block.type === "tool_result"

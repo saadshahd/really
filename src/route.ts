@@ -44,9 +44,12 @@ const valueOf = (key: string, odds: Odds | Unanswered | undefined): number => {
       `${key}: ${odds?.description ?? "no answer"}`,
     );
   }
-  if ("probability" in odds) return odds.probability;
-  if ("rating" in odds)
+  if ("probability" in odds) {
+    return odds.probability;
+  }
+  if ("rating" in odds) {
     return odds.rating / (Object.keys(odds.probabilities).length - 1);
+  }
   throw new ReallyError(
     "InvalidInput",
     `${key}: score pools probability and rate answers only`,

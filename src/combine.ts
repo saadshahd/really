@@ -17,15 +17,20 @@ const meanOdds = (
   list: ReadonlyArray<Odds | Unanswered>,
 ): Odds | Unanswered => {
   const answered = list.filter((odds): odds is Odds => !isUnanswered(odds));
-  if (answered.length === 0) return list[0];
+  if (answered.length === 0) {
+    return list[0];
+  }
   const first = answered[0];
-  if ("probability" in first)
+  if ("probability" in first) {
     return {
       probability: mean(
         answered.map((odds) => (odds as typeof first).probability),
       ),
     };
-  if (!("probabilities" in first)) return first;
+  }
+  if (!("probabilities" in first)) {
+    return first;
+  }
   const labels = Object.keys(first.probabilities);
   const probabilities = Object.fromEntries(
     labels.map((label) => [
@@ -68,11 +73,15 @@ const pool = (id: string, answers: ReadonlyArray<Answer>): Answer => ({
 
 /** Top odds of one question: how sure the answer is. Unanswered counts as not sure. */
 const sureness = (odds: Odds | Unanswered): number => {
-  if (isUnanswered(odds)) return 0;
-  if ("probability" in odds)
+  if (isUnanswered(odds)) {
+    return 0;
+  }
+  if ("probability" in odds) {
     return Math.max(odds.probability, 1 - odds.probability);
-  if ("probabilities" in odds)
+  }
+  if ("probabilities" in odds) {
     return Math.max(...Object.values<number>(odds.probabilities));
+  }
   return odds.confidence ?? 1;
 };
 
@@ -92,8 +101,11 @@ export const cascade = (
       for (const model of models) {
         const answer = await model(decision, input);
         asked.push(answer);
-        if (Object.values(answer.odds).every((odds) => sureness(odds) >= sure))
+        if (
+          Object.values(answer.odds).every((odds) => sureness(odds) >= sure)
+        ) {
           break;
+        }
       }
       const last = asked[asked.length - 1];
       return {
@@ -122,14 +134,17 @@ export const permute = (model: Model, orders = 2): Model =>
     const questions = decision.questions as Record<string, Question>;
     if (
       !Object.values(questions).some((question) => question._tag === "Classify")
-    )
+    ) {
       return model(decision, input);
+    }
     const rotated = (k: number): Decision =>
       makeDecision({
         name: decision.name,
         questions: Object.fromEntries(
           Object.entries(questions).map(([key, question]) => {
-            if (question._tag !== "Classify") return [key, question];
+            if (question._tag !== "Classify") {
+              return [key, question];
+            }
             const entries = Object.entries(question.criteria);
             const shift = Math.floor((k * entries.length) / orders);
             const criteria = Object.fromEntries([

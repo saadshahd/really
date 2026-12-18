@@ -100,8 +100,9 @@ export const classify = <const Label extends string>(
   instructions: Description,
   criteria: { readonly [L in Label]: Description | null },
 ): Classify<Label> => {
-  if (Object.keys(criteria).length < 2)
+  if (Object.keys(criteria).length < 2) {
     throw new Error("classify: give at least two labels");
+  }
   return { _tag: "Classify", instructions, criteria };
 };
 
@@ -115,9 +116,12 @@ export const scale = <const Level extends string>(
   const criteria = levels.map((level) =>
     typeof level === "string" ? { label: level, description: level } : level,
   );
-  if (criteria.length < 2) throw new Error("scale: give at least two levels");
-  if (new Set(criteria.map((level) => level.label)).size !== criteria.length)
+  if (criteria.length < 2) {
+    throw new Error("scale: give at least two levels");
+  }
+  if (new Set(criteria.map((level) => level.label)).size !== criteria.length) {
     throw new Error("scale: levels must differ");
+  }
   return { _tag: "Rate", instructions, criteria };
 };
 

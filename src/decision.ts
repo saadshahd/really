@@ -30,8 +30,9 @@ export const decision = <
     : unknown,
   Qs
 > => {
-  if (Object.keys(options.questions).length === 0)
+  if (Object.keys(options.questions).length === 0) {
     throw new Error(`decision "${options.name}": give at least one question`);
+  }
   return {
     _tag: "Decision",
     name: options.name,

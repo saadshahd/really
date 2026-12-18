@@ -26,7 +26,9 @@ import { callInput } from "../lab/claude-code.ts";
 import { budget, model, replay } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
-if (existsSync(keys)) process.loadEnvFile(keys);
+if (existsSync(keys)) {
+  process.loadEnvFile(keys);
+}
 
 const root = join(import.meta.dirname, "..");
 const event = JSON.parse(readFileSync(0, "utf8")) as {
@@ -35,7 +37,9 @@ const event = JSON.parse(readFileSync(0, "utf8")) as {
   readonly tool_input: Readonly<Record<string, unknown>>;
 };
 
-if (event.hook_event_name !== "PermissionRequest") process.exit(0);
+if (event.hook_event_name !== "PermissionRequest") {
+  process.exit(0);
+}
 
 try {
   const ledger = join(root, ".really", "spend.jsonl");

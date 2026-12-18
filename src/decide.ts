@@ -14,8 +14,9 @@ export const decide = async <I, Qs extends Record<string, Question>>(
   decision: Decision<I, Qs>,
   input: I,
 ): Promise<Answer<Qs>> => {
-  if (decision.input === undefined)
+  if (decision.input === undefined) {
     return (await model(decision, input as Json)) as Answer<Qs>;
+  }
   const result = await decision.input["~standard"].validate(input);
   if (result.issues !== undefined) {
     throw new ReallyError(

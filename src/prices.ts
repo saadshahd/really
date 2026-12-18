@@ -28,9 +28,13 @@ export const costOf = (
   },
   reported: number | undefined,
 ): number | undefined => {
-  if (reported !== undefined) return reported;
+  if (reported !== undefined) {
+    return reported;
+  }
   const price = prices[provider];
-  if (price === undefined || usage.inputTokens === undefined) return undefined;
+  if (price === undefined || usage.inputTokens === undefined) {
+    return undefined;
+  }
   return (
     (usage.inputTokens * price.input +
       (usage.outputTokens ?? 0) * price.output) /

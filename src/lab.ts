@@ -45,7 +45,9 @@ const readCases = (path: string) =>
     );
 
 const median = (values: ReadonlyArray<number>) => {
-  if (values.length === 0) return 0;
+  if (values.length === 0) {
+    return 0;
+  }
   const sorted = [...values].sort((a, b) => a - b);
   const mid = sorted.length >> 1;
   return sorted.length % 2 === 1
@@ -108,11 +110,12 @@ export const labResults = async (
   const runs: Array<LabResults> = [];
   for (const pattern of options.patterns) {
     const path = join(options.casesDir, pattern.cases + ".jsonl");
-    if (!existsSync(path))
+    if (!existsSync(path)) {
       throw new ReallyError(
         "InvalidInput",
         `${pattern.name}: no case set at ${path}`,
       );
+    }
     const cases = readCases(path);
     const ids = pattern.models.filter(
       (id) => options.only === undefined || options.only.includes(id),
@@ -120,8 +123,9 @@ export const labResults = async (
     if (
       ids.length === 0 ||
       (pattern.combine !== undefined && ids.length < pattern.models.length)
-    )
+    ) {
       continue;
+    }
     const models = ids.map((id) => open(id, source));
     const lineups =
       pattern.combine === undefined ? models : [pattern.combine(models)];

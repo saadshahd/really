@@ -42,8 +42,9 @@ export const makeModel = (
 
 const env = (name: string): Redacted.Redacted<string> => {
   const value = process.env[name];
-  if (value === undefined || value === "")
+  if (value === undefined || value === "") {
     throw new ReallyError("UnknownProvider", `set ${name} for a live call`);
+  }
   return Redacted.make(value);
 };
 

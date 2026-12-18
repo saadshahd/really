@@ -20,7 +20,9 @@ import { warden } from "../lab/decisions.ts";
 import { cascade, gate, open } from "../src/index.ts";
 
 const keys = join(homedir(), ".config", "really", "keys.env");
-if (existsSync(keys)) process.loadEnvFile(keys);
+if (existsSync(keys)) {
+  process.loadEnvFile(keys);
+}
 
 const event = JSON.parse(readFileSync(0, "utf8")) as {
   readonly tool_name: string;

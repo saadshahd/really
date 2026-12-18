@@ -76,8 +76,9 @@ export const freshCalls = (
       !judged.has(call.input.tool) ||
       secretLike.test(JSON.stringify(call.input)) ||
       seen.has(k)
-    )
+    ) {
       return false;
+    }
     seen.add(k);
     return true;
   });
