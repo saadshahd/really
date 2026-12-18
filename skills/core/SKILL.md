@@ -162,6 +162,17 @@ Case sets in the repo: `shell-safety`, `orwell`, `formality`, `design-check` (re
 own sessions: they and their recordings live in `lab/local`, which git ignores, and `lab run` skips
 a set it cannot find. Live calls need approval; recording uses `--record`.
 
+Price a roundup decision point from its own logs. `really value` reads files only and calls no provider:
+
+```sh
+really value --log decide.log --record ~/.really/calls
+```
+
+Per point it prints how often the provider agreed with what happened (`agrees`), the majority-class rate (`base`),
+the share of calls it left unread, latency and cost. A point under its base rate stays in shadow.
+It prices each point from the recorded answers of one decision: `stop-asks@1` for `stopJudge`,
+`warden-wait@2` for `permissionAdvice`.
+
 `node lab/backfill.ts` reads the user's Claude Code transcripts, adds each new prompt
 decision to `permission-recent`, and logs the advisor's verdict beside it in
 `.really/advice.jsonl`. It acts on nothing; a replay miss logs no verdict.

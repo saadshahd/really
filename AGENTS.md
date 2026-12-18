@@ -23,6 +23,7 @@ src/
   patterns.ts   atomic, trainingRows
   prices.ts     dated list prices for providers that report no cost
   lab.ts        lab runner and table
+  value.ts      value: roundup's decide.log joined with recorded calls, per point
 lab/
   decisions.ts  decisions with recordings
   claude-code.ts  prompt decisions read from Claude Code transcripts
