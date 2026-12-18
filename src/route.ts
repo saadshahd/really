@@ -1,6 +1,7 @@
 import type { Answer } from "./answer.ts";
 import { ReallyError } from "./errors.ts";
-import { isUnanswered, type Odds, type Unanswered } from "./question.ts";
+import { isUnanswered } from "./question.ts";
+import type { Odds, Unanswered } from "./question.ts";
 
 /** Outcome → the lowest score that takes it, such as { deny: 0.8, ask: 0.2, act: 0 }. */
 export type Bands = Readonly<Record<string, number>>;

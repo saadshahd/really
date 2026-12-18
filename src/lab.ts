@@ -1,9 +1,11 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { addCosts, type Spent } from "./answer.ts";
+import { addCosts } from "./answer.ts";
+import type { Spent } from "./answer.ts";
 import { ReallyError } from "./errors.ts";
 import type { Model } from "./model.ts";
-import { open, type Source } from "./open.ts";
+import { open } from "./open.ts";
+import type { Source } from "./open.ts";
 
 /**
  * A lab pattern: how to run one case on a model, the case set, and how to

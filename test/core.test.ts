@@ -15,7 +15,6 @@ import {
   fit,
   jury,
   makeModel,
-  type Model,
   permute,
   probability,
   replay,
@@ -24,6 +23,7 @@ import {
   score,
   spentUsd,
 } from "../src/index.ts";
+import type { Model } from "../src/index.ts";
 
 const risks = decision({
   name: "risks@1",

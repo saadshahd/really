@@ -1,13 +1,11 @@
-import { addCosts, type Answer } from "./answer.ts";
-import { decision as makeDecision, type Decision } from "./decision.ts";
-import { makeModel, type Model } from "./model.ts";
-import {
-  type Classify,
-  isUnanswered,
-  type Odds,
-  type Question,
-  type Unanswered,
-} from "./question.ts";
+import { addCosts } from "./answer.ts";
+import type { Answer } from "./answer.ts";
+import { decision as makeDecision } from "./decision.ts";
+import type { Decision } from "./decision.ts";
+import { makeModel } from "./model.ts";
+import type { Model } from "./model.ts";
+import { isUnanswered } from "./question.ts";
+import type { Classify, Odds, Question, Unanswered } from "./question.ts";
 
 const mean = (values: ReadonlyArray<number>) =>
   values.reduce((sum, value) => sum + value, 0) / values.length;

@@ -1,6 +1,7 @@
 import { fit } from "./fit.ts";
 import type { LabResults } from "./lab.ts";
-import { type Bands, route } from "./route.ts";
+import { route } from "./route.ts";
+import type { Bands } from "./route.ts";
 
 /** How to read one pattern's results as scored points, and the bands it routes with now. */
 export interface Calibration<R = any, E = any> {

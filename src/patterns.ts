@@ -1,6 +1,7 @@
 import type { Answer } from "./answer.ts";
 import { decision } from "./decision.ts";
-import { probability, type Probability } from "./question.ts";
+import { probability } from "./question.ts";
+import type { Probability } from "./question.ts";
 
 /**
  * Atomic questions: one fuzzy judgment split into single-criterion

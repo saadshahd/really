@@ -24,7 +24,8 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { budget, model, replay, spentUsd } from "../src/index.ts";
-import { type CallInput, type Prompted, prompted } from "./claude-code.ts";
+import { prompted } from "./claude-code.ts";
+import type { CallInput, Prompted } from "./claude-code.ts";
 import { freshCalls, verdictBeside } from "./advise.ts";
 
 const { values } = parseArgs({

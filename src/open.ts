@@ -1,5 +1,6 @@
 import { budget } from "./budget.ts";
-import { model, type Model } from "./model.ts";
+import { model } from "./model.ts";
+import type { Model } from "./model.ts";
 import { replay } from "./replay.ts";
 
 /** Where a model's answers come from: live calls, a recording, or live calls that record. */

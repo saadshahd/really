@@ -1,18 +1,15 @@
-import { addCosts, type Answer, type Spent } from "./answer.ts";
+import { addCosts } from "./answer.ts";
+import type { Answer, Spent } from "./answer.ts";
 import { decide } from "./decide.ts";
 import { ReallyError } from "./errors.ts";
-import { decision, type Decision } from "./decision.ts";
+import { decision } from "./decision.ts";
+import type { Decision } from "./decision.ts";
 import type { Model } from "./model.ts";
 import { atomic } from "./patterns.ts";
-import {
-  classify,
-  isUnanswered,
-  locate,
-  type LocateOdds,
-  probability,
-  type Question,
-} from "./question.ts";
-import { type Bands, route, score, type Trace } from "./route.ts";
+import { classify, isUnanswered, locate, probability } from "./question.ts";
+import type { LocateOdds, Question } from "./question.ts";
+import { route, score } from "./route.ts";
+import type { Bands, Trace } from "./route.ts";
 
 /**
  * The customer interface. Each helper is a few lines of core; its doc shows

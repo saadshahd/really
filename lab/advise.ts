@@ -1,4 +1,5 @@
-import { gate, type Gated, type Model, ReallyError } from "../src/index.ts";
+import { gate, ReallyError } from "../src/index.ts";
+import type { Gated, Model } from "../src/index.ts";
 import type { CallInput, Prompted } from "./claude-code.ts";
 import { wardenWait } from "./decisions.ts";
 

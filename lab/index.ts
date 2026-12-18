@@ -6,20 +6,22 @@
 import { readFileSync } from "node:fs";
 import type { Calibration } from "../src/calibrate.ts";
 import {
-  type Criteria,
   cascade,
-  type Found,
   gate,
-  type Gated,
   isUnanswered,
   jury,
-  type LabPattern,
-  type Model,
   pick,
-  type Picked,
   rate,
-  type Rated,
   route,
+} from "../src/index.ts";
+import type {
+  Criteria,
+  Found,
+  Gated,
+  LabPattern,
+  Model,
+  Picked,
+  Rated,
 } from "../src/index.ts";
 import {
   askOrDecide,

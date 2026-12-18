@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
-import {
-  type Calibration,
-  calibrate,
-  split,
-  suspectLabels,
-} from "../src/calibrate.ts";
+import { calibrate, split, suspectLabels } from "../src/calibrate.ts";
+import type { Calibration } from "../src/calibrate.ts";
 import type { LabResults } from "../src/lab.ts";
 
 const risk: Calibration<{ score: number }, string> = {

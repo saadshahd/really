@@ -4,7 +4,8 @@ import { join } from "node:path";
 import type { Answer } from "./answer.ts";
 import type { Decision } from "./decision.ts";
 import { ReallyError } from "./errors.ts";
-import { makeModel, type Model } from "./model.ts";
+import { makeModel } from "./model.ts";
+import type { Model } from "./model.ts";
 import type { Json } from "./question.ts";
 
 /** One recorded call: the answer, keyed by model, questions and input. */

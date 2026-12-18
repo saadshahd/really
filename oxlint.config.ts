@@ -9,7 +9,6 @@ export default defineConfig({
   ignorePatterns: [...cloudflare.ignorePatterns, "dist/**"],
   rules: {
     // Off at adoption; each gets its own commit.
-    "import/consistent-type-specifier-style": "off",
     "typescript/no-unsafe-type-assertion": "off",
     "typescript/no-unsafe-member-access": "off",
     "typescript/no-explicit-any": "off",

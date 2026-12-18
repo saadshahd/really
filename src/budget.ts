@@ -1,7 +1,8 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { ReallyError } from "./errors.ts";
-import { makeModel, type Model } from "./model.ts";
+import { makeModel } from "./model.ts";
+import type { Model } from "./model.ts";
 
 /** Total spent so far: the sum of every line in the ledger. */
 export const spentUsd = (ledger: string): number =>

@@ -9,10 +9,10 @@ import {
   decision,
   find,
   gate,
-  type Model,
   probability,
   scale,
 } from "../src/index.ts";
+import type { Model } from "../src/index.ts";
 
 /**
  * The four questions pi-jev's gate asks before each bash, write or edit, verbatim.

@@ -7,15 +7,13 @@ import { parseArgs } from "node:util";
 import { decide } from "./decide.ts";
 import type { Decision } from "./decision.ts";
 import { ReallyError } from "./errors.ts";
-import {
-  type Calibration,
-  calibrate,
-  formatCalibration,
-  suspectLabels,
-} from "./calibrate.ts";
-import { formatRows, type LabPattern, labResults, labRun } from "./lab.ts";
+import { calibrate, formatCalibration, suspectLabels } from "./calibrate.ts";
+import type { Calibration } from "./calibrate.ts";
+import { formatRows, labResults, labRun } from "./lab.ts";
+import type { LabPattern } from "./lab.ts";
 import type { Model } from "./model.ts";
-import { open, type Source } from "./open.ts";
+import { open } from "./open.ts";
+import type { Source } from "./open.ts";
 
 const usage = `really: declare decisions in code, run them on decision models
 
