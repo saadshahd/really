@@ -1,10 +1,6 @@
 # really
 
-TypeScript SDK, CLI and lab for agent decisions on decision models. An agent
-declares questions in code; `really` asks them on Cloudflare Clef, TypeSafe
-Jev, OpenRouter or OpenAI, combines the answers, and measures the patterns.
-
-Start with `node src/cli.ts skills get core`: it is the user guide for agents.
+Start with `node src/cli.ts skills get core`.
 
 ## Layout
 
@@ -27,7 +23,6 @@ src/
   patterns.ts   atomic, trainingRows
   prices.ts     dated list prices for providers that report no cost
   lab.ts        lab runner and table
-  cli.ts        really decide | lab run | skills
 lab/
   decisions.ts  decisions with recordings
   claude-code.ts  prompt decisions read from Claude Code transcripts
@@ -41,25 +36,13 @@ lab/
 examples/       permission-hook.ts: a live auto-approve hook, not installed
                 advisor-hook.ts: a read-only hook that records verdicts, not installed
 skills/         agent skills, authored with TanStack Intent, printed by the CLI
-test/           vitest, offline
-```
-
-## Commands
-
-```sh
-pnpm test
-pnpm lint
-pnpm typecheck
-pnpm build
-pnpm really lab run
-pnpm really lab fit
 ```
 
 ## Rules
 
 - Effect stays inside. Export no Effect type from `src/index.ts`; check `dist/index.d.mts` after a build.
-- Write no provider adapter. Use `@effect/ai-*` and reach them through `provider.ts`.
-- Tests run offline: use `fake()` or a tape. A test that needs the network is a bug.
+- Write no provider adapter. Use `@effect/ai-*` and reach them through `model.ts`.
+- Tests run offline: use `fake()` or a recording through `replay`. A test that needs the network is a bug.
 - Ask before any live provider call. Live calls stop at the cap in `.really/spend.jsonl`; never raise it or delete the file to get past it.
 - Score the lab against recordings only. The live auto-approve gate ships as `examples/permission-hook.ts`; install it in no one's settings.
 - Check a package version at npm before adding it; pin exact versions.

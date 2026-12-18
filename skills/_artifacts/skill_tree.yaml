@@ -30,7 +30,7 @@ skills:
     requires: []
     purpose: >
       Teach an agent the really SDK and CLI: decisions, models and wrappers,
-      pure functions on answers, the seven helpers, recordings and the spend
+      pure functions on answers, the seven moves, recordings and the spend
       cap.
 distribution:
   mode: none

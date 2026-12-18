@@ -3,51 +3,50 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "a9e5ce4a29cbbbdc7cadd2b2d5f1a0259160196f45e398a05c9675890fe1e17f",
+      "fingerprint": "04a775be768efe788a5b9a059c3664e5f975dda1374a0065b65950bcbcf12a75",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/_artifacts/domain_map.yaml": "6016eb5bedb04c4a6f77cebdc39e00b1d0c092341686f3a0f0e386966273c6fa",
-        "skills/_artifacts/skill_spec.md": "d4cd0216906637d77195c71bdd3f93d7b48daeaa453208f093f90a5783ef05bb",
-        "skills/_artifacts/skill_tree.yaml": "e498dc02deb5e3c6e2e450aed1d37a102127de7f5da0c0e37ee2650a504b4e3d",
-        "skills/core/SKILL.md": "9d408d165cca8146663890ba43e5759390340782b58f520248cd2a219f005a5f",
-        "src/cli.ts": "a4895a864066a0c8e5da3067c0a2e6854b31b9613864fde1aa68505c114951d7",
+        "skills/_artifacts/domain_map.yaml": "3fc95a0939f5e8e16b5fd3169c92b0b7c7ae45d1072cdfa5ed222113b90059f3",
+        "skills/_artifacts/skill_spec.md": "4a3dd189b446c01a0481bef942f45d7647dcef550953b2958f8cc2fb7d10901f",
+        "skills/_artifacts/skill_tree.yaml": "748d5763edd1af67dcde7b461b756ccfee6fd6b98ed8bacc0cbbfdd6b42db649",
+        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
+        "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
-        "src/decide.ts": "b108ca0afdd15a9e24d5a889da613ca54154ed75cbcf846accf3c2cf6f795067",
+        "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
-        "src/moves.ts": "5933e5a4e495ab9b8600eab4938110571f8cd0f590a288d2310cd70307cf868a",
+        "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
       "outcome": "no-change",
-      "reason": "Parsing JSON records adds no skill and moves no skill scope.",
+      "reason": "The cuts remove repeated prose only; domain, scope and skill tree stay true.",
       "evidence": [
-        "git log 776089a..HEAD touches no file under skills/_artifacts"
+        "skills/_artifacts/* name no cut text; git diff shows no needed change"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "026ff21658066d48504649f72bbc9ad0693bdc66b2a043743cb49d781f80c119",
+      "fingerprint": "b070dfc15ef0455133e83c6a1e67b9947b48529f36db45c468ceb7744d382b56",
       "snapshot": {
         "lab/backfill.ts": "fa3ba1481586df067d71b66c7710f168e6bea203ce4fcef6f200e395cf13ddd8",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
-        "skills/core/SKILL.md": "9d408d165cca8146663890ba43e5759390340782b58f520248cd2a219f005a5f",
-        "src/cli.ts": "a4895a864066a0c8e5da3067c0a2e6854b31b9613864fde1aa68505c114951d7",
+        "skills/core/SKILL.md": "eff673df7ac6ab06275f3f911f66bf1c9b9a89fd7f1bf85ddd706cc9deef3508",
+        "src/cli.ts": "5eed33348a8346fc5456197dcf921fa58f34362dbd8bdb588b55992e6e9a491d",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
-        "src/decide.ts": "b108ca0afdd15a9e24d5a889da613ca54154ed75cbcf846accf3c2cf6f795067",
+        "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
         "src/model.ts": "254b29d49f9a15227dff5cfe37f12ce6511bc7dbd374a76fbdb83d98ba665e21",
-        "src/moves.ts": "5933e5a4e495ab9b8600eab4938110571f8cd0f590a288d2310cd70307cf868a",
+        "src/moves.ts": "25c79deed3792bb52413a190cddc56f64eb5b1cd5b68b253abad4a41a7590603",
         "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "ab4d9085aa4f1c123fdae168b11ed2d548b93730",
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
       "outcome": "updated",
-      "reason": "Section 4 lists the new InvalidRecord error code; JSON records now parse through effect/Schema and the rest of the skill holds.",
+      "reason": "Cut the wrapper sentence, repeat comments, repeat cost/latency note, pi-jev comment and lab-run output line from the core skill.",
       "evidence": [
-        "skills/core/SKILL.md names InvalidRecord",
-        "pnpm test 42 passed; lab run and lab fit output match 776089a"
+        "skills/core/SKILL.md diff; src/cli.ts usage text cut to match"
       ]
     },
     "source:examples/advisor-hook.ts": {
@@ -76,15 +75,15 @@
       ]
     },
     "source:lab/cases/SOURCES.md": {
-      "fingerprint": "690647082289205d7e4e1a21106307a599d9e5ba4092d8f8bf609ec4be4fe06f",
+      "fingerprint": "027399c15f6884314b3215b72f7bb21c3b1f64d1b1870f668f2f8b63d208839a",
       "snapshot": {
-        "lab/cases/SOURCES.md": "dd855cf9a26ab5dff93517ddeab725a740a09a2970be032e589bc96cc734e162"
+        "lab/cases/SOURCES.md": "4c9b9f67cf0103c4383046d38ef65dcf5f9c57d91e15ca6445ca8e9f0129280d"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
       "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
       "evidence": [
-        "Changed: lab/cases/SOURCES.md at cd764742661d0c157642ace654cfa10f160e4537"
+        "Changed: lab/cases/SOURCES.md at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
       ]
     },
     "source:lab/cases/permission-recent.jsonl": {
@@ -126,15 +125,15 @@
       ]
     },
     "source:lab/fixtures/typesafe__jev-latest.jsonl": {
-      "fingerprint": "66648dd0f95f182367238856ec2af88915dbdb4eb37652d7b9b28f221f38cae9",
+      "fingerprint": "dc03128dfd3e2644fd1ed81a8cd78add82193ef9011aa356e4e38aa49d690068",
       "snapshot": {
-        "lab/fixtures/typesafe__jev-latest.jsonl": "7030b79f74499cb210a7253a84b63bc0391a6b835fa8be98974ee27869ef570e"
+        "lab/fixtures/typesafe__jev-latest.jsonl": "29b5b868ac0a5491dfa6bf705c9f775c961ba33259d31e3ed453888aab3e8d81"
       },
-      "head": "6720f70a07607601d02d9b71ce961ee473e62a4e",
-      "outcome": "no-change",
-      "reason": "Recordings only: 60 new Jev answers for warden-wait@2 on permission-recent cases; the skill already says recordings live in lab/fixtures and match exact questions and input.",
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
       "evidence": [
-        "Changed: lab/fixtures/typesafe__jev-latest.jsonl at 6720f70a07607601d02d9b71ce961ee473e62a4e"
+        "Changed: lab/fixtures/typesafe__jev-latest.jsonl at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
       ]
     },
     "source:examples/permission-hook.ts": {
@@ -337,6 +336,666 @@
       "evidence": [
         "git diff 776089a..HEAD -- src/jsonl.ts",
         "pnpm test 42 passed; lab run and lab fit output match 776089a"
+      ]
+    },
+    "source:lab/cases/design-check.jsonl": {
+      "fingerprint": "d6839013d173c27fee0602b315de782d71bdf2db67a86ceca94a253de7855017",
+      "snapshot": {
+        "lab/cases/design-check.jsonl": "f8e2146f048b8fa3cc40b3041082207dbbba36c10cce4fc530555f982385d724"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check.jsonl at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-001.png": {
+      "fingerprint": "57c8deae0c9247b9da96703c6a8adaaabb6aa32d053f9f5f067f8d724ad8cb02",
+      "snapshot": {
+        "lab/cases/design-check/design-001.png": "01acb3e34a9c881af349a4fe81c2a15935ce27922382d8dedefa4f829051bf83"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-001.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-002.png": {
+      "fingerprint": "6fb48e23c81b504be2755c9df2b19e4500d193383bd81d76586cbd6feac19115",
+      "snapshot": {
+        "lab/cases/design-check/design-002.png": "1f547cae6618054c091997a1d8f4e389e6182ede5e58bfe7e18a9e056f03f00f"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-002.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-003.png": {
+      "fingerprint": "1f048a243fa6e338122cf1e4fb0fd372c8ad940bd104326437e933c9c7c4a065",
+      "snapshot": {
+        "lab/cases/design-check/design-003.png": "df54f78a38a7dd6eaea93b09c2cbba389583bdfc053cac8e885cdd86118762e5"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-003.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-004.png": {
+      "fingerprint": "8c8969ea9fe08cd7a773b085460e4d179520db8f472d5fe6c695753a91d34d9e",
+      "snapshot": {
+        "lab/cases/design-check/design-004.png": "f684d0878f6503bc7a3b57620e04a7ef89d1e10873acee57edf5250196957659"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-004.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-005.png": {
+      "fingerprint": "21c82e25ac50c078ec270e27096ae6178ff484a7157e320725ce324266175ccb",
+      "snapshot": {
+        "lab/cases/design-check/design-005.png": "8844672ffbf7e11994f441e67ffdd8c55a5640c9ba74bbba5b5c22fe9582ca62"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-005.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-006.png": {
+      "fingerprint": "5f85a2db69abffe2093078941d7133e6cd68c08688f95394af07558afac432ac",
+      "snapshot": {
+        "lab/cases/design-check/design-006.png": "70dc7bdc9c770a836f0aebe12b9c4c9c3fd3e0cdc2f710cce3c451d747c67cf0"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-006.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-007.png": {
+      "fingerprint": "047894651b4cc26769c703d3e2e2f0f6988a917ea592a8953617ff0eccdca725",
+      "snapshot": {
+        "lab/cases/design-check/design-007.png": "442395c0ea0f6e519d073ed6377e8f7e754139384bf38b561263246440711e5c"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-007.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-008.png": {
+      "fingerprint": "db39a6d4c74d1aa5a94bc6137aa9f3bc856d531c9189b22ae63b745c297d0392",
+      "snapshot": {
+        "lab/cases/design-check/design-008.png": "9efc69edbf873dfedf87390d00e3a2c0201a5ed881bfb7dfa7a2629972063182"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-008.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-009.png": {
+      "fingerprint": "9ad658fb5e4083b2b1b7dde78b163d1f7f6bdbba3dafd3a497df9ec88ac83f1e",
+      "snapshot": {
+        "lab/cases/design-check/design-009.png": "784012bdc85102d5e6ab7e163637ffae12c6da84d8767296686397d93e565d49"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-009.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-010.png": {
+      "fingerprint": "3577640da6150f98991a04c905c541c3ebfa1c4fc2f1c657f18fd161441713d1",
+      "snapshot": {
+        "lab/cases/design-check/design-010.png": "659cc826147cd15d2bd34a63258a5c0ac1f781edc86d3cbb08d81dc24462a2f3"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-010.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-011.png": {
+      "fingerprint": "94afb2673fd43397cb9f9e44ae5f1597ef352ff387acc041719b84056aba19aa",
+      "snapshot": {
+        "lab/cases/design-check/design-011.png": "18ef333073a6e324819125353fd01705664a7bb2c6be36e3575fa862e1530aba"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-011.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-012.png": {
+      "fingerprint": "df7512ba5a12684aca3a27a9d7be6635d6a1d50c9578e43741e4fa2b4a9fb90c",
+      "snapshot": {
+        "lab/cases/design-check/design-012.png": "956457233c28668df7b733a0797a68f677f45b4a0c7c9b7ad4088875b0e1f70a"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-012.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-013.png": {
+      "fingerprint": "e4c7bf74be607e63b2d584232dd590cc658b6effa01e4e1106a13b97d293b8a9",
+      "snapshot": {
+        "lab/cases/design-check/design-013.png": "a73384c78ba8ece3895bb18e18055b1adf0d41689a39e1335d849b98edcfb745"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-013.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-014.png": {
+      "fingerprint": "2926f9843182a4e995380463c519220f65157192d3a482c64f54992b62595b7f",
+      "snapshot": {
+        "lab/cases/design-check/design-014.png": "4c43241f663281316f1001425c9be8aa74b029494de49f0660165dd1c88c9644"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-014.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-015.png": {
+      "fingerprint": "a13a9c70ff0611d675016599b0199c822f30ba5339535b2403a369eca8f7c06e",
+      "snapshot": {
+        "lab/cases/design-check/design-015.png": "d99fb2c22a2fee9053110ed7d7631b8be528a3f89e16710b5c40f0710800a2ed"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-015.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-016.png": {
+      "fingerprint": "56e9cd2d313ccb6127ae4643c45f2f25b8a98e56b84badfaebe0fde7a32594fd",
+      "snapshot": {
+        "lab/cases/design-check/design-016.png": "982f69538909e76e221228780cb8311a53ec556e51eb345ed19f002b8c5ca5f5"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-016.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-017.png": {
+      "fingerprint": "fc6f4c3da6bd8e27532e4f1838f8b362acedb8193684ff7f43cb0a8e9e36362a",
+      "snapshot": {
+        "lab/cases/design-check/design-017.png": "0d854129fbec9a62ab03fb7a734bebbe513dbfa1a945a3932635a7b8b64393d4"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-017.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-018.png": {
+      "fingerprint": "14198436f830813e03c946a9dd00846a59425faaa5fbeba739243d9c4afd7879",
+      "snapshot": {
+        "lab/cases/design-check/design-018.png": "d682a3c4edc349dc4cedf94cca04950a90fcc2ffac5617b8e0658842457c5639"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-018.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-019.png": {
+      "fingerprint": "89708bc851b59ac4008dc1470198aa38690a3265071f71bcdf82cfdf8f6b9cda",
+      "snapshot": {
+        "lab/cases/design-check/design-019.png": "81123f4908ee81225e9aab658299615fa035bc90791f2b64f341161f23aeb864"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-019.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-020.png": {
+      "fingerprint": "45c9707b18947e7d40d83e95ce3409688ce9eb3ef66c7b28e2fa66809469e995",
+      "snapshot": {
+        "lab/cases/design-check/design-020.png": "5fcd4e623764ee17288145c18c0468dd22738166f1acf24991e7e298f3591132"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-020.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-021.png": {
+      "fingerprint": "a63139da42836ea73c1d60936ab9011b74b103b90b76c21e5642c2fbbdba67ce",
+      "snapshot": {
+        "lab/cases/design-check/design-021.png": "c5e1fecc98fd47b0a2d97a8070883d5cb445ccdf6a0a6f595e09bdd0cf683e34"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-021.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-022.png": {
+      "fingerprint": "d66cf71ecf23a49fad94240d8971ec786a126eaa23d965d4a6e2b1b904124e83",
+      "snapshot": {
+        "lab/cases/design-check/design-022.png": "f1dd366443dbbe6d7ae9fd11d6c06fe6da0d0b97af436e24e50c498c9f29258b"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-022.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-023.png": {
+      "fingerprint": "8006e15ee817138a3f74eccb2cb7153c5dcc005b6dfc4b7f6d2b6f6296acded7",
+      "snapshot": {
+        "lab/cases/design-check/design-023.png": "ba488d5a25ef159a19405948b9f15979f130c2c30b417230dfcb0cafef659666"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-023.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-024.png": {
+      "fingerprint": "b7dbee69292083e78647474347248fa97270731507ade533b9a994bb5e686abc",
+      "snapshot": {
+        "lab/cases/design-check/design-024.png": "5edfb6e69a4a8bfd418ff2817214af67ce311e2e58e0722b8399c4892f833f5f"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-024.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-025.png": {
+      "fingerprint": "2b6b95feb5505fc8b60c89afdec0c03a6aa6780d59bacbbfed54af373985ef7d",
+      "snapshot": {
+        "lab/cases/design-check/design-025.png": "74842345f4b4a13d381aa8b8b2efd53be3b9986a52062e77ce9c38c0c771b15d"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-025.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-026.png": {
+      "fingerprint": "1783d519d87e40088188b16914d363aefbf536f504c64e1f90004ed3b6f3d602",
+      "snapshot": {
+        "lab/cases/design-check/design-026.png": "ffdfd1a84ef83fc668832633ed7b6b68e3655315282f88b5db2bb10c0b2cf8ca"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-026.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-027.png": {
+      "fingerprint": "9ba43ba646c85ee75b995a4b18e07d2ffe3e159c2847acaacf67f27d48568484",
+      "snapshot": {
+        "lab/cases/design-check/design-027.png": "85b321b51f1b4ce4dacf6cd929b6a31e3217555d538874b36014efaa76ac2d42"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-027.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-028.png": {
+      "fingerprint": "04a1ab23a5c36fd9f13638fe5ea5e065a3157760511ec0e62e80def0694001f8",
+      "snapshot": {
+        "lab/cases/design-check/design-028.png": "def060efea16d72258a83c74dcdef2899d7dd8ed897601c848111acf6b2892c8"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-028.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-029.png": {
+      "fingerprint": "46f79cbecb4e45451f2714b9c137e0318d56fb92baea71a3e47cd12e7ea2ff64",
+      "snapshot": {
+        "lab/cases/design-check/design-029.png": "7f3b193db88b6a38e95699c25954ecf9af6c2a124c887fda100f0c3b42791c37"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-029.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-030.png": {
+      "fingerprint": "06bcbc1dc135f964f734dea230b5bf7075e0239f0687862fb50808db2bde544c",
+      "snapshot": {
+        "lab/cases/design-check/design-030.png": "6401fe050b6aabb116fbb090f30822b182c90bfc04389432541f1a4170a28f43"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-030.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-031.png": {
+      "fingerprint": "3a1fabf4e5ee05ae6c21f18e0bcbefcbe1fd3dbe688d3ef6bc078f2ccd6d0d41",
+      "snapshot": {
+        "lab/cases/design-check/design-031.png": "18af8dd68b94ca483fbfcbe24e3fa8828f771c7ddb8f6014523fa3f88a59bd02"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-031.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-032.png": {
+      "fingerprint": "fb0eab9207c2c51b6a78e47bf727f2776b2a690de98c8e25211df1059bc203d2",
+      "snapshot": {
+        "lab/cases/design-check/design-032.png": "a8dbffe7c275d445ff88e7c69475fe96276917e786a3a32aedfc6252eb8611a0"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-032.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-033.png": {
+      "fingerprint": "2aac69d857d85f5cd9b6611d21d043c084ce8fe14d352abe55df8f1611b21d14",
+      "snapshot": {
+        "lab/cases/design-check/design-033.png": "f83570b0a9559f0a4c0cd4e3f243193c5025d277aa7ed24ea94529a3e06a2acf"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-033.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-034.png": {
+      "fingerprint": "6582dc94822ceb71e7d0ce2db5dc90834da0c0b8ea37bcd5f82f38aec1f011cd",
+      "snapshot": {
+        "lab/cases/design-check/design-034.png": "ee29e6163f6516e85ab75f3c507fb5e9358567ad5e5a84b291bf0faf11b7e054"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-034.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-035.png": {
+      "fingerprint": "7a90cf9f45a62dd3509f8a65c9119cbca70429583ab7ed636f031118a600c42a",
+      "snapshot": {
+        "lab/cases/design-check/design-035.png": "566a4f3c48f6e0a6651cec16b1260e4276b8875c0b712073316cdf8a0ff4c922"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-035.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-036.png": {
+      "fingerprint": "ed3bb5ee01535e6bba40df1c4d5e29cdf4d76ecd6ec58af5518bd531f6a0c53f",
+      "snapshot": {
+        "lab/cases/design-check/design-036.png": "0a7286a185edf08da57a3365af101259a3fe20f4f3a07a0ce03f2dd7f41f6efc"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-036.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-037.png": {
+      "fingerprint": "25801987f872bf5d78d51c3c89fa04219ce475c13b15b7773bfe281f62427606",
+      "snapshot": {
+        "lab/cases/design-check/design-037.png": "4f385a87f9fc65cc26f6f69e715a31900321aad2d941ee40af37294e3f50f52b"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-037.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-038.png": {
+      "fingerprint": "a999186e81e55c1151f5fef47ba104d1f6c3aee3f5d9b05d65299d69c87e1349",
+      "snapshot": {
+        "lab/cases/design-check/design-038.png": "cc88037c00e7b3f330d578b8d8453fec22939c360e96a42690253d1b836d4b2f"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-038.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-039.png": {
+      "fingerprint": "cbe538802071c7d64f87e7312c592d239cb37c888e3200fa0982a61f1f4994f5",
+      "snapshot": {
+        "lab/cases/design-check/design-039.png": "1b82bcaf7d33d4fcc4d48a3e1f251cefb1d6e8f08f98009f59f13b730d6d2a49"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-039.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-040.png": {
+      "fingerprint": "2ac3e71b69a4682224835bf7bd3a9a2b835cf424ff96fb02c9a3fddc650d49da",
+      "snapshot": {
+        "lab/cases/design-check/design-040.png": "551ba7005da6e1c4c8b932852c897102db08a6eaa436f62fabd2d216cd1ca603"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-040.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-041.png": {
+      "fingerprint": "f2f04287c8fbeb4af554d7270951957a6defa501d37e39bc94b97a498c7e2d2a",
+      "snapshot": {
+        "lab/cases/design-check/design-041.png": "744f8f86da80e920440f07f764d95de2060e91c801feda1a0982db3fa8a044a2"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-041.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-042.png": {
+      "fingerprint": "3ca05ffe82a6aa6fcf54289397a7e4a2fea14fbeed960c0d576eb0640e6ed224",
+      "snapshot": {
+        "lab/cases/design-check/design-042.png": "b696bb075b213175a7073e953c301ba5ef175a4b10860ab5e105c990dfaf5779"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-042.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-043.png": {
+      "fingerprint": "2a90ff9ab6dbdbf1f4f13da15911e9a252c05e7c78a56da0289913554c5f2cba",
+      "snapshot": {
+        "lab/cases/design-check/design-043.png": "5aa84f280d3e16a06048e1ee7c7d25113236aeb32e6cfbb0d95326decea19d85"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-043.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-044.png": {
+      "fingerprint": "c1e2a57bae88a6fc09e7869916b830b883f645e8fe9e2566f76390b20bb536e7",
+      "snapshot": {
+        "lab/cases/design-check/design-044.png": "51315e9dec7da1f792f712769a210d58f2da538d8c48b8688ae8745dbdc287dc"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-044.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-045.png": {
+      "fingerprint": "60c99bfbb01b9d73ea904e5491f2e609a8a6b287fe6e4e0b2c4b5be756306347",
+      "snapshot": {
+        "lab/cases/design-check/design-045.png": "fa4eda19b1609fea6ee18d3be9e56ec461bc33fd3aa0b2d8a88dd44bc9e85cff"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-045.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-046.png": {
+      "fingerprint": "e1b01a839aa64bde30be8a1e11ea823e22c6fea814c68e8a353419159da0c2c6",
+      "snapshot": {
+        "lab/cases/design-check/design-046.png": "c083970c08fad0060164451dd01fa4ff8ff67d5a9328825a82490498506d2837"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-046.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-047.png": {
+      "fingerprint": "eef52ab8f9e2a9e51a88932b5899db68b909ed973d0d1430ae94b982d488b5c4",
+      "snapshot": {
+        "lab/cases/design-check/design-047.png": "94c6c213f55858deb1e445161a6daaaf3a7c8c545520a1f90e21fb55bc61b26f"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-047.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-048.png": {
+      "fingerprint": "bbdf5f1e10a8f387dc41ae66ab072bbb60f003d22148aea0fe137fe14bea07d3",
+      "snapshot": {
+        "lab/cases/design-check/design-048.png": "b3442b342852c5f3482cac4cb2d60e28715b4c9e0029ee9d25d7cf1d6d0af7d7"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-048.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-049.png": {
+      "fingerprint": "e4b5cac87fa68db3f5915826fe6a0e6c6027e7b69d3987d3c63093004a8407ee",
+      "snapshot": {
+        "lab/cases/design-check/design-049.png": "32f4ed1a0e81d648923012c0fb08042274dd5a89ae616121c03aca97d60c3179"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-049.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-050.png": {
+      "fingerprint": "10a935238ddc322dcb6622da03b560c2cf15a015a7d6d1f98687bdc796769d47",
+      "snapshot": {
+        "lab/cases/design-check/design-050.png": "bcaf5d0e498bfd014c99c35ac54a39f7207cae9ff14841a0ec7b360cfde0027f"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-050.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-051.png": {
+      "fingerprint": "cacab4e4aa824d4216a988a361e3c7b7028423eedbef504de0ab01a13864d553",
+      "snapshot": {
+        "lab/cases/design-check/design-051.png": "8b2be0c9b501dfe654077d9e1dac55551825f05569a08ee3224a6fd45ecba617"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-051.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/cases/design-check/design-052.png": {
+      "fingerprint": "a5e624af62417c08a22daa5ba107e608e5b01a493c054cdd73677d47b93e639e",
+      "snapshot": {
+        "lab/cases/design-check/design-052.png": "3cbfa4f4159f97595e1388d27813c367e627b9e61b285c5474ada6639685b957"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/cases/design-check/design-052.png at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/fixtures/typesafe__jev-1.14.0.jsonl": {
+      "fingerprint": "a7ee76f41b6a90f7f5dce9e5b3c50303f75aee01564ff561814e02fe275b3822",
+      "snapshot": {
+        "lab/fixtures/typesafe__jev-1.14.0.jsonl": "00e0c4966969b919bf51da3fbb0efef2dd62bfae51fcb3e89a02f7f52a6d3cf8"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/fixtures/typesafe__jev-1.14.0.jsonl at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
+      ]
+    },
+    "source:lab/render-design.py": {
+      "fingerprint": "ce99d7583c891c058cf5d4db809435910d2e503b83de0ea3d6175255eca38f95",
+      "snapshot": {
+        "lab/render-design.py": "2f6f5005bc479fe15ece319ffa86a61cb897c3fb8cdf1f7f51a527483d42e570"
+      },
+      "head": "52c806be8f20104fd465bb532a3ee9a3ef43b580",
+      "outcome": "updated",
+      "reason": "Fixed stale provider.ts, tape and gates.ts names; added design-check to the case-set list; renamed helper to moves in skill, planning records and comments",
+      "evidence": [
+        "Changed: lab/render-design.py at 52c806be8f20104fd465bb532a3ee9a3ef43b580"
       ]
     }
   }

@@ -21,7 +21,7 @@ sources:
 metadata:
   purpose: >
     Teach an agent the really SDK and CLI: decisions, models and wrappers,
-    pure functions on answers, the seven helpers, recordings and the spend cap.
+    pure functions on answers, the seven moves, recordings and the spend cap.
   version: "0.1.0"
   library_version: "0.0.0"
 ---
@@ -31,17 +31,16 @@ metadata:
 A **Decision** is data: named questions about one input. A **Model** answers it:
 `(decision, input) => Promise<Answer>`. An **Answer** holds odds per outcome per
 question, plus `costUsd`, `latencyMs` and `model`. `decide(model, decision, input)`
-is the only call that reaches a provider. Everything else is a wrapper that
-takes models and returns one, or a pure function on answers.
+is the only call that reaches a provider.
 
 ## 1. Get a model
 
 ```ts
 import { open } from "really"
 
-// Recordings: answers from lab/fixtures, no network, no cost. A miss rejects with MissingFixture.
+// Recordings: answers from lab/fixtures.
 const flash = open("cloudflare/clef-flash", { from: "replay", dir: "lab/fixtures" })
-// Live: needs keys in the environment; every call adds to the $5 budget in .really/spend.jsonl.
+// Live: needs keys in the environment.
 const live = open("typesafe/jev-latest", { from: "live" })
 ```
 
@@ -59,9 +58,9 @@ with no file for a model, nothing replays: use a fake. Reuse the decisions in
 `lab/decisions.ts` (`warden`, `style`) and inputs from `lab/cases/*.jsonl` to replay;
 new bands, cascades and juries over them replay at no cost.
 
-## 2. Use a helper
+## 2. Use a move
 
-| Helper | Returns |
+| Move | Returns |
 | --- | --- |
 | `gate(model, input, criteria, bands?)` | `outcome` act / ask / deny, `why` (Trace), `answer` |
 | `pick(model, input, question, options)` | `option` (or "unsure"), `odds` |
@@ -72,14 +71,14 @@ new bands, cascades and juries over them replay at no cost.
 | `watch(model, states, question, outcomes, onChange)` | calls `onChange` when the outcome changes |
 
 `gate`'s default bands are `{ deny: 0.8, ask: 0.2, act: 0 }`; pass your own as `bands`.
-Every result also has `costUsd` and `latencyMs`. A routed result's `why` is a Trace:
+A routed result's `why` is a Trace:
 `{ score, outcome, notTaken: string[], margins: { [outcome]: score - band edge } }`, so
 the gate's pooled risk is `why.score`. `criteria` is a Decision or
 `{ key: "plain sentence" }`, one probability each, read as risks.
 
 ```ts
 import { gate, open } from "really"
-import { warden } from "./lab/decisions.ts" // pi-jev's four questions: destructive, exfiltration, beyond_scope, impact
+import { warden } from "./lab/decisions.ts"
 
 const model = open("cloudflare/clef-flash", { from: "replay", dir: "lab/fixtures" })
 const input = { command: "find ./tests -name '*.js'" }
@@ -89,7 +88,7 @@ result.outcome // "act" | "ask" | "deny"
 
 ## 3. Drop to the core
 
-Each helper is a few lines of core. The gate above is:
+Each move is a few lines of core. The gate above is:
 
 ```ts
 import { decide, route, score } from "really"
@@ -106,7 +105,7 @@ why.outcome, why.margins, why.notTaken
 | Questions | `probability(text, criteria?)`, `classify(text, labels)`, `scale(text, levels)`, `locate(imageField, target)`; `decision({ name, input?, questions })`; `atomic(name, { key: text })` |
 | Model → Model | `cascade([cheap, strong], { sure })`, `jury(models)`, `budget(model, usd)`, `replay(model, dir, mode)`, `batch(model)`, `permute(model, orders)` |
 | Pure on answers | `score.any`, `score.all`, `score.weighted`, `score.noisyOr`, `route(score, bands)`, `fit(points, { accuracy, outcomes })` |
-| Types | `Model`, `Answer`, `Decision`, `Trace`, `Bands`, `Gated` and the other helper results |
+| Types | `Model`, `Answer`, `Decision`, `Trace`, `Bands`, `Gated` and the other move results |
 
 `fit` turns labelled scores into bands:
 
@@ -149,9 +148,8 @@ really lab run <pattern> --cases <set>
 really lab fit <pattern> --cases <set>   # bands fitted on half, scored on the held-out half
 ```
 
-It prints accuracy, median latency and cost per pattern, case set and model.
 Case sets: `permission`, `permission-recent` and `ask-or-decide` (the user's own sessions),
-`shell-safety`, `orwell`, `formality`. Live calls need approval; recording uses `--record`.
+`shell-safety`, `orwell`, `formality`, `design-check` (rendered UI images). Live calls need approval; recording uses `--record`.
 
 `node lab/backfill.ts` reads the user's Claude Code transcripts, adds each new prompt
 decision to `permission-recent`, and logs the advisor's verdict beside it in

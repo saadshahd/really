@@ -6,7 +6,7 @@ import type { Json, Question } from "./question.ts";
 
 /**
  * Ask a model one decision about one input. The only function that calls a
- * provider: helpers and patterns all go through it. Checks the input against
+ * provider: moves and patterns all go through it. Checks the input against
  * the decision's Standard Schema first and rejects with InvalidInput.
  */
 export const decide = async <I, Qs extends Record<string, Question>>(

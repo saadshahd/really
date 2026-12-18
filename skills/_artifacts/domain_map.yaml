@@ -11,11 +11,11 @@ skills:
     domain: decisions
     description: >
       Teach an agent the really SDK and CLI: decisions, models and wrappers,
-      pure functions on answers, the seven helpers, recordings and the spend cap.
+      pure functions on answers, the seven moves, recordings and the spend cap.
     tasks:
       - Declare a decision with probability, classify, scale or locate questions
-      - Gate, pick, rank, rate, check, find or watch with a helper
-      - Compose the core (decide, score, route, cascade, jury, budget, replay) when a helper does not fit
+      - Gate, pick, rank, rate, check, find or watch with a move
+      - Compose the core (decide, score, route, cascade, jury, budget, replay) when a move does not fit
       - Run a decision live or from recordings, from code or the CLI
       - Add a lab pattern and read its accuracy, latency and cost
       - Collect labelled cases from the user's Claude Code prompt decisions, with the advisor's verdict beside each

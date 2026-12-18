@@ -12,8 +12,8 @@ import { route, score } from "./route.ts";
 import type { Bands, Trace } from "./route.ts";
 
 /**
- * The customer interface. Each helper is a few lines of core; its doc shows
- * the expansion so you can drop down a level when a helper does not fit.
+ * The customer interface. Each move is a few lines of core; its doc shows
+ * the expansion so you can drop down a level when a move does not fit.
  */
 
 /** Plain-sentence criteria, one probability each; or a Decision you declared. */

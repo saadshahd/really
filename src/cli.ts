@@ -29,12 +29,8 @@ const usage = `really: declare decisions in code, run them on decision models
 <file.ts> default-exports a Decision, or (model, input) => Promise<result>.
 Models: typesafe/jev-latest, cloudflare/clef, cloudflare/clef-flash, openrouter/<model>, openai/<model>.
 --fixtures replays recorded answers and spends nothing. Without it the call is live.
-lab fit fits bands on half of each case set and scores them on the other half.
 --record calls live and records. Live calls stop at $5 total, kept in .really/spend.jsonl.
-Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.
-
-Example:
-  really decide lab/gates.ts case.json --model cloudflare/clef-flash --fixtures lab/fixtures`;
+Live keys load from --keys, REALLY_KEYS or ~/.config/really/keys.env.`;
 
 const skillsDir = join(import.meta.dirname, "..", "skills");
 
