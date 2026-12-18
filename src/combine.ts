@@ -105,7 +105,10 @@ export const cascade = (
           break;
         }
       }
-      const last = asked[asked.length - 1];
+      const last = asked.at(-1);
+      if (last === undefined) {
+        throw new Error("cascade: give at least one model");
+      }
       return {
         ...last,
         costUsd: addCosts(asked.map((answer) => answer.costUsd)),

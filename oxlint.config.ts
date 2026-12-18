@@ -23,7 +23,6 @@ export default defineConfig({
     "no-console": "off",
     "quality/no-array-filter-map": "off",
     "typescript/no-unsafe-call": "off",
-    "unicorn/prefer-at": "off",
     "unicorn/catch-error-name": "off",
     "unicorn/prefer-import-meta-properties": "off",
     "quality/no-unknown-returns": "off",
