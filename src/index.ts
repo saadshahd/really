@@ -27,11 +27,13 @@ export {
 } from "./moves.ts";
 export { formatRows, type LabPattern, type LabRow, labRun } from "./lab.ts";
 export {
+  type Endpoint,
   fake,
   type FakeAnswer,
   makeModel,
   type Model,
   model,
+  type Secret,
 } from "./model.ts";
 export { open, type Source } from "./open.ts";
 export { atomic, trainingRows } from "./patterns.ts";
