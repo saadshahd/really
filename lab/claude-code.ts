@@ -5,7 +5,7 @@
  * those are not the user's decisions, so they are left out.
  */
 
-import { Schema } from "effect";
+import { Option, Schema } from "effect";
 import type { Json } from "../src/index.ts";
 
 const ToolInput = Schema.Record(Schema.String, Schema.Json);
@@ -39,32 +39,34 @@ export const Prompted = Schema.Struct({
 });
 export type Prompted = typeof Prompted.Type;
 
-interface Entry {
-  readonly timestamp?: string;
-  readonly message?: { readonly content?: unknown };
-  readonly permissionDecision?: { readonly source?: string };
-  readonly toolDenialKind?: string;
-}
+/** The fields of a transcript line the lab reads; Claude Code writes many more. */
+const Entry = Schema.Struct({
+  timestamp: Schema.optional(Schema.String),
+  message: Schema.optional(
+    Schema.Struct({ content: Schema.optional(Schema.Unknown) }),
+  ),
+  permissionDecision: Schema.optional(
+    Schema.Struct({ source: Schema.optional(Schema.String) }),
+  ),
+  toolDenialKind: Schema.optional(Schema.String),
+});
+type Entry = typeof Entry.Type;
 
-interface Block {
-  readonly type: string;
-  readonly id?: string;
-  readonly name?: string;
-  readonly input?: Readonly<Record<string, Json>>;
-  readonly tool_use_id?: string;
-}
+/** A message content block: a tool_use call or the tool_result that answers it. */
+const Block = Schema.Struct({
+  type: Schema.String,
+  id: Schema.optional(Schema.String),
+  name: Schema.optional(Schema.String),
+  input: Schema.optional(ToolInput),
+  tool_use_id: Schema.optional(Schema.String),
+});
 
-const parsed = (line: string): Entry | undefined => {
-  try {
-    return JSON.parse(line) as Entry;
-  } catch {
-    return undefined;
-  }
-};
+const entryOf = Schema.decodeUnknownOption(Schema.fromJsonString(Entry));
+const blockOf = Schema.decodeUnknownOption(Block);
 
-const blocks = (entry: Entry): ReadonlyArray<Block> =>
+const blocks = (entry: Entry) =>
   Array.isArray(entry.message?.content)
-    ? (entry.message.content as ReadonlyArray<Block>)
+    ? entry.message.content.flatMap((block) => Option.toArray(blockOf(block)))
     : [];
 
 /** The user's answer at the prompt, or undefined when no user answered. */
@@ -75,7 +77,11 @@ const answerOf = (entry: Entry): Prompted["expected"] | undefined =>
       ? "allow"
       : undefined;
 
-/** Every call in `transcript` the user answered at a prompt, in order. A line that is not JSON is skipped. */
+/**
+ * Every call in `transcript` the user answered at a prompt, in order. A line
+ * or content block that does not fit Entry or Block is skipped: Claude Code
+ * writes kinds of lines the lab does not read.
+ */
 export const prompted = (
   transcript: string,
   source: string,
@@ -83,7 +89,7 @@ export const prompted = (
   const entries = transcript
     .split("\n")
     .filter((line) => line.trim() !== "")
-    .flatMap((line) => parsed(line) ?? []);
+    .flatMap((line) => Option.toArray(entryOf(line)));
   const calls = new Map(
     entries
       .flatMap(blocks)
