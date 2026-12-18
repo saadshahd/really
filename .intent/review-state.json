@@ -3,74 +3,74 @@
   "baseline": "75e3710c74360b2d8d9ebe06c3d772b6845a06bd",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "9f55d737cac17d5590f611c02740d3fc510c28078bc29489fd3100caa001a39f",
+      "fingerprint": "bcee6f89355bc8b97c01c815281091bc287f10490f6b29f99ce599a6b056c479",
       "snapshot": {
-        "lab/backfill.ts": "43e963939344a307aa94fa902ad712eacb4af4bce6774e348aca6a774463f804",
-        "lab/decisions.ts": "c6ad01df08ce30506819584d779b752b183858d508898032c52d8fb92cf526f5",
-        "lab/index.ts": "5fab2e5aa4c26e7b347eda3d30b21eefad66a6d808b42a7ae5773d75f5e0f81a",
+        "lab/backfill.ts": "96a0237bf691598cf0fec74e9b37a6170c60518879dbe7e6eeef68169e973c68",
+        "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
+        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
         "skills/_artifacts/domain_map.yaml": "6016eb5bedb04c4a6f77cebdc39e00b1d0c092341686f3a0f0e386966273c6fa",
         "skills/_artifacts/skill_spec.md": "d4cd0216906637d77195c71bdd3f93d7b48daeaa453208f093f90a5783ef05bb",
         "skills/_artifacts/skill_tree.yaml": "e498dc02deb5e3c6e2e450aed1d37a102127de7f5da0c0e37ee2650a504b4e3d",
-        "skills/core/SKILL.md": "a6530afd87fc4eccdd57fd88d1c39970a13b48ce86c35615d24fc2b5d88f3197",
-        "src/cli.ts": "d8fb2a07883c10bb16f428e905078ce632792358a490412c295783c3f5f55908",
-        "src/combine.ts": "f1d19b41c9a44418f5bc48b8fd8857925422c937de6e07fd8736a49ce31a2718",
-        "src/decide.ts": "d87333d1407dbb013eddc529abf617c88be6be04d67d931b5625e3090df6187d",
-        "src/model.ts": "fe30c314d51d951f70ac392f0fa9d4e5b707acd63fae90115b6cd378658eed54",
-        "src/moves.ts": "d7e1e53f1f34d28694f03a5e1ab493484c095cbd66914087d65ccb75bdd81c0a",
-        "src/open.ts": "64f19662118e8ffa17be6f57e262ab7899336255f32a251aa8965fc7b4fe5abe",
-        "src/route.ts": "1d8ed0d55b9c66374f1f61889319e29df5848c2f2fa6c0c6e96089be23db2e0c"
+        "skills/core/SKILL.md": "79ab9635ae52ab4955030af644976904ce03c050b9fa6b515b502a392cdd840c",
+        "src/cli.ts": "2033cce31939c1f148b3af29019bb594e5491b56a4a7eff3707199e9bde60d40",
+        "src/combine.ts": "976bb249b3c7d1fe1de02d0e15c36e6d7d9388a8b84b04baedafdb271b7514b7",
+        "src/decide.ts": "86e48cde44749345d563fc708583344ff0e42f5c0a371fbc805f5ea7e1865481",
+        "src/model.ts": "6f8d7b7de9c19e86ad8e665cb4eac6ae4b75f0fce83517bf7c50651b41fe17a3",
+        "src/moves.ts": "0ce3036e068e5e4d5233fa99cd0b10ef984579927ea25c121ba8a039bb715fbd",
+        "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
+        "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
-      "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "The oxlint adoption adds no skill and moves no skill scope.",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/decisions.ts, lab/index.ts, skills/_artifacts/domain_map.yaml, skills/_artifacts/skill_spec.md, skills/_artifacts/skill_tree.yaml, skills/core/SKILL.md, src/cli.ts, src/combine.ts, src/decide.ts, src/model.ts, src/moves.ts, src/open.ts, src/route.ts at cd764742661d0c157642ace654cfa10f160e4537"
+        "git log bc0231a..HEAD touches no file under skills/_artifacts"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "22e2506388ad50fa908b2ef6dc01173a40450e8e298c6de09b2410198977abcc",
+      "fingerprint": "67a9677c6743f0c2fa1ff228c7a8fd515fce6846e1ecd1be650d0e16a6179e0a",
       "snapshot": {
-        "lab/backfill.ts": "43e963939344a307aa94fa902ad712eacb4af4bce6774e348aca6a774463f804",
-        "lab/decisions.ts": "c6ad01df08ce30506819584d779b752b183858d508898032c52d8fb92cf526f5",
-        "lab/index.ts": "5fab2e5aa4c26e7b347eda3d30b21eefad66a6d808b42a7ae5773d75f5e0f81a",
-        "skills/core/SKILL.md": "a6530afd87fc4eccdd57fd88d1c39970a13b48ce86c35615d24fc2b5d88f3197",
-        "src/cli.ts": "d8fb2a07883c10bb16f428e905078ce632792358a490412c295783c3f5f55908",
-        "src/combine.ts": "f1d19b41c9a44418f5bc48b8fd8857925422c937de6e07fd8736a49ce31a2718",
-        "src/decide.ts": "d87333d1407dbb013eddc529abf617c88be6be04d67d931b5625e3090df6187d",
-        "src/model.ts": "fe30c314d51d951f70ac392f0fa9d4e5b707acd63fae90115b6cd378658eed54",
-        "src/moves.ts": "d7e1e53f1f34d28694f03a5e1ab493484c095cbd66914087d65ccb75bdd81c0a",
-        "src/open.ts": "64f19662118e8ffa17be6f57e262ab7899336255f32a251aa8965fc7b4fe5abe",
-        "src/route.ts": "1d8ed0d55b9c66374f1f61889319e29df5848c2f2fa6c0c6e96089be23db2e0c"
+        "lab/backfill.ts": "96a0237bf691598cf0fec74e9b37a6170c60518879dbe7e6eeef68169e973c68",
+        "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
+        "lab/index.ts": "3e38f7c0f6517e8cdc3e8135af01d0fc91b3e7f0a5e4ee9e741c7ff19f7fc8b1",
+        "skills/core/SKILL.md": "79ab9635ae52ab4955030af644976904ce03c050b9fa6b515b502a392cdd840c",
+        "src/cli.ts": "2033cce31939c1f148b3af29019bb594e5491b56a4a7eff3707199e9bde60d40",
+        "src/combine.ts": "976bb249b3c7d1fe1de02d0e15c36e6d7d9388a8b84b04baedafdb271b7514b7",
+        "src/decide.ts": "86e48cde44749345d563fc708583344ff0e42f5c0a371fbc805f5ea7e1865481",
+        "src/model.ts": "6f8d7b7de9c19e86ad8e665cb4eac6ae4b75f0fce83517bf7c50651b41fe17a3",
+        "src/moves.ts": "0ce3036e068e5e4d5233fa99cd0b10ef984579927ea25c121ba8a039bb715fbd",
+        "src/open.ts": "d319cb35daa7c4e01ed96d2dfa7d42550fe7cde7440f8ba4f111bea4c3c94039",
+        "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
       "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "reason": "LabPattern.run now takes its case input as unknown; the lab section tells authors to name the input type.",
       "evidence": [
-        "Changed: lab/backfill.ts, lab/decisions.ts, lab/index.ts, skills/core/SKILL.md at cd764742661d0c157642ace654cfa10f160e4537"
+        "src/lab.ts LabPattern.run(model, input: unknown); skills/core/SKILL.md section 5"
       ]
     },
     "source:examples/advisor-hook.ts": {
-      "fingerprint": "68f933c84e76d7eb44f07538bd5513ce4e550ab46b6cf73e813174ca684e4e5b",
+      "fingerprint": "3c19d5f9de103d17b66886cec8d44e5456d6ccd65f41885049783383a0bd5ffc",
       "snapshot": {
-        "examples/advisor-hook.ts": "fdaacc7bfd53a26df491f415a0d5126b26265e557971941c8da552e58a64126d"
+        "examples/advisor-hook.ts": "7ebfc665f50d8562f25d29b8d60ff6ae454337cc5f9801e34e1429e67c980b1a"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
-      "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
       "evidence": [
-        "Changed: examples/advisor-hook.ts at cd764742661d0c157642ace654cfa10f160e4537"
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
       ]
     },
     "source:lab/advise.ts": {
-      "fingerprint": "7adbe33c6169292ebf725eb693b84e332d2fa98eb174b39758cb218b386992b7",
+      "fingerprint": "5909874813d512de41cb99fb5ab6a14dcaeb06fb5d27a42b10f42fb30bc9ed16",
       "snapshot": {
-        "lab/advise.ts": "56a9a52d40a2cd2226d5900f69f1529f02d450ab10740d193a408a4e2c01b87a"
+        "lab/advise.ts": "c5eaabba29327acc1912e023b4fe175844c257e117e91ef1e585242b35e2c2e7"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
-      "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
       "evidence": [
-        "Changed: lab/advise.ts at cd764742661d0c157642ace654cfa10f160e4537"
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
       ]
     },
     "source:lab/cases/SOURCES.md": {
@@ -98,27 +98,27 @@
       ]
     },
     "source:lab/claude-code.ts": {
-      "fingerprint": "0946af3985ba077077b2438b91e2f7915fb5abe25b3a89414faed4ea73c32b8c",
+      "fingerprint": "f372fe875168c141f448fe8283070e910f4849b8be9c431d0da49a1713cf1362",
       "snapshot": {
-        "lab/claude-code.ts": "5459ea61d6073ac4fc4ab03b62fc0b9fb5ef384aaac92bdb1f48a8feea731f27"
+        "lab/claude-code.ts": "78f89a609f8138fdb843fcd3143a0cd5d4cd58bf84922b63dceeeb86e7c2e551"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
-      "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
       "evidence": [
-        "Changed: lab/claude-code.ts at cd764742661d0c157642ace654cfa10f160e4537"
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
       ]
     },
     "source:test/advisor.test.ts": {
-      "fingerprint": "3001fe3b19a080bd33b62a63df3a0783ce46f00f22f6cd97dff39d476e9355f4",
+      "fingerprint": "32f3e40269da12325b17884790cf969f169795a55754cefb77acce461e23fbf0",
       "snapshot": {
-        "test/advisor.test.ts": "a5f2a24af27ec93db68861db84eaf948dd6fb3d7439353f29ed36a8493e1d723"
+        "test/advisor.test.ts": "65e370f44085a680cb412fc49eb5ebd3bc4866bb27819f10238f72ddd42ff617"
       },
-      "head": "cd764742661d0c157642ace654cfa10f160e4537",
-      "outcome": "updated",
-      "reason": "Added the read-only advisor: lab/claude-code.ts reads user prompt decisions, lab/advise.ts logs verdicts beside them, lab/backfill.ts writes lab/cases/permission-recent.jsonl; core SKILL.md section 5 and the planning records name the case set and the backfill command; SKILL.md now declares its sources. Checks: pnpm test 38 passed, pnpm typecheck clean, node lab/backfill.ts wrote 60 cases.",
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
       "evidence": [
-        "Changed: test/advisor.test.ts at cd764742661d0c157642ace654cfa10f160e4537"
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
       ]
     },
     "source:lab/fixtures/typesafe__jev-latest.jsonl": {
@@ -131,6 +131,174 @@
       "reason": "Recordings only: 60 new Jev answers for warden-wait@2 on permission-recent cases; the skill already says recordings live in lab/fixtures and match exact questions and input.",
       "evidence": [
         "Changed: lab/fixtures/typesafe__jev-latest.jsonl at 6720f70a07607601d02d9b71ce961ee473e62a4e"
+      ]
+    },
+    "source:examples/permission-hook.ts": {
+      "fingerprint": "5f90d4cfeab6e63fbe0280b0ad7b3eaaea553dcd4e62b87f2bcd69380805dafb",
+      "snapshot": {
+        "examples/permission-hook.ts": "11b3707a63dc8d239897aa699348748729ce352717de7ded6879190cf80503cf"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:lefthook.yml": {
+      "fingerprint": "c8c741068dea9c26faa8ced2920f1993e882719993c839b9126b24b253e9ebc0",
+      "snapshot": {
+        "lefthook.yml": "352c2104090c89f1dd9d51d34c55569d0bdcb4eadccc303abebff624d4a23c5e"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:oxlint.config.ts": {
+      "fingerprint": "7612ad0874d948148a81a3ca40a72a0fa83f62132037a2434af6b3583578b8b4",
+      "snapshot": {
+        "oxlint.config.ts": "c2fd9be4e0299780aeb817c86e97706ab68552de0c945dfb1cae07e70b6ad9ac"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/answer.ts": {
+      "fingerprint": "15394371324a92be3b0dde9316c01e4cc80f2137d97ac6df6f9a848e674196c8",
+      "snapshot": {
+        "src/answer.ts": "51d6e185508e5c7f1837c564cba9ba7c956ee3952b9cd0d5b728e135dddb4e26"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/budget.ts": {
+      "fingerprint": "f194c51b37c217e4a0a463fb94fdd01755080d9a3973ececb54fc7060b6cc4e5",
+      "snapshot": {
+        "src/budget.ts": "80e9c00080046b227b8b3aba9fc30de6525f6b1b9a44a19dcc5be34e2b610661"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/calibrate.ts": {
+      "fingerprint": "0305b79c387b4e5a66629f1c971674295c631e4207e670d866a4dc863c608538",
+      "snapshot": {
+        "src/calibrate.ts": "be5f716ae2f4729254261c3c301650bb9b1c2f691f9017a81ff0f7f5bc780a92"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/decision.ts": {
+      "fingerprint": "c78471db3f63a4ce23babd18dcf66b76d3e8867671e0ba034738a7a11677cfa6",
+      "snapshot": {
+        "src/decision.ts": "d4f9e339e4bdfa78846d20bd81ddddca738fe477920b0d542f66083a03a088cd"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/lab.ts": {
+      "fingerprint": "343f14e0eaacf71684bd427c8cbdb2f04b7cd6aea166417ac1b333e2329f598c",
+      "snapshot": {
+        "src/lab.ts": "c8a6d2503dad6e3e2c261bac15404976d03a9515ee115550d7a326ba97ebcdd0"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/patterns.ts": {
+      "fingerprint": "45d58e32a3df44191b849e1bd7609a139cae9e066b8a8fcb35cabd7603ae47f8",
+      "snapshot": {
+        "src/patterns.ts": "b1e4b183f4d2f8f2c79d71b2b8bb260d60f1dd0cfc809e82a529fd57823fe0b2"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/prices.ts": {
+      "fingerprint": "0ef774a1f164f5c8a98acd74639b4a3f15efe52734705b5dfda2c4d38e53b8f3",
+      "snapshot": {
+        "src/prices.ts": "2eb82208a3d75bad0f5b3f274080d0d15417c4a86b2f0f57c81b76708c955052"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/question.ts": {
+      "fingerprint": "acd6bfe0983f79c588a55fee36aa1421905b15d06432bcc9eb910e489ee65ca6",
+      "snapshot": {
+        "src/question.ts": "2a2c5c715fb3fea046e230971c2b777bc6d85e480ce942c556f506be48ca4636"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:src/replay.ts": {
+      "fingerprint": "9c254b418d9bcb3791ca02f6726071f763b30ced062b51c0d8a1fbb1ef0e1eb2",
+      "snapshot": {
+        "src/replay.ts": "ddb2afbb883986c59ddfe281f4077f6cd6b89c3f801d6e01a4a4ebda22a6a874"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:test/calibrate.test.ts": {
+      "fingerprint": "dc22a619b96287af5acad39d033fa45befe7a3eb12be23458ecfcfb8a9ea1950",
+      "snapshot": {
+        "test/calibrate.test.ts": "4129e8e923518a3986e43a5603e85597e3693c10259a8eff3a2c637ae61c2556"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
+      ]
+    },
+    "source:test/core.test.ts": {
+      "fingerprint": "aa0c2126652da7bd6cb6f292c6df55f941a09b7531f74133462956e6356f8c9a",
+      "snapshot": {
+        "test/core.test.ts": "6e6bd011034b8f7c22443a5d9dc356cc90b1428c98e1a65cfa1b9d207a2d4038"
+      },
+      "head": "bbecbbde5974e8a4ea060409969b5b39a097aa35",
+      "outcome": "no-change",
+      "reason": "Lint fixes: braces, type-only imports, typed in place of any, narrowing in place of !. The skills describe none of these details.",
+      "evidence": [
+        "pnpm lint, pnpm typecheck, pnpm test pass; really lab run and lab fit print the same reports as at bc0231a"
       ]
     }
   }

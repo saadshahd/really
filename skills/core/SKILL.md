@@ -140,7 +140,9 @@ Answer it prints each question's odds; `--json` prints the whole result. Errors 
 
 ## 5. Measure it in the lab
 
-Add a pattern to `lab/index.ts` (`name`, `cases`, `models`, optional `combine`, `run`, `correct`), then:
+Add a pattern to `lab/index.ts` (`name`, `cases`, `models`, optional `combine`, `run`, `correct`).
+`run` gets each case input as `unknown`, so name its type: `run: async (model, input: { command: string }) => …`.
+Then:
 
 ```sh
 really lab run <pattern> --cases <set>
