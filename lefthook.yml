@@ -1,0 +1,9 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - run: .claude/sound/naming/no-role-named-modules.gate
+    - run: .claude/sound/naming/rename-leaves-no-stale-name.gate
+    - run: .claude/sound/placement/file-stays-under-a-size-cap.gate
+    - run: pnpm lint
+    - run: pnpm typecheck
+    - run: pnpm test

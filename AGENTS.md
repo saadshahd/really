@@ -47,6 +47,7 @@ test/           vitest, offline
 
 ```sh
 pnpm test
+pnpm lint
 pnpm typecheck
 pnpm build
 pnpm really lab run

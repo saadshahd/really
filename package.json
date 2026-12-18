@@ -24,6 +24,7 @@
   ],
   "scripts": {
     "build": "tsdown",
+    "lint": "oxlint .",
     "typecheck": "tsc -p .",
     "test": "vitest run",
     "really": "node src/cli.ts",
@@ -39,11 +40,14 @@
     "effect": "4.2.1"
   },
   "devDependencies": {
+    "@cloudflare/oxlint-config": "0.3.0",
     "@effect/vitest": "4.2.1",
     "@tanstack/intent": "0.5.7",
     "@types/node": "22.20.8",
+    "lefthook": "2.3.3",
     "oxlint": "1.98.0",
     "tsdown": "0.23.10",
+    "tsrs": "7.1.0-rc.5",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
@@ -52,5 +56,10 @@
     "agents",
     "effect",
     "tanstack-intent"
-  ]
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "lefthook"
+    ]
+  }
 }
