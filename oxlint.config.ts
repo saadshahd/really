@@ -18,11 +18,15 @@ export default defineConfig({
       files: ["src/model.ts"],
       rules: { "import/no-namespace": "off" },
     },
+    {
+      // load imports the module a user names; only its caller knows the export's type.
+      files: ["src/cli.ts"],
+      rules: { "quality/no-unknown-returns": "off" },
+    },
   ],
   rules: {
     // Off at adoption; each gets its own commit.
     "typescript/no-unsafe-type-assertion": "off",
-    "quality/no-unknown-returns": "off",
     // No React here; the rule reads any function named use as a hook.
     "react-hooks/rules-of-hooks": "off",
     // Arrays here hold tens of items; filter then map reads clearest.
