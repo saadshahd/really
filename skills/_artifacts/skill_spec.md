@@ -22,6 +22,9 @@
 - 2026-12-18, @saadshahd/really 0.1.0, revision 7: removed `budget`, `spentUsd`, the `SpendCap` error and the `capUsd` argument of `open` (now `open(id, source, endpoint)`) from `core`; the spend cap lives in `lab/budget.ts`.
   Task: none new; a breaking change for 0.2.0.
 
+- 2026-12-19, @saadshahd/really 0.2.0, revision 8: added `tokenHelper` to the endpoint in `core` section 1.
+  Task: reach a gateway that signs in with a token command, with fixed headers beside it.
+
 ## Decisions
 
 - One skill: the four tasks share one model (decision → plan → run), so an agent needs them together.

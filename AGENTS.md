@@ -10,6 +10,7 @@ src/
   decision.ts   decision(): named questions about one input
   answer.ts     Answer: odds per question, cost, latency, model
   model.ts      Model type; model(id) wraps @effect/ai-*; fake() for tests
+  token.ts      tokenHelper: run a command, hold its token, drop it on a 401
   decide.ts     decide(): the only call that reaches a provider
   combine.ts    cascade, jury, batch, permute: Model -> Model
   jsonl.ts      parseLines: JSONL rows through an effect/Schema

@@ -47,7 +47,31 @@ const live = model("openai/gpt-test", {
 | A proxy or gateway in front of a provider | `baseURL`, and `headers` it needs |
 | A token that expires | `apiKey` as a function; it runs before each call |
 | A server that wants its own auth header | `headers: { authorization: ... }`; it replaces the key |
+| A gateway that hands out short-lived tokens through a command | `tokenHelper`; see below |
 | A self-hosted server with no auth | `baseURL` alone; no key is sent |
+
+A gateway that signs you in with a command, such as `gcloud auth print-access-token`,
+takes a `tokenHelper`. The command runs without a shell; its output is the token.
+`really` keeps the token for `lifetimeMs`, runs the command again when that ends,
+and once more, then retries the call once, when the gateway answers 401:
+
+```ts
+const live = model("openai/gpt-test", {
+  baseURL: "https://gateway.example.com/openai/v1",
+  headers: { "x-team": "search" },
+  tokenHelper: {
+    command: "gateway-login",
+    args: ["print-token"],
+    lifetimeMs: 50 * 60_000, // set below the token's real life
+    // header: "x-gateway-token", prefix: "" for a header that takes the token raw
+  },
+})
+```
+
+The token goes in `authorization` as `Bearer <token>` unless you name a `header`;
+a named header gets the raw token unless you set a `prefix`. The helper's token
+replaces the key and any header of the same name. A command that fails, prints
+nothing or runs past 30 seconds fails the call.
 
 Each field falls back to the environment: `<VENDOR>_BASE_URL` (such as
 `OPENAI_BASE_URL`), then the provider's key variable. A key is needed only at
