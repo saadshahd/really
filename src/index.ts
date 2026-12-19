@@ -58,4 +58,5 @@ export {
   type Unanswered,
 } from "./question.ts";
 export { replay } from "./replay.ts";
+export type { TokenHelper } from "./token.ts";
 export { type Bands, route, score, type Trace } from "./route.ts";

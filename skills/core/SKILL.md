@@ -60,6 +60,13 @@ that expire; headers replace the key's `Authorization`. Unset fields fall back t
 `<VENDOR>_BASE_URL` and the provider's key variable; a key is needed only at the
 provider's own URL. Cost stays the model id's list price.
 
+For a gateway that signs in with a command, add `tokenHelper: { command, args?, lifetimeMs,
+header?, prefix? }`. The command runs without a shell and its stdout is the token. The
+token goes in `Authorization: Bearer <token>`, or raw in `header` (set `prefix` to
+change that). It is reused for `lifetimeMs` (set it below the token's real life), run
+again after that, and run again once, with the call retried once, on a 401. A failing or
+silent command, or one that runs past 30 s, fails the call with `Provider`.
+
 Recordings live in `lab/fixtures/<model id with / as __>.jsonl` and exist only for
 what `really lab run --record` has asked. Recordings match the exact questions and input.
 A miss rejects with `MissingFixture`, naming the decision and the start of the input;

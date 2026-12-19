@@ -9,6 +9,7 @@ import * as EffectDecision from "effect/ai/Decision";
 import * as DecisionModel from "effect/ai/DecisionModel";
 import * as FetchHttpClient from "effect/http/FetchHttpClient";
 import * as HttpClient from "effect/http/HttpClient";
+import type * as HttpClientError from "effect/http/HttpClientError";
 import * as HttpClientRequest from "effect/http/HttpClientRequest";
 import {
   CloudflareClient,
@@ -24,6 +25,8 @@ import type { Answer } from "./answer.ts";
 import type { Decision } from "./decision.ts";
 import { ReallyError } from "./errors.ts";
 import { costOf } from "./prices.ts";
+import { holdToken } from "./token.ts";
+import type { TokenHelper } from "./token.ts";
 import type {
   Json,
   LocateOdds,
@@ -62,12 +65,19 @@ export interface Endpoint {
   readonly apiKey?: Secret;
   /** Sent on every call, after the key, so an Authorization header here replaces it. */
   readonly headers?: Readonly<Record<string, Secret>>;
+  /**
+   * A command that prints a token, sent after the headers. It runs again once the token's
+   * lifetime ends, and once more when the server answers 401.
+   */
+  readonly tokenHelper?: TokenHelper;
 }
 
 /** Auth comes only from `transformClient`, so no client gets a key of its own. */
 type ClientLayer = (options: {
   readonly apiUrl: string | undefined;
-  readonly transformClient: (client: HttpClient.HttpClient) => HttpClient.HttpClient;
+  readonly transformClient: (
+    client: HttpClient.HttpClient,
+  ) => HttpClient.HttpClient;
 }) => Layer.Layer<DecisionModel.DecisionModel, never, HttpClient.HttpClient>;
 
 interface Vendor {
@@ -84,10 +94,12 @@ const clmApiUrl = (raw: string | undefined): string => {
   return base.endsWith("/v1") ? base : `${base}/v1`;
 };
 
-const typeSafeLayer = (name: string): ClientLayer => (options) =>
-  TypeSafeDecisionModel.layer({ model: name }).pipe(
-    Layer.provide(TypeSafeClient.layer(options)),
-  );
+const typeSafeLayer =
+  (name: string): ClientLayer =>
+  (options) =>
+    TypeSafeDecisionModel.layer({ model: name }).pipe(
+      Layer.provide(TypeSafeClient.layer(options)),
+    );
 
 const vendors: Readonly<Record<string, Vendor>> = {
   typesafe: {
@@ -184,6 +196,11 @@ const checkedBaseURL = (id: string, raw: string | undefined) => {
   return raw.replace(/\/+$/, "");
 };
 
+/** The client has already turned a non-2xx reply into this error, so a 401 arrives as a failure. */
+const isUnauthorized = (error: HttpClientError.HttpClientError): boolean =>
+  error.reason._tag === "StatusCodeError" &&
+  error.reason.response.status === 401;
+
 const layerOf = (
   id: string,
   endpoint: Endpoint,
@@ -203,8 +220,19 @@ const layerOf = (
     required(vendor.keyEnv);
   }
   const headers = Object.entries(endpoint.headers ?? {});
-  const transformClient = (client: HttpClient.HttpClient) =>
-    client.pipe(
+  const helper = endpoint.tokenHelper;
+  if (
+    helper !== undefined &&
+    !(helper.command !== "" && helper.lifetimeMs > 0)
+  ) {
+    throw new ReallyError(
+      "InvalidInput",
+      `${id}: tokenHelper needs a command and a lifetimeMs above 0`,
+    );
+  }
+  const held = helper === undefined ? undefined : holdToken(helper);
+  const transformClient = (client: HttpClient.HttpClient) => {
+    const signed = client.pipe(
       HttpClient.mapRequestEffect((request) =>
         Effect.gen(function* () {
           let next =
@@ -218,14 +246,37 @@ const layerOf = (
               yield* reveal(id, value),
             );
           }
+          if (helper !== undefined && held !== undefined) {
+            const token = yield* reveal(id, held.get);
+            next = HttpClientRequest.setHeader(
+              next,
+              helper.header ?? "authorization",
+              `${helper.prefix ?? (helper.header === undefined ? "Bearer " : "")}${token}`,
+            );
+          }
           return next;
         }),
       ),
     );
-  return vendor.layer(rest.join("/"))({
-    apiUrl,
-    transformClient,
-  }).pipe(Layer.provide(FetchHttpClient.layer));
+    return held === undefined
+      ? signed
+      : signed.pipe(
+          HttpClient.transform((response, request) =>
+            Effect.catchIf(response, isUnauthorized, () =>
+              Effect.suspend(() => {
+                held.drop();
+                return signed.execute(request);
+              }),
+            ),
+          ),
+        );
+  };
+  return vendor
+    .layer(rest.join("/"))({
+      apiUrl,
+      transformClient,
+    })
+    .pipe(Layer.provide(FetchHttpClient.layer));
 };
 
 const definitions = new WeakMap<
