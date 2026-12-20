@@ -3,7 +3,7 @@
   "baseline": "494ef43beac26b7a3906929cc4a34241e73b28f7",
   "items": {
     "planning:skills/_artifacts": {
-      "fingerprint": "67c2643e163095e429a55ec508b6bf3d551a8dc8b678ec349937a48b95ce27fc",
+      "fingerprint": "34db4c904b7b1d793124b40f38feb1975e359e136519056ffb9842f4625df7cb",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
@@ -11,7 +11,7 @@
         "skills/_artifacts/domain_map.yaml": "fffa3c0c98fa8514e31e6e05979d25664ceedda1ab9ef0b4004555b50b7be8fb",
         "skills/_artifacts/skill_spec.md": "feaba443839d36436b06dbe6428e17fc22fedc8482bc429fb92f6913393cda34",
         "skills/_artifacts/skill_tree.yaml": "f44b70f193f324eeb676d3ae0ca30230abc0328b377ae2e629561db44c879f5d",
-        "skills/core/SKILL.md": "d0f2e756083b7b6a7c0532684a75874312bbfe810f028b22189550fe0e1b3367",
+        "skills/core/SKILL.md": "805a3f45daf3c0ffd1ffa05e8939eedcbb64abbd012778a8a04a1ca2e894503a",
         "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -20,20 +20,20 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "456164d720ac3522a21d55ad4517f8cff31cadd4",
+      "head": "cc89b442a63ae8c15488e9765caa0cf20f03aae5",
       "outcome": "updated",
-      "reason": "Added Endpoint.tokenHelper (src/token.ts, src/model.ts): a no-shell command's stdout is the token, held for lifetimeMs, re-run once on a 401. Documented in README, skills/core/SKILL.md, AGENTS.md layout and skill_spec.md revision 8. Checked by test/token-helper.test.ts (10 offline tests), lint, typecheck, 95 tests and build; dist/index.d.mts holds no effect import. No fresh-consumer run.",
+      "reason": "Reworded the tokenHelper paragraph in skills/core/SKILL.md to active voice; no behavior change",
       "evidence": [
-        "Changed: skills/_artifacts/skill_spec.md, skills/core/SKILL.md, src/model.ts at 456164d720ac3522a21d55ad4517f8cff31cadd4"
+        "Changed: skills/core/SKILL.md at cc89b442a63ae8c15488e9765caa0cf20f03aae5"
       ]
     },
     "skill:skills/core/SKILL.md": {
-      "fingerprint": "3bb727258a663bf85b347fc8b912a9d12ec3fcf5a0dffd6e65e11c65fa703885",
+      "fingerprint": "3e0141b5a48efdec5bb6fdf2dd50e5b81055d7d53c429193830e0a17b23a23d1",
       "snapshot": {
         "lab/backfill.ts": "ec2879000422eee2c8ce878b5028ac04b5983bd4cd9d7b65de2cd8c580184a2c",
         "lab/decisions.ts": "c8f0f57701bc995449cee75f9007b4d335af9db460b5396dbc3fc617794d894a",
         "lab/index.ts": "ad03bc7478f09231662404032a05298304ed5f9f291cf8d57a9462208b58cbd4",
-        "skills/core/SKILL.md": "d0f2e756083b7b6a7c0532684a75874312bbfe810f028b22189550fe0e1b3367",
+        "skills/core/SKILL.md": "805a3f45daf3c0ffd1ffa05e8939eedcbb64abbd012778a8a04a1ca2e894503a",
         "src/cli.ts": "50b31a5d89eaf4483762eacf1f4ba8eb8a16183288c6cb97edff50774cfb7cf6",
         "src/combine.ts": "1c19271d313285de7674229f31e780e7225cadcfd6ba47be941a1d1fd19165f8",
         "src/decide.ts": "b67e454ee117e2155944394ee83d58127404390e7269e4ae93e4f2c6dbf9be50",
@@ -42,11 +42,11 @@
         "src/open.ts": "24765b6585a0ceabc166ac8932461d307d788d9ebf26ba8388a464b96e99f5b2",
         "src/route.ts": "ee8a87866c7cb9104269656e93c23c02a615f13e974d4ac8a30cbfa10b62a624"
       },
-      "head": "456164d720ac3522a21d55ad4517f8cff31cadd4",
+      "head": "cc89b442a63ae8c15488e9765caa0cf20f03aae5",
       "outcome": "updated",
-      "reason": "Added Endpoint.tokenHelper (src/token.ts, src/model.ts): a no-shell command's stdout is the token, held for lifetimeMs, re-run once on a 401. Documented in README, skills/core/SKILL.md, AGENTS.md layout and skill_spec.md revision 8. Checked by test/token-helper.test.ts (10 offline tests), lint, typecheck, 95 tests and build; dist/index.d.mts holds no effect import. No fresh-consumer run.",
+      "reason": "Reworded the tokenHelper paragraph in skills/core/SKILL.md to active voice; no behavior change",
       "evidence": [
-        "Changed: skills/core/SKILL.md, src/model.ts at 456164d720ac3522a21d55ad4517f8cff31cadd4"
+        "Changed: skills/core/SKILL.md at cc89b442a63ae8c15488e9765caa0cf20f03aae5"
       ]
     },
     "source:examples/advisor-hook.ts": {
