@@ -63,8 +63,9 @@ provider's own URL. Cost stays the model id's list price.
 For a gateway that signs in with a command, add `tokenHelper: { command, args?, lifetimeMs,
 header?, prefix? }`. The command runs without a shell and its stdout is the token. The
 token goes in `Authorization: Bearer <token>`, or raw in `header` (set `prefix` to
-change that). It is reused for `lifetimeMs` (set it below the token's real life), run
-again after that, and run again once, with the call retried once, on a 401. A failing or
+change that). `really` reuses the token for `lifetimeMs` (set it below the token's real
+life), then runs the command again. On a 401 it runs the command once more and retries
+the call once. A failing or
 silent command, or one that runs past 30 s, fails the call with `Provider`.
 
 Recordings live in `lab/fixtures/<model id with / as __>.jsonl` and exist only for
