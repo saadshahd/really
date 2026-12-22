@@ -185,3 +185,21 @@ describe("endpoint secrets and headers", () => {
     },
   );
 });
+
+describe("decide with a signal", () => {
+  const openai = vendors[1];
+  it("rejects when the signal aborts while the provider hangs", async () => {
+    clearEnv(openai);
+    const stub = await startStub(() => undefined);
+    const live = model(openai.id, {
+      baseURL: `${stub.baseUrl}/v1`,
+      apiKey: "key-1",
+    });
+    const started = performance.now();
+    await expect(
+      decide(live, asks, { text: "fyi" }, { signal: AbortSignal.timeout(200) }),
+    ).rejects.toBeDefined();
+    expect(performance.now() - started).toBeLessThan(3000);
+    expect(stub.requests).toHaveLength(1);
+  });
+});

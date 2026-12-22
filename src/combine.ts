@@ -96,10 +96,10 @@ export const cascade = (
   const sure = options.sure ?? 0.8;
   return makeModel(
     `cascade(${models.map((m) => m.id).join(",")})`,
-    async (decision, input) => {
+    async (decision, input, options) => {
       const asked: Array<Answer> = [];
       for (const model of models) {
-        const answer = await model(decision, input);
+        const answer = await model(decision, input, options);
         asked.push(answer);
         if (
           Object.values(answer.odds).every((odds) => sureness(odds) >= sure)
@@ -123,8 +123,11 @@ export const cascade = (
 /** Ask every model at once and average their odds: agreement shows as confidence. */
 export const jury = (models: ReadonlyArray<Model>): Model => {
   const id = `jury(${models.map((m) => m.id).join(",")})`;
-  return makeModel(id, async (decision, input) =>
-    pool(id, await Promise.all(models.map((model) => model(decision, input)))),
+  return makeModel(id, async (decision, input, options) =>
+    pool(
+      id,
+      await Promise.all(models.map((model) => model(decision, input, options))),
+    ),
   );
 };
 
@@ -133,12 +136,12 @@ export const jury = (models: ReadonlyArray<Model>): Model => {
  * average the odds, so the answer cannot lean on label order. Costs `orders` calls.
  */
 export const permute = (model: Model, orders = 2): Model =>
-  makeModel(model.id, async (decision, input) => {
+  makeModel(model.id, async (decision, input, options) => {
     const questions = decision.questions;
     if (
       !Object.values(questions).some((question) => question._tag === "Classify")
     ) {
-      return model(decision, input);
+      return model(decision, input, options);
     }
     const rotated = (k: number): Decision =>
       makeDecision({
@@ -159,7 +162,7 @@ export const permute = (model: Model, orders = 2): Model =>
         ),
       });
     const answers = await Promise.all(
-      Array.from({ length: orders }, (_, k) => model(rotated(k), input)),
+      Array.from({ length: orders }, (_, k) => model(rotated(k), input, options)),
     );
     return {
       ...pool(model.id, answers),

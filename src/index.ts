@@ -30,6 +30,7 @@ export {
   fake,
   type FakeAnswer,
   makeModel,
+  type CallOptions,
   type Model,
   model,
   type Secret,
