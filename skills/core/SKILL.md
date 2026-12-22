@@ -29,9 +29,10 @@ metadata:
 # Build a decision with really
 
 A **Decision** is data: named questions about one input. A **Model** answers it:
-`(decision, input) => Promise<Answer>`. An **Answer** holds odds per outcome per
-question, plus `costUsd`, `latencyMs` and `model`. `decide(model, decision, input)`
-is the only call that reaches a provider.
+`(decision, input, options?) => Promise<Answer>`. An **Answer** holds odds per
+outcome per question, plus `costUsd`, `latencyMs` and `model`.
+`decide(model, decision, input, { signal })` is the only call that reaches a
+provider; an aborted `signal` cancels the request and rejects.
 
 ## 1. Get a model
 
