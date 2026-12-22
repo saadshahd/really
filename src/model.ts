@@ -40,15 +40,25 @@ import type {
  * cascade, jury, replay, batch and permute take models and return one.
  */
 export interface Model {
-  (decision: Decision, input: Json): Promise<Answer>;
+  (decision: Decision, input: Json, options?: CallOptions): Promise<Answer>;
   /** Provider id such as "cloudflare/clef-flash", or the wrapper around one such as "cascade(a,b)". */
   readonly id: string;
+}
+
+/** Per-call options a Model honours. */
+export interface CallOptions {
+  /** Aborts the call: the provider request is cancelled and the call rejects. */
+  readonly signal?: AbortSignal;
 }
 
 /** Builds a Model from its id and its function. */
 export const makeModel = (
   id: string,
-  decide: (decision: Decision, input: Json) => Promise<Answer>,
+  decide: (
+    decision: Decision,
+    input: Json,
+    options?: CallOptions,
+  ) => Promise<Answer>,
 ): Model => Object.assign(decide, { id });
 
 /** A secret, or a function that returns one on each call, for tokens that expire. */
@@ -314,13 +324,14 @@ const definitionOf = (decision: Decision) => {
  */
 export const model = (id: string, endpoint: Endpoint = {}): Model => {
   let layer: Layer.Layer<DecisionModel.DecisionModel> | undefined;
-  return makeModel(id, async (decision, input) => {
+  return makeModel(id, async (decision, input, options) => {
     layer ??= layerOf(id, endpoint);
     const started = performance.now();
     const exit = await Effect.runPromiseExit(
       DecisionModel.decideSettled(definitionOf(decision), { input }).pipe(
         Effect.provide(layer),
       ),
+      { signal: options?.signal },
     );
     const latencyMs = Math.round(performance.now() - started);
     if (Exit.isFailure(exit)) {

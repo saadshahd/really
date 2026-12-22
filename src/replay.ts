@@ -103,7 +103,7 @@ export const replay = (
 ): Model => {
   const path = join(dir, model.id.replaceAll("/", "__") + ".jsonl");
   let recorded: Map<string, Answer> | undefined;
-  return makeModel(model.id, async (decision, input) => {
+  return makeModel(model.id, async (decision, input, options) => {
     recorded ??= read(path);
     const key = keyOf(model.id, decision, input);
     const hit = recorded.get(key);
@@ -116,7 +116,7 @@ export const replay = (
         `${decision.name}: no recorded call ${key} in ${path} for input ${JSON.stringify(input).slice(0, 80)}`,
       );
     }
-    const answer = await model(decision, input);
+    const answer = await model(decision, input, options);
     mkdirSync(dir, { recursive: true });
     appendFileSync(
       path,
